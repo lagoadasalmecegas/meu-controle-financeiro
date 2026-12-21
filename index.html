@@ -172,7 +172,7 @@ const numIn=v=>v===''||v==null?'':String(v).replace('.',',');
 
 /* ---------- catálogo ---------- */
 const ic=(n,z=20)=>`<img class="ic" src="ic/${n}.png" width="${z}" height="${z}" alt="">`;
-const CATS=[['Supermercado','🛒','--s1','carrinho'],['Restaurante / delivery','🍔','--s2','cloche'],['Transporte / app','🚗','--s3','onibus'],['Combustível','⛽','--s4','combustivel'],['Moradia / casa','🏠','--s5','casa'],['Saúde / farmácia','💊','--s6','saude'],['Lazer','🎬','--s7',''],['Compras','🛍️','--s1','sacolas'],['Vestuário','👕','--s2',''],['Beleza / cuidados','💇','--s3','beleza'],['Educação','📚','--s4','educacao'],['Pets','🐾','--s5','pet'],['Filhos','🧸','--s6',''],['Presentes / doações','🎁','--s7','presente'],['Viagem','✈️','--s1','aviao'],['Outros','📦','--sn','outros']];
+const CATS=[['Supermercado','🛒','--s1','carrinho'],['Restaurante / delivery','🍔','--s2','cloche'],['Transporte / app','🚗','--s3','onibus'],['Combustível','⛽','--s4','combustivel'],['Moradia / casa','🏠','--s5','casa'],['Internet / telefone','📶','--s2',''],['Saúde / farmácia','💊','--s6','saude'],['Lazer','🎬','--s7',''],['Compras','🛍️','--s1','sacolas'],['Vestuário','👕','--s2',''],['Beleza / cuidados','💇','--s3','beleza'],['Educação','📚','--s4','educacao'],['Pets','🐾','--s5','pet'],['Filhos','🧸','--s6',''],['Presentes / doações','🎁','--s7','presente'],['Viagem','✈️','--s1','aviao'],['Outros','📦','--sn','outros']];
 const LEGACY=[['Mercado','🛒','--s1','carrinho'],['Alimentação','🍽️','--s1','cloche'],['Saúde','💊','--s6','saude'],['Transporte','🚗','--s3','onibus'],['Moradia','🏠','--s5','casa']];
 const CAT=Object.fromEntries([...LEGACY,...CATS].map(c=>[c[0],c]));
 const cico=(c,z=20)=>c[3]?ic(c[3],z):`<span style="font-size:${Math.round(z*.85)}px;line-height:1">${c[1]}</span>`;
@@ -358,10 +358,12 @@ function txList(){
   return`<div class="card" style="padding:6px 12px">${h}</div>`;
 }
 function vGastos(){
-  const T=totals(UI.ym);
-  return`<div class="bar"><input class="inp" id="q" type="search" placeholder="Buscar gasto…" value="${esc(UI.q)}"><button class="btn" data-act="addTx">+ Novo gasto</button></div>
-  <div class="chips"><button class="chip ${UI.cat?'':'on'}" data-act="cat" data-v="">Todas</button>${catList().map(c=>`<button class="chip ${UI.cat===c[0]?'on':''}" data-act="cat" data-v="${c[0]}">${cico(c,16)}${c[0]}</button>`).join('')}</div>
-  <div class="delta" style="margin:0 4px 6px;color:var(--ink2)">${T.txs.length} lançamento${T.txs.length===1?'':'s'} em ${ymLabel(UI.ym).toLowerCase()} · <b style="color:var(--ink)">${money(T.tx)}</b></div><div id="list">${txList()}</div>`;
+  const T=totals(UI.ym),fl=UI.cat?sum(T.txs.filter(t=>t.cat===UI.cat)):null;
+  return`<section class="card hero" style="padding:14px 16px"><div class="lbl">Total de gastos em ${ymLabel(UI.ym).toLowerCase()}</div><div class="big" style="font-size:34px;margin:2px 0">${money(T.tx)}</div><div class="delta">${T.txs.length} lançamento${T.txs.length===1?'':'s'}${fl!=null?` · só ${esc(UI.cat)}: <b>${money(fl)}</b>`:''}</div></section>
+  <div class="bar"><input class="inp" id="q" type="search" placeholder="Buscar gasto…" value="${esc(UI.q)}"><button class="btn" data-act="addTx">+ Novo gasto</button></div>
+  <div class="chips"><button class="chip ${UI.cat?'on':''}" data-act="fopen">Filtrar por categoria${UI.cat?': '+esc(UI.cat):''} ${UI.fopen?'▴':'▾'}</button>${UI.cat?'<button class="chip" data-act="cat" data-v="">✕ Limpar filtro</button>':''}</div>
+  ${UI.fopen?`<div class="chips"><button class="chip ${UI.cat?'':'on'}" data-act="cat" data-v="">Todas</button>${catList().map(c=>`<button class="chip ${UI.cat===c[0]?'on':''}" data-act="cat" data-v="${c[0]}">${cico(c,16)}${c[0]}</button>`).join('')}</div>`:''}
+  <div id="list">${txList()}</div>`;
 }
 function vCartoes(){
   const T=totals(UI.ym);let h=`<div class="bar"><button class="btn" data-act="addBill">+ Lançar fatura</button><button class="btn sec" data-act="addCard">+ Cadastrar cartão</button></div>`;
@@ -422,7 +424,7 @@ function render(){
   $('#mlabel').textContent=ymLabel(UI.ym);$('#btn-hoje').hidden=UI.ym===todayStr().slice(0,7);
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===UI.tab));
   const keepQ=a&&a.id==='q'?[a.selectionStart,true]:null;
-  $('#view').innerHTML=alertsHtml()+VIEWS[UI.tab]();drawCharts();
+  $('#view').innerHTML=(UI.tab==='resumo'?alertsHtml():'')+VIEWS[UI.tab]();drawCharts();
   if(keepQ){const q=$('#q');if(q){q.focus();q.setSelectionRange(keepQ[0],keepQ[0])}}
   if(UI.tab==='resumo'){const t=totals(UI.ym).total;if(lastTotal!=null&&t!==lastTotal)$('#bigtotal')?.classList.add('pulse');lastTotal=t}
 }
@@ -491,7 +493,8 @@ const ACT={
   editBill(a,e){if(e.target.closest('[data-act=paid]'))return;const b=S.bills.find(x=>x.id===a.dataset.id);if(b)formBill(b.kind,b)},
   editCard(a){formCard(S.cards.find(x=>x.id===a.dataset.id))},
   pickcat(a){$$('#f-cat .chip').forEach(c=>c.classList.toggle('on',c===a))},
-  cat(a){UI.cat=a.dataset.v;render()},ut(a){UI.ut=a.dataset.v;render()},
+  fopen(){UI.fopen=!UI.fopen;render()},
+  cat(a){UI.cat=a.dataset.v;UI.fopen=false;render()},ut(a){UI.ut=a.dataset.v;render()},
   paid(a,e){e.stopPropagation();const b=S.bills.find(x=>x.id===a.dataset.id);if(!b)return;save('bills',{...b,paid:true,paidAt:todayStr()});toast('✓ '+billName(b)+' marcada como paga');render()},
   del(a){if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Confirmar exclusão';return}
     const k=a.dataset.k,id=a.dataset.id;
