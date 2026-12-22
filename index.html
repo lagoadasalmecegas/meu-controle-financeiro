@@ -161,6 +161,9 @@ body:not(.pro) .yh{color:var(--ink)}.yh{display:flex;align-items:center;justify-
 .gbx{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:14px}.pin{font-size:12.5px;color:var(--ink2);margin:2px 4px 6px}
 .im{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--gl);opacity:.62}.im.on{opacity:1}.im>input{width:22px;height:22px;margin:0;accent-color:var(--brand)}.im b{display:block;font-weight:600;font-size:14.5px;overflow-wrap:anywhere}.im small{color:var(--ink2);font-size:12px}.im span{font-weight:650;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}.im select{display:block;width:100%;height:36px;margin-top:5px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);padding:0 8px;font-size:14px}.im em{display:block;font-style:normal;font-size:12.5px;color:var(--ink2);margin-top:4px}.im em.w{color:var(--warn)}.im em.g{color:var(--ok)}
 .sheet .acts.fix .btn{white-space:normal}
+.qk .ql{display:block;font-weight:700;font-size:16.5px;color:var(--ink);margin:0 0 10px}.qr{display:flex;gap:10px}.qr input{flex:1;min-width:0;height:58px;border:2px solid var(--neon);background:var(--bg);color:var(--ink);border-radius:16px;padding:0 16px;font-size:20px}.qr input::placeholder{color:var(--ink2);opacity:.8}.qr input:focus{outline:3px solid rgba(69,224,58,.3)}.qr button{flex:none;width:58px;height:58px;border:0;border-radius:16px;background:var(--neon);color:#062108;display:grid;place-items:center}.qr button.on{background:#ff5a5a;color:#fff;animation:qp 1s infinite alternate}@keyframes qp{to{box-shadow:0 0 0 7px rgba(255,90,90,.25)}}
+.qh{font-size:13.5px;color:var(--ink2);margin-top:10px}.qo{background:var(--soft);border-radius:16px;padding:14px;margin-top:12px}.qm{color:var(--ink2);font-size:14.5px}.qt{font-size:14px;color:var(--ink2)}.qv{font-size:28px;font-weight:750;line-height:1.2}.qs{font-size:14px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}.qs b{color:var(--ink)}.qw{color:var(--warn)}.qd{margin:10px 0 0}.qd div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--gl);font-size:14.5px}.qd dt{color:var(--ink2)}.qd dd{margin:0;overflow-wrap:anywhere}.qd small{color:var(--ink2);font-size:12.5px}.qd .qa{color:var(--warn)}@media(max-width:350px){.qd div{grid-template-columns:86px minmax(0,1fr)}}.qd+.qs{margin-top:8px}.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qb .btn{flex:1 1 30%;min-height:48px;padding:10px 8px}.qb .btn:first-child:not(:only-child):not(.sec){flex-basis:100%}.qb .btn.sec{background:#2a372e}
+.td .tl{font-size:15px;color:var(--ink2)}.td .tv0{font-size:clamp(38px,13vw,58px);font-weight:750;line-height:1.1;letter-spacing:-.02em;color:var(--neon);white-space:nowrap;margin:2px 0 6px}.td.no .tv0{color:var(--bad)}.td .ts{margin:0;font-size:14px;color:var(--ink2)}
 .gb{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--ink2)}.gt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-variant-numeric:tabular-nums}.gp{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}.gp i{display:block;height:100%;border-radius:3px;background:var(--gr)}.gm{margin-top:7px;font-weight:650;font-size:13.5px}.cbr .gt span{font-weight:400;overflow:visible;white-space:normal}
 .gb.warn{background:var(--warnbg)}.gb.warn .gm{color:var(--warn)}.gb.warn .gp i{background:var(--warn)}.gb.bad{background:var(--badbg)}.gb.bad .gm{color:var(--bad)}.gb.bad .gp i{background:var(--bad)}
 .pro main .btn.sec{color:var(--ink)}
@@ -233,7 +236,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='19'; /* igual ao numero em sw.js */
+const VER='21'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -243,7 +246,7 @@ const TYPE={tx:'tx',cards:'card',bills:'bill',inc:'inc',places:'place',moves:'mo
 let col=null,synced=false,syncState='local';const chain={};
 const q=(key,fn)=>{chain[key]=(chain[key]||Promise.resolve()).then(fn).catch(()=>{})};
 function push(kind,it){const t=TYPE[kind],body={...it,t};delete body.u;q(t+it.id,()=>col.doc(t+'_'+it.id).set(body).catch(e=>{it.u=1;persist();throw e}))}
-function save(kind,item){const a=S[kind],i=a.findIndex(x=>x.id===item.id),it={...item};if(i>=0)a[i]=it;else a.push(it);if(col){delete it.u;push(kind,it)}else it.u=1;persist()}
+function save(kind,item){if(UI.qf&&['tx','inc','bills','parc','moves','biz'].includes(kind)){UI.qf=0;UI.qn=''}const a=S[kind],i=a.findIndex(x=>x.id===item.id),it={...item};if(i>=0)a[i]=it;else a.push(it);if(col){delete it.u;push(kind,it)}else it.u=1;persist()}
 function remove(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);const key=TYPE[kind]+'_'+id;if(col)q(key,()=>col.doc(key).delete());else S.del.push(key);persist()}
 function saveCfg(){persist();if(col)q('cfg_main',()=>col.doc('cfg_main').set({t:'cfg',budget:S.cfg.budget||0,income:S.cfg.income||0,opening:S.cfg.opening||0,goals:S.cfg.goals||{},biz:!!S.cfg.biz}).catch(e=>{S.cfgU=true;persist()}));else S.cfgU=true}
 function setSync(s){syncState=s;const e=$('#sync'),m={local:[ic('disquete',16),'Salvo neste navegador'],wait:['☁️','Conectando…'],cloud:['☁️','Salvo na sua conta'],slow:['⚠️','Sem conexão com a conta']}[s]||['',''];e.title=m[1];e.innerHTML=m[0]+' <span class="st">'+m[1]+'</span>'}
@@ -836,6 +839,170 @@ function impSave(){
   IMP=null;closeSheet();toast(`✓ ${n} lançamento${n===1?' entrou':'s entraram'}`+(skip?` · ${skip} de mudar de lugar ${skip===1?'ficou':'ficaram'} de fora: escolha de qual lugar é o extrato`:''));render()}
 function impUndo(){const I=S.imp;if(!I)return;for(const k of['tx','inc','bills','moves'])S[k].filter(x=>x.bt===I.bt).forEach(x=>remove(k,x.id));(I.prev||[]).forEach(([k,o])=>{if(S[k].some(x=>x.id===o.id))save(k,o)});S.imp=null;persist();toast('Importação desfeita');render()}
 const impAdj=()=>`<section class="card"><h3>Trazer extrato do banco <small style="font-weight:400;color:var(--ink2)">opcional</small></h3><p class="sub">Baixe o extrato no aplicativo do banco, em OFX ou CSV, e escolha o arquivo aqui. Você confere tudo antes. O arquivo é lido só neste aparelho e não vai para a internet.</p><div class="acts"><button class="btn sec" data-act="impPick">Escolher arquivo do extrato</button></div><input type="file" id="ex" hidden>${S.imp?`<div class="row" style="cursor:default;margin-top:8px"><div class="rt"><b>Última vez: ${S.imp.n} lançamento${S.imp.n===1?'':'s'}</b><small>Em ${fmtD(S.imp.at)}</small></div><button class="mini" data-act="impUndo">Desfazer</button></div>`:''}</section>`;
+/* ---------- anotar rapido ----------
+   qkRead(texto) so interpreta. Nada e gravado antes do toque em "Salvar" */
+const NW={ZERO:0,UM:1,UMA:1,DOIS:2,DUAS:2,TRES:3,QUATRO:4,CINCO:5,SEIS:6,SETE:7,OITO:8,NOVE:9,DEZ:10,ONZE:11,DOZE:12,TREZE:13,QUATORZE:14,CATORZE:14,QUINZE:15,DEZESSEIS:16,DEZESSETE:17,DEZOITO:18,DEZENOVE:19,VINTE:20,TRINTA:30,QUARENTA:40,CINQUENTA:50,SESSENTA:60,SETENTA:70,OITENTA:80,NOVENTA:90,CEM:100,CENTO:100,DUZENTOS:200,DUZENTAS:200,TREZENTOS:300,TREZENTAS:300,QUATROCENTOS:400,QUATROCENTAS:400,QUINHENTOS:500,QUINHENTAS:500,SEISCENTOS:600,SEISCENTAS:600,SETECENTOS:700,SETECENTAS:700,OITOCENTOS:800,OITOCENTAS:800,NOVECENTOS:900,NOVECENTAS:900};
+/* numero falado vira algarismo: "cento e vinte e cinco" -> 125. "um/uma" sozinho nao conta ("uma pizza 40") */
+function qkNums(t){
+  const W=t.split(' '),out=[],key=w=>upC(w).replace(/[.,;!?]+$/,'');let i=0;
+  while(i<W.length){let j=i,tot=0,cur=0,n=0,last=1e9,k=key(W[j]);
+    if((k in NW||k==='MIL')&&!(k==='MIL'&&/^\d+([.,]\d+)?$/.test(out.at(-1)||''))){
+      while(j<W.length){k=key(W[j]);if(k==='MIL'){if(tot)break;tot=(cur||1)*1000;cur=0;last=1e9;n++;j++}
+        else if(k in NW){const v=NW[k],sz=v>=100?100:v>=20?10:1;if(sz>=last&&!(last===1e9))break;cur+=v;last=v>=100?100:v>=20?10:1;n++;j++}
+        else if(k==='E'&&j+1<W.length&&(key(W[j+1])==='MIL'||key(W[j+1]) in NW)){const v=NW[key(W[j+1])],sz=v>=100?100:v>=20?10:1;if(v==null||(sz>=last&&last!==1e9))break;j++}
+        else break}
+      if(n===1&&/^UMA?$/.test(key(W[i]))&&!/^(REAL|REAIS|CENTAVOS?|CONTOS?)$/.test(key(W[j]||''))){out.push(W[i]);i++;continue}
+      out.push(String(tot+cur));i=j;continue}
+    out.push(W[i]);i++}
+  return out.join(' ').replace(/\b(\d+(?:[.,]\d+)?) mil\b(?: e (\d{1,3})\b(?! ?centavos)|(?: (\d{1,3})\b))?/gi,(m,a,b,c)=>String(Math.round(parseFloat(a.replace(',','.'))*1000)+(+(b||c)||0)))}
+const QM='(?:reais|real|contos?|pilas?|paus?|conto de reis)';
+function qkAmt(t){
+  const val=s=>parseAmt(s),hit=(m,v)=>({v,at:m.index,len:m[0].length});let m;
+  if(m=t.match(new RegExp('(?:r\\$ ?)?(\\d[\\d.]*) ?'+QM+' e (\\d{1,2})(?: ?centavos)?(?!\\d)','i')))return hit(m,r2(val(m[1])+(+m[2])/100));
+  if(m=t.match(/(\d[\d.]*) e (\d{1,2}) ?centavos/i))return hit(m,r2(val(m[1])+(+m[2])/100));
+  if(m=t.match(/(\d{1,2}) ?centavos/i))return hit(m,+m[1]/100);
+  const cur=[...t.matchAll(new RegExp('r\\$ ?(\\d[\\d.,]*\\d|\\d)|(\\d[\\d.,]*\\d|\\d) ?'+QM+'(?![a-zà-ú])','gi'))];
+  if(cur.length>1)return{many:1};if(cur.length)return hit(cur[0],val(cur[0][1]||cur[0][2]));
+  if(m=t.match(/(?<![\d.,])\d[\d.]*,\d{1,2}(?!\d)|(?<![\d.,])\d+\.\d{2}(?!\d)/))return hit(m,val(m[0]));
+  const all=[...t.matchAll(/(?<![\d.,\p{L}])\d[\d.]*(?![\p{L}\d]|[.,]\d)/gu)].filter(x=>val(x[0])>0);if(!all.length)return null;
+  if(m=t.match(/\b(?:por|deu|foi|custou|total de|valor de) (\d[\d.]*)(?![\d,])/i))return hit({0:m[1],index:m.index+m[0].length-m[1].length},val(m[1]));
+  if(all.length===1)return hit(all[0],val(all[0][0]));
+  /* "2 pizzas 80": fica com o maior */
+  const b=all.reduce((a,x)=>val(x[0])>val(a[0])?x:a);return hit(b,val(b[0]))}
+function qkDate(t){
+  const td=todayStr(),y=+td.slice(0,4),mo=+td.slice(5,7),back=n=>{const d=new Date(y,mo-1,+td.slice(8)-n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};let m;
+  if(m=t.match(/\bante ?-?ontem\b/i))return{d:back(2),m};if(m=t.match(/\bontem\b/i))return{d:back(1),m};if(m=t.match(/\bamanh[ãa]\b/i))return{d:back(-1),m};if(m=t.match(/\bhoje\b/i))return{d:td,m};
+  if(m=t.match(/\b(?:no |em )?(?:dia )?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/i)){const d=impDate(pad(+m[1])+'/'+pad(+m[2])+'/'+(m[3]||y));if(d)return{d,m}}
+  if(m=t.match(/\b(?:no |todo )?dia (\d{1,2})\b(?! ?(?:reais|real))/i)){const n=+m[1];if(n>=1&&n<=daysIn(td.slice(0,7)))return{d:td.slice(0,8)+pad(n),m}}
+  return{d:td}}
+/* palavras do dia a dia, antes da lista de lojas do extrato */
+const QW=[['u:Energia',/\b(LUZ|ENERGIA)\b/],['u:Água',/\bCONTA (DE |D )?AGUA\b|\bPAG\w* (A )?AGUA\b|^AGUA$/],['u:Gás',/\b(BOTIJAO|GAS DE COZINHA|GAS)\b/],['u:Internet',/\b(INTERNET|WI ?-?FI)\b/],['u:Telefone',/\b(TELEFONE|CREDITO (DE |NO |PRO |DO )?CELULAR|CONTA DO CELULAR|RECARGA)\b/],['u:Aluguel',/\bALUGUEL\b/],
+['t:Farmácia',/\b(FARMACIA|REMEDIOS?)\b/],['t:Pets',/\b(RACAO|CACHORRO|GATO|PET|VETERINARIO)\b/],['t:Filhos',/\b(FRALDAS?|BRINQUEDOS?|FILH[OA]S?|LEITE DO BEBE|MESADA)\b/],['t:Combustível',/\b(GASOLINA|ETANOL|ALCOOL|DIESEL|COMBUSTIVEL|ABASTECI\w*|POSTO(?! DE SAUDE))\b/],
+['t:Restaurante / delivery',/\b(ALMOCO|JANTAR?|LANCHE|MERENDA|MARMITA|PIZZAS?|HAMBURGUER|SALGADO|ACAI|SORVETE|CERVEJAS?|CHURRASCO|IFOOD|RESTAURANTE|PADARIA|PASTEL|COXINHA|CAFE)\b/],['t:Supermercado',/\b(MERCADO(?! ?(LIVRE|PAGO))|SUPERMERCADO|FEIRA|MERCEARIA|BODEGA|COMPRAS DO MES|ACOUGUE|CARNE|FRUTAS?|VERDURAS?|PAO)\b/],
+['t:Transporte / app',/\b(UBER|TAXI|ONIBUS|PASSAGEM|MOTO ?TAXI|99|ESTACIONAMENTO|PEDAGIO|OFICINA|PNEU|MECANICO)\b/],['t:Saúde / consultas',/\b(MEDICO|DENTISTA|CONSULTA|EXAME)\b/],['t:Beleza / cuidados',/\b(CABELO|UNHAS?|BARBA|BARBEIRO|SALAO|MANICURE)\b/],['t:Vestuário',/\b(ROUPAS?|CAMISAS?|CALCA|SAPATOS?|TENIS|SANDALIA|CHINELO|VESTIDO)\b/],['t:Presentes / doações',/\b(PRESENTES?|DIZIMO|OFERTA|DOACAO)\b/],['t:Lazer',/\b(CINEMA|PRAIA|SHOW|PASSEIO|FESTA|JOGO)\b/],['t:Viagem',/\b(VIAGEM|HOTEL|POUSADA)\b/],['t:Moradia / casa',/\b(CONSTRUCAO|PEDREIRO|MOVEIS|CIMENTO|TINTA|CONSERTO|DIARISTA|FAXINA)\b/]];
+const QI=[['Vendas',/\b(CLIENTES?|VENDI|VENDAS?)\b/],['Extra / bico',/\b(BICO|EXTRA|DIARIA|FREELA\w*|SERVICO)\b/]];
+function qkRead(txt){
+  let t=qkNums(String(txt).replace(/\s+/g,' ').trim());if(!t)return null;
+  const U0=upC(t);let par=0,m;
+  if(m=t.match(/\b(?:em|de) (\d{1,2}) ?(?:x|vezes|parcelas)\b|\b(\d{1,2}) ?x\b(?! ?\d)/i)){par=+(m[1]||m[2]);t=t.replace(m[0],' ')}
+  const D=qkDate(t);if(D.m)t=t.slice(0,D.m.index)+' '+t.slice(D.m.index+D.m[0].length);
+  t=t.replace(/\b99 ?(pop|app|t[aá]xi|moto)\b/ig,'Uber');
+  const A=qkAmt(t);if(!A)return{need:'Falta o valor. Exemplo: mercado 180'};if(A.many)return{need:'Achei mais de um valor. Anote um de cada vez.'};if(!(A.v>0))return{need:'Falta o valor. Exemplo: mercado 180'};
+  const rest=(t.slice(0,A.at)+' '+t.slice(A.at+A.len)).replace(/\s+/g,' ').trim(),U=upC(rest),x={amount:A.v,date:D.d};
+  const inV=/\b(RECEBI|RECEBER|GANHEI|ENTROU|CAIU|VENDI|ME PAG(OU|ARAM)|ME DE(U|RAM)|DEVOLVERAM|REEMBOLSO|ESTORNO|DEPOSITARAM)\b/.test(U),outV=/\b(PAGUEI|PAGAR|GASTEI|COMPREI|COMPRAR|ABASTECI|PAGO|DEI|EMPRESTEI)\b/.test(U),inN=/\b(SALARIO|BOLSA FAMILIA|APOSENTADORIA|INSS|AUXILIO|PENSAO|FGTS|VENDAS?|COMISSAO|BICO)\b/.test(U);
+  x.inc=inV||(inN&&!outV);
+  const pl=S.places.filter(p=>!/FATURA/.test(U)).find(p=>(' '+U+' ').includes(' '+upC(p.name)+' '));if(pl)x.pl=pl.id;
+  x.method=/\bPIX\b/.test(U)?'Pix':/\bDEBITO\b/.test(U)?'Débito':/\b(DINHEIRO|ESPECIE)\b/.test(U)?'Dinheiro':/\bBOLETO\b/.test(U)?'Boleto':'';
+  let d=' '+rest.replace(/\bme (pagou|pagaram|deu|deram)\b/i,' ')+' ';if(pl)d=d.replace(new RegExp('\\s(?:(?:n|d|pel)[oa]|em|de|com)?\\s*'+pl.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s','i'),' ');
+  d=d.replace(/\s(?:n?o |com |em |de |por |via |pelo )?(?:pix|d[eé]bito|dinheiro|esp[eé]cie|boleto|cart[aã]o(?: de)?(?: cr[eé]dito)?|cr[eé]dito)(?=\s)/gi,' ').replace(/\s(?:eu|j[aá]|hoje|agora|vou|recebi|receber|ganhei|entrou|caiu|paguei|pagar|gastei|comprei|comprar|r\$|reais|real|me|foi|deu|custou)(?=\s)/gi,' ').replace(/\s+/g,' ').trim();
+  for(let i=0;i<4;i++)d=d.replace(/^(?:o|a|os|as|um|uma|de|do|da|dos|das|no|na|nos|nas|em|com|por|pra|para|pro|e|que)\s+/i,'').replace(/\s+(?:o|a|de|do|da|no|na|em|com|por|pra|para|pro|e|que)$/i,'').replace(/^(?:o|a|de|do|da|no|na|em|com|por|pra|para|pro|e)$/i,'');
+  d=d.replace(/^[\s,.;:-]+|[\s,.;:-]+$/g,'').slice(0,60);x.desc=d?d[0].toUpperCase()+d.slice(1):'';
+  const ud=upC(x.desc);
+  if(/\b(SAQUEI|SAQUE|SACAR|GUARDEI|GUARDAR|TRANSFERI PRA MIM|APLIQUEI|INVESTI)\b/.test(U))return{...x,k:'mv'};
+  if(x.inc){const h=ud&&S.inc.find(i=>upC(i.desc)===ud&&INC.includes(i.type)),r=[...RI.filter(r=>r[0]!=='Vendas'),...QI,RI.find(r=>r[0]==='Vendas')].find(r=>r[1].test(U));x.type=h?h.type:r?r[0]:'Outros';x.sure=!!(h||r);x.k='inc';x.got=x.date<=todayStr();return x}
+  if(/\bFATURA\b/.test(U)||/^(CARTAO|CARTAO DE CREDITO)$/.test(ud)){const o=S.bills.filter(b=>b.kind==='card'&&!b.paid&&dayDiff(todayStr(),b.due)<=35),n=o.filter(b=>upC(billName(b)).split(' ').some(w=>w.length>3&&w!=='FATURA'&&w!=='CARTAO'&&(' '+U+' ').includes(' '+w+' '))),L=n.length?n:o;L.sort((a,b)=>a.due.localeCompare(b.due));return{...x,k:'fat',bill:n.length||o.length===1?L[0]:null}}
+  const cw=c=>upC(c.name).split(' ').filter(w=>w.length>2&&w!=='CARTAO'),cd=S.cards.find(c=>cw(c).length&&cw(c).every(w=>(' '+U0+' ').includes(' '+w+' ')));
+  if(cd&&(par>1||/\bCARTAO\b|\bCREDITO\b/.test(U0))){x.cardId=cd.id;const ws=cw(cd),L=x.desc.split(' ').filter(w=>!ws.includes(upC(w)));while(L.length&&/^(no|na|do|da|de|em|com)$/i.test(L.at(-1)))L.pop();x.desc=L.join(' ')}
+  if(par>1)return{...x,k:'parc',n:Math.min(60,par)};
+  if(/\bCREDITO\b(?! (DE |NO |PRO |DO )?CELULAR)|\bCARTAO\b/.test(U0)&&!/\bDEBITO\b/.test(U0))x.card=1;
+  /* 1o categorias da pessoa; 2o o que ela ja usou; 3o palavras do dia a dia; 4o nome da categoria; 5o lojas conhecidas */
+  const has=n=>upC(n).length>2&&(' '+U+' ').includes(' '+upC(n)+' '),uc=S.ucats.find(u=>has(u.name)),h=ud&&[...S.tx].reverse().find(i=>upC(i.desc)===ud),w=QW.find(r=>r[1].test(U)),cn=CATS.find(c=>has(c[0])||has(short(c[0]))),ru=RU.find(r=>r[1].test(U));
+  if(w&&w[0]==='u:Água'&&x.amount<15&&!/CONTA|PAG/.test(U)){x.k='tx';x.cat='Supermercado';x.sure=true;return x}
+  const k=uc?'t:'+uc.name:h?'t:'+h.cat:w?w[0]:cn&&cn[0]!=='Outros'?'t:'+cn[0]:ru?ru[0]:'';
+  x.sure=!!k;
+  if(k[0]==='u'){x.k='util';x.type=k.slice(2);const B=S.bills.filter(b=>b.kind==='util'&&b.type===x.type),o=B.filter(b=>!b.paid&&Math.abs(dayDiff(b.due,x.date))<=25);o.sort((a,b)=>Math.abs(dayDiff(a.due,x.date))-Math.abs(dayDiff(b.due,x.date)));x.bill=o[0]||null;x.dup=!x.bill&&B.find(b=>b.paid&&b.due.slice(0,7)===x.date.slice(0,7))||null}
+  else{x.k='tx';x.cat=k?k.slice(2):'Outros'}
+  return x}
+/* compra no cartao: a mesma conta que o formulario de parcelada faz */
+function qkBuy(x){const c=S.cards.find(c=>c.id===x.cardId)||S.cards[0];if(!c)return null;
+  const p={cardId:c.id,total:x.amount,n:x.n||1,first:firstFat(c,x.date),date:x.date,desc:x.desc||'Compra no cartão'};return{c,p,L:parcPlan(p,c),guess:!x.cardId&&S.cards.length>1}}
+/* saque sai do banco e vai para a mao; guardar vai para o lugar que a pessoa falou */
+function qkMv(x){
+  const U=upC(UI.qn||''),cash=S.places.find(p=>/DINHEIRO|\bMAO\b|CARTEIRA|BOLSO/.test(upC(p.name))),save=/\b(GUARD|APLIQ|INVEST)/.test(U),box=S.places.find(p=>/POUP|COFR|RESERVA|CAIXINHA|INVEST/.test(upC(p.name)));let from,to,gf=true,gt=true;
+  if(save){to=x.pl||box?.id||'';gt=!x.pl;const f=S.places.find(p=>p.id!==to&&p!==cash)||S.places.find(p=>p.id!==to);from=f?f.id:''}
+  else{to=cash?.id||'';from=x.pl&&x.pl!==to?x.pl:(S.places.find(p=>p.id!==to)?.id||'');gf=!(x.pl&&x.pl===from)}
+  return{from,to,gf,gt,ok:from!==to}}
+const plN=id=>S.places.find(p=>p.id===id)?.name||'Geral';
+function qkOut(){
+  const x=qkRead(UI.qn||'');if(!x)return'';
+  const b=(a,t,c)=>`<button class="btn ${c||''}" data-act="${a}">${t}</button>`,no=b('qkCancel','Cancelar','sec'),ed=b('qkEdit','Mudar','sec'),v=money(x.amount),au=' <small class="qa">o app escolheu</small>';
+  if(x.need)return`<div class="qo"><div class="qm">${esc(x.need)}</div><div class="qb">${no}</div></div>`;
+  const when=(x.date===todayStr()?'Hoje, ':'')+fmtD(x.date),box=(t,big,rows,note,btns)=>`<div class="qo"><div class="qt">${t}</div><div class="qv">${big}</div><dl class="qd">${rows.filter(Boolean).map(([k,val])=>`<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>${note?`<div class="qs">${note}</div>`:''}<div class="qb">${btns}${no}</div></div>`,
+    bz=S.cfg.biz&&['tx','inc','util'].includes(x.k)&&!x.card?b('qkBiz','É do meu negócio','sec'):'',U=' '+upC(UI.qn)+' ',said=n=>U.includes(' '+upC(n)+' '),
+    plR=(lab,o)=>{if(!S.places.length)return null;const id=x.pl||(o&&placeOf(o)?.id)||'';return[lab,id?esc(plN(id)):'Geral <small class="qa">nenhum lugar escolhido</small>']},
+    was=o=>Math.abs(o.amount-x.amount)>.004?`Estava ${money(o.amount)} e vai ficar ${v}.`:'';
+  if(x.k==='mv'){
+    if(!S.places.length)return box('Isso não é gasto',v,[],'Sacar ou guardar só muda o dinheiro de lugar. Anote quando usar o dinheiro. Se quiser acompanhar, cadastre seus lugares em Ajustes.',ed);
+    const m=qkMv(x),B=placeBal(todayStr()),row=(id,g)=>`<b>${esc(plN(id))}</b>${g?au:''}<br><small>tem ${money(B[id])} e fica com ${money(r2(B[id]+(id===m.from?-x.amount:x.amount)))}</small>`;
+    return m.ok?box('Mover dinheiro',v,[['Sai de',row(m.from,m.gf)],['Vai para',row(m.to,m.gt)],['Dia',when]],'Não é gasto. O dinheiro só muda de lugar.'+(B[m.from]<x.amount?` <span class="qw">⚠ ${esc(plN(m.from))} vai ficar negativo.</span>`:''),b('qkSave','✓ Mover')+b('qkMove','Mudar','sec')):box('Mover dinheiro',v,[],'Escolha de onde sai e para onde vai.',b('qkMove','Escolher os lugares'))}
+  if(x.k==='parc'||x.card){
+    const q=qkBuy(x),deb=x.card&&x.k==='tx'?b('qkDeb','Foi no débito','sec'):'';if(!q)return box('Compra no cartão de crédito',v,[],'Você ainda não cadastrou o cartão.',b('qkParc','Cadastrar cartão')+deb);
+    const{c,p,L}=q,v0=L[0].v,v1=L.at(-1).v,k0=L.filter(y=>y.v===v0).length,past=L.filter(y=>y.how==='past').length;
+    return box('Compra no cartão de crédito',v,[['O que é',`<b>${esc(p.desc)}</b>`],[p.n>1?'Parcelas':'Pagamento',p.n>1?`<b>${p.n}x de ${money(v1)}</b>${v0!==v1?`<br><small>${k0===1?'a primeira':'as '+k0+' primeiras'} de ${money(v0)}</small>`:''}`:'1x'],['Cartão',`<b>${esc(c.name)}</b>${q.guess?au:''}`],[p.n>1?'1ª parcela vence':'Vence',`<b>${fmtD(L[0].due)}/${L[0].due.slice(0,4)}</b>`],p.n>1?['Última',esc(ymLabel(addM(p.first,p.n-1)).toLowerCase())]:null,['Comprou em',when]],'Entra na fatura do cartão, não no gasto de hoje.'+(past?` <span class="qw">${past===1?'1 parcela é de fatura que já passou e não entra':past+' parcelas são de faturas que já passaram e não entram'}.</span>`:''),b('qkSave',p.n>1?'✓ Lançar parcelas':'✓ Lançar no cartão')+b('qkParc','Mudar','sec')+deb)}
+  if(x.k==='fat')return x.bill?box('Pagar '+esc(billName(x.bill)),v,[['Vence',fmtD(x.bill.due)],plR('Sai de',x.bill)],was(x.bill),b('qkSave','✓ Marcar como paga')+ed):box('Fatura de cartão',v,[],'Confira o cartão antes de salvar.',b('qkEdit','Conferir e salvar'));
+  if(x.k==='inc')return box(x.got?'Recebi':'Vou receber',`<span class="pos">+ ${v}</span>`,[['De onde veio',`<b>${esc(x.desc||x.type)}</b>`],['Tipo',esc(x.type)+(said(x.type)?'':au)],plR('Entra em'),['Dia',when]],'',b('qkSave','✓ Salvar')+ed+bz);
+  if(x.k==='util')return box(x.bill?'Pagar '+esc(billName(x.bill)):'Conta paga',v,[['Conta',`<b>${esc(utl(x.type))}</b>${said(x.type)?'':au}`],x.bill?['Vence',fmtD(x.bill.due)]:null,plR('Sai de',x.bill),['Pago em',when]],[x.bill?was(x.bill):'',x.dup?`<span class="qw">⚠ Já tem ${esc(billName(x.dup))} de ${money(x.dup.amount)} paga neste mês. Confira se não é a mesma.</span>`:''].filter(Boolean).join(' '),b('qkSave',x.bill?'✓ Marcar como paga':'✓ Salvar')+ed+bz);
+  return box('Gastei',v,[x.desc&&upC(x.desc)!==upC(short(x.cat))?['Com o quê',`<b>${esc(x.desc)}</b>`]:null,['Categoria',`<b>${esc(short(x.cat))}</b>${x.sure&&!said(short(x.cat))&&!said(x.cat)?au:''}`],plR('Sai de'),['Pago com',esc(x.method||draft.method||'Pix')+(x.method?'':au)],['Dia',when]],x.sure?'':'<span class="qw">Não reconheci a categoria. Toque em Mudar para escolher.</span>',b('qkSave','✓ Salvar')+ed+bz)}
+function qkCancel(){if(VO)try{VO.abort?VO.abort():VO.stop()}catch(e){}qkDone();voSay('');qkShow();toast('Anotação apagada. Nada foi salvo.')}
+function qkSave(deb){
+  const x=qkRead(UI.qn||'');if(!x||x.need)return;
+  if((x.k==='parc'||x.card)&&!deb){const q=qkBuy(x);if(!q)return;const p={id:uid(),ts:Date.now(),...q.p};save('parc',p);applyParc(p);qkDone();toast(`✓ ${p.desc} em ${p.n}x no ${q.c.name}`);render();return}
+  if(x.k==='mv'){if(!S.places.length)return;const m=qkMv(x);if(!m.ok)return;const nm=id=>S.places.find(p=>p.id===id)?.name||'',o={id:uid(),ts:Date.now(),date:x.date,from:m.from,to:m.to,amount:x.amount,fromN:nm(m.from),toN:nm(m.to)};save('moves',o);qkDone();toast('✓ '+mvText(o));render();return}
+  if(!['tx','inc','util','fat'].includes(x.k)||(x.k==='fat'&&!x.bill))return;const P=x.pl?{pl:x.pl}:{},base={id:uid(),ts:Date.now()};let msg;
+  if(x.k==='tx'){save('tx',{...base,date:x.date,desc:x.desc||x.cat,cat:x.cat,method:x.method||(x.card?'Débito':draft.method||'Pix'),amount:x.amount,...P});msg=`Gasto de ${money(x.amount)} em ${short(x.cat)}`}
+  else if(x.k==='inc'){save('inc',{...base,date:x.date,desc:x.desc||x.type,type:x.type,amount:x.amount,got:x.got,gotAt:x.got?x.date:'',...P});msg=(x.got?'Recebido ':'A receber ')+money(x.amount)}
+  else if(x.bill){const o=x.bill;save('bills',{...o,...(o.pa&&o.amount!==x.amount?{pa:zeroPa(o.pa)}:{}),amount:x.amount,paid:true,paidAt:x.date<=todayStr()?x.date:todayStr(),...P});msg=billName(o)+' paga'}
+  else{const paid=x.date<=todayStr();save('bills',{...base,kind:'util',type:x.type,name:'',cons:'',due:x.date,amount:x.amount,paid,paidAt:paid?x.date:'',...P});msg=`${utl(x.type)} de ${money(x.amount)}`}
+  qkDone();UI.ym=x.date.slice(0,7);toast('✓ '+msg+(x.date===todayStr()?'':' em '+fmtD(x.date)));render()}
+function qkDone(){UI.qn='';UI.qtip='';const e=$('#qn');if(e){e.value='';e.blur()}}
+/* "Mudar": abre o formulario de sempre, ja preenchido */
+function qkEdit(){
+  const x=qkRead(UI.qn||'');if(!x)return;const set=(id,v)=>{const e=$('#'+id);if(e&&v!=null){e.value=v;e.dispatchEvent(new Event('change'))}},am=x.need?'':amtIn(x.amount);
+  if(x.k==='inc'){formInc();draftSel('#f-inc .chip',x.type);$('#f-got').checked=x.got}
+  else if(x.k==='util'||x.k==='fat'){if(x.bill)formBill(x.bill.kind,x.bill);else{formBill(x.k==='fat'?'card':'util');if(x.k==='util')set('f-type',x.type)}set('f-due',x.bill?x.bill.due:x.k==='fat'?null:x.date);$('#f-paid').checked=true}
+  else{formTx();draftSel('#f-cat [data-v]',x.cat);if(x.method)set('f-met',x.method)}
+  $('#f-amt').value=am;if(!x.need&&['tx','inc','mv'].includes(x.k)){set('f-date',x.date);$('#f-desc').value=x.desc||''}if(x.pl)set('f-pl',x.pl);UI.qf=1}
+const draftSel=(q,v)=>{const L=$$(q);if(L.some(b=>b.dataset.v===v))L.forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+function qkParc(){const x=qkRead(UI.qn||'');formParc(x.cardId);if(!$('#r-desc'))return;$('#r-desc').value=x.desc||'';$('#f-amt').value=amtIn(x.amount);$('#r-n').value=x.n||1;$('#f-date').value=x.date;$('#f-date').dispatchEvent(new Event('change'));UI.qf=1}
+function qkMove(){const x=qkRead(UI.qn||''),m=qkMv(x);formMove();$('#f-amt').value=amtIn(x.amount);$('#m-from').value=m.from;$('#m-to').value=m.to;$('#f-date').value=x.date;UI.qf=1}
+function qkBiz(){const x=qkRead(UI.qn||'');formBiz(x.inc?'in':'out');$('#f-amt').value=amtIn(x.amount);$('#f-desc').value=x.desc||'';$('#f-date').value=x.date;UI.qf=1}
+/* ---------- voz: so no aparelho ----------
+   processLocally=true obriga o navegador a transcrever no proprio celular. Se nao houver esse modo, NAO usa o do servidor:
+   mostra como falar pelo microfone do teclado */
+let VO=null;
+const TIPK='Toque no microfone 🎤 do teclado do seu celular e fale. O que você disser aparece aqui.';
+function voSay(t){UI.qtip=t;const e=$('#qtip');if(e){e.textContent=t;e.hidden=!t}}
+function voKey(){voSay(TIPK);const e=$('#qn');e?.focus()}
+async function voice(){
+  if(VO){VO.stop();return}
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition,o={langs:['pt-BR'],processLocally:true};
+  if(!R||!R.available||!('processLocally' in R.prototype)){voKey();return}
+  $('#qn')?.focus();let st='unavailable';try{st=await R.available(o)}catch(e){}
+  if(st==='downloadable'&&R.install){voSay('Preparando a voz em português neste aparelho. É só na primeira vez…');let ok=false;try{ok=await R.install(o)}catch(e){}if(!ok){voKey();return}st='available'}
+  if(st==='downloading'){voSay('A voz ainda está sendo preparada. Enquanto isso, use o microfone 🎤 do teclado.');return}
+  if(st!=='available'){voKey();return}
+  const r=new R();r.lang='pt-BR';r.processLocally=true;r.interimResults=true;r.continuous=false;if(r.processLocally!==true){voKey();return}
+  VO=r;const mic=()=>$('#qmic')?.classList.toggle('on',!!VO);
+  r.onresult=e=>{UI.qn=[...e.results].map(x=>x[0].transcript).join(' ').trim();const i=$('#qn');if(i)i.value=UI.qn;qkShow()};
+  r.onerror=e=>{VO=null;mic();if(e.error==='not-allowed')voSay('O microfone está bloqueado. Libere nas permissões do navegador ou use o 🎤 do teclado.');else if(e.error==='no-speech')voSay('Não ouvi nada. Toque e fale de novo.');else if(e.error!=='aborted')voKey()};
+  r.onend=()=>{VO=null;mic();if(UI.qn){voSay('');$('#qn')?.blur()}};
+  try{$('#qn')?.blur();r.start();voSay('Ouvindo… fale, por exemplo: “mercado cento e oitenta”');mic()}catch(e){VO=null;voKey()}}
+const qkShow=()=>{const e=$('#qout');if(e)e.innerHTML=qkOut()};
+const quickCard=()=>`<section class="card qk"><label for="qn" class="ql">Anotar rápido</label><div class="qr"><input id="qn" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="none" maxlength="120" placeholder="Ex.: mercado 180" value="${esc(UI.qn||'')}"><button id="qmic" class="${VO?'on':''}" data-act="voice" aria-label="Falar o gasto"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div><div id="qtip" class="qh" ${UI.qtip?'':'hidden'}>${esc(UI.qtip||'')}</div><div id="qout" aria-live="polite">${qkOut()}</div></section>`;
+/* ---------- quanto posso gastar hoje ----------
+   sobra do mes = o que entrou (e o que falta entrar) menos tudo que saiu e as contas do mes. Se a meta for mais apertada, vale a meta.
+   divide pelos dias que faltam, contando hoje; o que ja gastou hoje desconta so do dia de hoje */
+function dayPlan(){
+  const t=todayStr(),ym=t.slice(0,7),T=totals(ym),inc=+S.cfg.income||0,goal=+S.cfg.budget||0,en=T.rec+T.prev>0?r2(T.rec+T.prev):inc,days=daysIn(ym)-+t.slice(8)+1,spent=r2(sum(T.txs.filter(x=>x.date===t)));
+  if(!en&&!goal)return null;
+  const a=en?r2(en-T.total):null,b=goal?r2(goal-T.total):null,meta=a==null||(b!=null&&b<a),left=meta?b:a,day=Math.floor((left+spent)/days*100+1e-6)/100;
+  return{left,days,spent,meta,day,now:r2(day-spent),prev:T.rec+T.prev>0?T.prev:0,est:!(T.rec+T.prev>0)&&!!en&&!meta,late:T.unpaid}}
+function todayCard(){
+  if(UI.ym!==todayStr().slice(0,7))return'';const P=dayPlan();
+  if(!P)return`<section class="card td"><div class="tl">Quanto você pode gastar hoje?</div><p class="ts">Anote o que você recebe e o app calcula. Exemplo: “recebi 2000 salário”.</p></section>`;
+  const dd=P.days===1?'hoje é o último dia do mês':`faltam ${P.days} dias, contando hoje`,src=P.meta?'da sua meta':'do mês';
+  if(P.left+P.spent<=0)return`<section class="card td no"><div class="tl">Você pode gastar hoje</div><div class="tv0">R$ 0,00</div><p class="ts">${P.meta?`Você já passou ${money(-P.left)} da sua meta do mês.`:P.left<0?`Este mês já saiu ${money(-P.left)} a mais do que entrou.`:'O dinheiro deste mês já está todo comprometido.'} Se der, segure os gastos.</p></section>`;
+  return`<section class="card td ${P.now<=0?'no':''}"><div class="tl">Você pode gastar hoje</div><div class="tv0">${money(Math.max(0,P.now))}</div><p class="ts">${P.spent>0?(P.now<0?`Hoje você já gastou ${money(P.spent)}, passou ${money(-P.now)} do ideal do dia. Amanhã o app refaz a conta.`:`Já descontei ${money(P.spent)} que você gastou hoje.`)+' ':''}Sobram ${money(P.left)} ${src} e ${dd}.${P.prev>0&&!P.meta?` Já conta ${money(P.prev)} que você ainda vai receber.`:P.est?' Usei a renda que você previu em Ajustes.':''}${P.late>0?' As contas a pagar do mês já estão descontadas.':''}</p></section>`}
 function vCartoes(){
   const T=totals(UI.ym);let h=`<div class="bar"><button class="btn" data-act="addBill">+ Lançar fatura</button>${S.cards.length?'<button class="btn sec" data-act="addParc">+ Compra parcelada</button>':''}<button class="btn sec" data-act="addCard">+ Cadastrar cartão</button></div>`;
   const others=T.faturas.filter(x=>!x.cardId);if(!S.cards.length&&!others.length)return h+`<section class="card empty"><div class="em">${ic('cartao',52)}</div><p><b>Cadastre seus cartões</b><br>Informe o nome e o dia de vencimento; depois é só lançar o valor de cada fatura.</p><button class="btn" data-act="addCard">Cadastrar primeiro cartão</button></section>`;
@@ -912,7 +1079,7 @@ function render(){
   $('#mlabel').textContent=ymLabel(UI.ym);$('#btn-hoje').hidden=UI.ym===todayStr().slice(0,7);
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===UI.tab));
   const keepQ=a&&a.id==='q'?[a.selectionStart,true]:null;
-  $('#view').innerHTML=(UI.tab==='resumo'?alertsHtml():'')+VIEWS[UI.tab]();drawCharts();
+  $('#view').innerHTML=(UI.tab==='resumo'?quickCard()+todayCard()+alertsHtml():'')+VIEWS[UI.tab]();drawCharts();
   if(keepQ){const q=$('#q');if(q){q.focus();q.setSelectionRange(keepQ[0],keepQ[0])}}
   if(UI.tab==='resumo'){const t=totals(UI.ym).total;if(lastTotal!=null&&t!==lastTotal)$('#bigtotal')?.classList.add('pulse');lastTotal=t}
 }
@@ -924,9 +1091,9 @@ const sheet=$('#sheet'),ov=$('#ov');
 function openSheet(html){sheet.innerHTML='<button class="sx" data-act="close" aria-label="Fechar">✕</button>'+html;sheet.querySelector('.acts')?.classList.add('fix');sheet.querySelector('.acts')?.insertAdjacentHTML('afterbegin','<button class="btn sec" data-act="close">← Voltar</button>');fitOv();ov.classList.add('open');sheet.scrollTop=0;document.body.classList.add('lock')}
 const fitOv=()=>{const v=window.visualViewport;if(!v||v.scale>1.01)return;ov.style.top=v.offsetTop+'px';ov.style.bottom='auto';ov.style.height=v.height+'px'};
 window.visualViewport?.addEventListener('resize',fitOv);window.visualViewport?.addEventListener('scroll',fitOv);
-function closeSheet(){clearErr();ov.classList.remove('open');document.body.classList.remove('lock');sheet.innerHTML=''}
+function closeSheet(){UI.qf=0;clearErr();ov.classList.remove('open');document.body.classList.remove('lock');sheet.innerHTML=''}
 ov.addEventListener('mousedown',e=>{if(e.target===ov)closeSheet()});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='f-nc'){e.preventDefault();ACT.saveCat()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='qn'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='f-nc'){e.preventDefault();ACT.saveCat()}});
 function clearErr(){if(toast.err){$('#toast').classList.remove('show');toast.err=false}}
 function toast(m){toast.err=false;if(persist.bad&&m[0]==='✓')m='⚠ Não deu para salvar neste aparelho. Libere espaço ou saia da aba anônima e tente de novo.';const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 const defDate=()=>{const t=todayStr();return t.startsWith(UI.ym)?t:UI.ym+'-01'};
@@ -1007,6 +1174,7 @@ const ACT={
   editCard(a){formCard(S.cards.find(x=>x.id===a.dataset.id))},
   pickcat(a){$$('#f-cat .ct').forEach(c=>c.classList.toggle('on',c===a))},
   pickinc(a){$$('#f-inc .chip').forEach(c=>c.classList.toggle('on',c===a))},
+  voice(){voice()},qkSave(){qkSave()},qkDeb(){qkSave(1)},qkCancel(){qkCancel()},qkEdit(){qkEdit()},qkParc(){qkParc()},qkMove(){qkMove()},qkBiz(){qkBiz()},
   year(a){UI.year=a.dataset.v||'';render()},
   async yearCsv(){const R=yearRows(UI.year).filter(r=>r.has),n=v=>'"'+String(v).replace('.',',')+'"';let dl=null;try{dl=(await window.claude?.use?.('downloads'))||_dlShim}catch(e){dl=_dlShim}
     try{await dl.save({filename:'meu-ano-'+UI.year+'.csv',data:'\ufeff'+['"Mês";"Entrou";"Saiu";"Sobrou"',...R.map(r=>['"'+ymLabel(r.ym)+'"',n(r.rec),n(r.out),n(r.left)].join(';'))].join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Não foi possível baixar')}},
@@ -1149,7 +1317,7 @@ const ACT={
   }
 };
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const f=ACT[a.dataset.act];if(f)f(a,e)});
-document.addEventListener('input',e=>{if(e.target.id==='q'){UI.q=e.target.value;$('#list').innerHTML=curList();$('#ghero').innerHTML=gHero()}});
+document.addEventListener('input',e=>{if(e.target.id==='qn'){UI.qn=e.target.value;if(UI.qtip&&UI.qn)voSay('');qkShow();return}if(e.target.id==='q'){UI.q=e.target.value;$('#list').innerHTML=curList();$('#ghero').innerHTML=gHero()}});
 document.addEventListener('change',async e=>{
   if(e.target.id==='ex'){const f=e.target.files[0];e.target.value='';if(f)try{await impRead(f)}catch(err){IMP=null;toast('Não consegui ler esse arquivo')}return}
   if(e.target.dataset.imp!=null&&IMP){const x=IMP.R.find(x=>x.i==e.target.dataset.imp);x.on=e.target.checked;$('#im'+x.i).classList.toggle('on',x.on);impCount();return}
