@@ -164,6 +164,12 @@ body:not(.pro) .yh{color:var(--ink)}.yh{display:flex;align-items:center;justify-
 .qk .ql{display:block;font-weight:700;font-size:16.5px;color:var(--ink);margin:0 0 10px}.qr{display:flex;gap:10px}.qr input{flex:1;min-width:0;height:58px;border:2px solid var(--neon);background:var(--bg);color:var(--ink);border-radius:16px;padding:0 16px;font-size:20px}.qr input::placeholder{color:var(--ink2);opacity:.8}.qr input:focus{outline:3px solid rgba(69,224,58,.3)}.qr button{flex:none;width:58px;height:58px;border:0;border-radius:16px;background:var(--neon);color:#062108;display:grid;place-items:center}.qr button.on{background:#ff5a5a;color:#fff;animation:qp 1s infinite alternate}@keyframes qp{to{box-shadow:0 0 0 7px rgba(255,90,90,.25)}}
 .qh{font-size:13.5px;color:var(--ink2);margin-top:10px}.qo{background:var(--soft);border-radius:16px;padding:14px;margin-top:12px}.qm{color:var(--ink2);font-size:14.5px}.qt{font-size:14px;color:var(--ink2)}.qv{font-size:28px;font-weight:750;line-height:1.2}.qs{font-size:14px;color:var(--ink2);margin-top:2px;overflow-wrap:anywhere}.qs b{color:var(--ink)}.qw{color:var(--warn)}.qd{margin:10px 0 0}.qd div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--gl);font-size:14.5px}.qd dt{color:var(--ink2)}.qd dd{margin:0;overflow-wrap:anywhere}.qd small{color:var(--ink2);font-size:12.5px}.qd .qa{color:var(--warn)}@media(max-width:350px){.qd div{grid-template-columns:86px minmax(0,1fr)}}.qd+.qs{margin-top:8px}.qb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qb .btn{flex:1 1 30%;min-height:48px;padding:10px 8px}.qb .btn:first-child:not(:only-child):not(.sec){flex-basis:100%}.qb .btn.sec{background:#2a372e}
 .td .tl{font-size:15px;color:var(--ink2)}.td .tv0{font-size:clamp(38px,13vw,58px);font-weight:750;line-height:1.1;letter-spacing:-.02em;color:var(--neon);white-space:nowrap;margin:2px 0 6px}.td.no .tv0{color:var(--bad)}.td .ts{margin:0;font-size:14px;color:var(--ink2)}
+.tc{margin:12px 0 0;font-size:14px}.tc div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--gl)}.tc dt{color:var(--ink2)}.tc dt small{display:block;font-size:12px}.tc dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}.tc .tt dt,.tc .tt dd{font-weight:700;color:var(--ink)}.td .ts b{color:var(--ink)}
+.pll .pt{border-bottom:0;font-weight:700}.pll .pt b{font-size:20px}.nps{flex:none;width:44%;height:42px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);padding:0 8px;font-size:14px}
+.acts.ask{flex-wrap:wrap!important}.dq{flex:1 1 100%;margin:0 0 2px;font-weight:650;font-size:14.5px}
+.rt b,.hbn,.cbr span:first-child{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}.rt small{overflow:visible;white-space:normal}.pill{white-space:normal}.ct span:last-child{white-space:normal;text-overflow:clip;overflow-wrap:anywhere;line-height:1.15}
+.cb>*{grid-area:1/1}.ce{line-height:1}
+.zg{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px}.zg>*{min-width:0}.zx{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zx .btn{padding:12px 8px;font-size:14px}.im small .zop{display:inline;color:var(--warn);font-size:12px}.btn[disabled]{opacity:.45}
 .gb{grid-column:1/-1;background:var(--soft);border-radius:12px;padding:9px 12px;font-size:13px;color:var(--ink2)}.gt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-variant-numeric:tabular-nums}.gp{height:6px;border-radius:3px;background:rgba(255,255,255,.1);margin-top:7px;overflow:hidden}.gp i{display:block;height:100%;border-radius:3px;background:var(--gr)}.gm{margin-top:7px;font-weight:650;font-size:13.5px}.cbr .gt span{font-weight:400;overflow:visible;white-space:normal}
 .gb.warn{background:var(--warnbg)}.gb.warn .gm{color:var(--warn)}.gb.warn .gp i{background:var(--warn)}.gb.bad{background:var(--badbg)}.gb.bad .gm{color:var(--bad)}.gb.bad .gp i{background:var(--bad)}
 .pro main .btn.sec{color:var(--ink)}
@@ -195,7 +201,7 @@ const _dlShim={save:async({filename,data})=>{const mime=/\.json$/.test(filename)
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const money=v=>BRL.format(v||0);
+const money=v=>BRL.format(v||0).replace(/^-\s*/,'−\u00a0');
 const pad=n=>String(n).padStart(2,'0');
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const MESES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
@@ -215,11 +221,12 @@ const numIn=v=>v===''||v==null?'':String(v).replace('.',',');
 const amtIn=v=>v===''||v==null||!isFinite(+v)?'':(+v).toFixed(2).replace('.',',');
 
 /* ---------- catálogo ---------- */
-const ic=(n,z=20)=>`<img class="ic" src="ic/${n}.png" width="${z}" height="${z}" alt="">`;
+const ICOK=new Set();
+const ic=(n,z=20)=>`<img class="ic" data-ic="${n}" src="ic/${n}.png" width="${z}" height="${z}" alt="">`;
 const CATS=[['Supermercado','🛒','--s1','c-supermercado'],['Restaurante / delivery','🍔','--s2','c-restaurante'],['Transporte / app','🚗','--s3','c-transporte'],['Combustível','⛽','--s4','c-combustivel'],['Moradia / casa','🏠','--s5','c-moradia'],['Internet / telefone','📶','--s6','c-internet'],['Saúde / consultas','💊','--s7','c-saude'],['Farmácia','💊','--s1','c-farmacia'],['Lazer','🎬','--s2','c-lazer'],['Compras','🛍️','--s3','c-compras'],['Vestuário','👕','--s4','c-vestuario'],['Beleza / cuidados','💇','--s5','c-beleza'],['Educação','📚','--s6','c-educacao'],['Pets','🐾','--s7','c-pets'],['Filhos','🧸','--s1','c-filhos'],['Presentes / doações','🎁','--s2','c-presentes'],['Viagem','✈️','--s3','c-viagem'],['Outros','📦','--sn','c-outros']];
 const LEGACY=[['Mercado','🛒','--s1','c-supermercado'],['Alimentação','🍽️','--s2','c-restaurante'],['Saúde','💊','--s7','c-saude'],['Saúde / farmácia','💊','--s7','c-saude'],['Transporte','🚗','--s3','c-transporte'],['Moradia','🏠','--s5','c-moradia']];
 const CAT=Object.fromEntries([...LEGACY,...CATS].map(c=>[c[0],c]));
-const cico=(c,z=20,g=false)=>`<span class="cb${g?' g':''}" style="width:${z+10}px;height:${z+10}px">${c[3]?ic(c[3],z):`<span style="font-size:${Math.round(z*.85)}px;line-height:1">${c[1]}</span>`}</span>`;
+const cico=(c,z=20,g=false)=>`<span class="cb${g?' g':''}" style="width:${z+10}px;height:${z+10}px">${c[3]?(ICOK.has(c[3])?'':`<span class="ce" style="font-size:${Math.round(z*.85)}px">${c[1]}</span>`)+ic(c[3],z):`<span style="font-size:${Math.round(z*.85)}px;line-height:1">${c[1]}</span>`}</span>`;
 const SHORT={'Restaurante / delivery':'Restaurante','Transporte / app':'Transporte','Moradia / casa':'Moradia','Internet / telefone':'Internet','Saúde / consultas':'Saúde','Beleza / cuidados':'Beleza','Presentes / doações':'Presentes'},short=n=>SHORT[n]||n;
 const isCat=n=>Object.hasOwn(CAT,n),catOf=n=>isCat(n)?CAT[n]:[n,'🏷️','--s'+([...String(n)].reduce((a,c)=>a+c.charCodeAt(0),0)%5+3),''];
 const ucatL=()=>S.ucats.map(u=>catOf(u.name)),uniqC=a=>a.filter((c,i)=>a.findIndex(x=>x[0]===c[0])===i);
@@ -236,7 +243,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='21'; /* igual ao numero em sw.js */
+const VER='22'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -472,7 +479,7 @@ function cashEvents(){const E=[];S.tx.forEach(t=>E.push({d:t.date,v:-t.amount,r:
    Lugar = {id,name,ini,mv}. ini = saldo inicial; mv = parte do ini que so foi separada do Geral.
    Lancamento sem lugar (ou de lugar excluido) pertence ao Geral. */
 const r2=v=>Math.round(v*100)/100||0;
-const placeOf=x=>S.places.find(p=>p.id===x.pl)||null,placeName=x=>placeOf(x)?.name||'Geral';
+const placeOf=x=>S.places.find(p=>p.id===x.pl)||null,placeName=x=>placeOf(x)?.name||NOPL;
 const openT=()=>r2((+S.cfg.opening||0)+S.places.reduce((t,p)=>t+(+p.ini||0)-(+p.mv||0),0));
 const openG=()=>r2((+S.cfg.opening||0)-S.places.reduce((t,p)=>t+(+p.mv||0),0));
 function placeBal(cut){
@@ -482,13 +489,13 @@ function placeBal(cut){
   S.moves.forEach(m=>{add({pl:m.from},m.date,-m.amount);add({pl:m.to},m.date,m.amount)});
   for(const k in B)B[k]=r2(B[k]);return B}
 /* Mover dinheiro = {id,ts,date,from,to,amount}: fica fora de S.tx e S.inc, entao so muda o saldo dos lugares */
-const mvName=(m,k)=>S.places.find(p=>p.id===m[k])?.name||(m[k]&&m[k+'N'])||'Geral';
+const mvName=(m,k)=>S.places.find(p=>p.id===m[k])?.name||(m[k]&&m[k+'N'])||NOPL;
 const doDa=n=>{const w=n.split(/\s/)[0].toLowerCase();return/as$/.test(w)?'das':/os$/.test(w)?'dos':/a$/.test(w)?'da':'do'};
 const mvText=m=>{const f=mvName(m,'from');return`Moveu ${money(m.amount)} ${doDa(f)} ${f} para ${mvName(m,'to')}`};
 function mvF(){if(UI.cat)return[];const k=UI.q.trim().toLowerCase();return S.moves.filter(m=>m.date.startsWith(UI.ym)&&(!k||mvText(m).toLowerCase().includes(k)))}
 const mvRow=m=>`<button class="row" data-act="editMove" data-id="${esc(m.id)}"><div class="ico">⇄</div><div class="rt"><b style="white-space:normal">${esc(mvText(m))}</b><small>Só mudou de lugar, não é gasto</small></div></button>`;
 function formMove(it){
-  const e=!!it,B=placeBal(todayStr()),L=[...S.places,{id:'',name:'Geral'}],live=id=>S.places.some(p=>p.id===id)?id:'';
+  const e=!!it,B=placeBal(todayStr()),L=[...S.places,...(B['']||S.places.length<2||(it&&(!placeOf({pl:it.from})||!placeOf({pl:it.to})))?[{id:'',name:NOPL}]:[])],live=id=>S.places.some(p=>p.id===id)?id:'';
   it=it?{...it,from:live(it.from),to:live(it.to)}:{from:L[0].id,to:L[1].id,amount:'',date:defDate()};
   const sel=(id,label,v)=>`<label>${label}<select id="${id}">${L.map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.name)} (tem ${money(B[p.id])})</option>`).join('')}</select></label>`;
   openSheet(`<h2>${e?'Dinheiro movido':'Mover dinheiro'}</h2>
@@ -499,22 +506,24 @@ function formMove(it){
   <div class="acts">${e?`<button class="btn danger" data-act="del" data-k="move" data-id="${esc(it.id)}">Apagar</button>`:''}<button class="btn" data-act="saveMove" data-id="${e?esc(it.id):''}">${e?'Salvar':'Mover'}</button></div>`);
   setTimeout(()=>{if(!e)$('#f-amt')?.focus({preventScroll:true})},60)}
 function placeCut(ym){const t=todayStr();return ym<t.slice(0,7)?ym+'-'+pad(daysIn(ym)):t}
-function placeRows(cut){const B=placeBal(cut),a=S.places.map(p=>({id:p.id,name:p.name,v:B[p.id]}));if(B['']||!a.length)a.push({id:'',name:'Geral',v:B['']});return a}
+function placeRows(cut){const B=placeBal(cut),a=S.places.map(p=>({id:p.id,name:p.name,v:B[p.id]}));if(B['']||!a.length)a.push({id:'',name:NOPL,v:B['']});return a}
 function placeCard(){
   if(!S.places.length)return'';
   const cut=placeCut(UI.ym),cy=cut.slice(0,7),a=placeRows(cut),tot=r2(a.reduce((t,x)=>t+x.v,0)),E=cashEvents().filter(e=>e.r&&e.d<=cut),ini=r2(openT()+E.filter(e=>e.d<cy).reduce((t,e)=>t+e.v,0)),M=E.filter(e=>e.d>=cy),en=r2(M.reduce((t,e)=>t+Math.max(0,e.v),0)),sa=r2(M.reduce((t,e)=>t+Math.max(0,-e.v),0)),past=cut!==todayStr(),c=v=>v<0?' style="color:var(--bad)"':'';
-  return`<section class="card"><button class="plh" data-act="places" aria-expanded="${!!UI.pl}"><span class="h">Onde está meu dinheiro</span><i>${UI.pl?'▴':'▾'}</i><b${c(tot)}>${money(tot)}</b><small>${past?'No fim de '+esc(ymLabel(cy).toLowerCase()):'Hoje'} · ${UI.pl?'toque para fechar':'toque para ver cada lugar'}</small></button>`+(UI.pl?`<div class="pll">${a.map(x=>`<div><span>${esc(x.name)}${x.id?'':' <small>sem lugar escolhido</small>'}</span><b${c(x.v)}>${money(x.v)}</b></div>`).join('')}</div><div class="delta" style="margin-top:10px">Tinha no começo do mês ${money(ini)} + entrou ${money(en)} − saiu ${money(sa)} = <b>${money(tot)}</b></div><div class="acts" style="margin-top:12px"><button class="btn" data-act="addMove">⇄ Mover dinheiro</button><button class="btn sec" data-act="tab" data-t="ajustes">Cadastrar ou editar lugares</button></div>`:'')+'</section>'}
-function placeSel(id,label,x){return S.places.length?`<label>${label}<select id="${id}"><option value="">Geral (não escolher)</option>${S.places.map(p=>`<option value="${esc(p.id)}" ${placeOf(x)===p?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`:''}
+  const g=a.find(x=>!x.id),nn=g?noPl().length:0;
+  return`<section class="card"><h3>Onde está meu dinheiro</h3><p class="sub">${past?'No fim de '+esc(ymLabel(cy).toLowerCase()):'Hoje'}</p><div class="pll">${a.map(x=>`<div><span>${esc(x.name)}</span><b${c(x.v)}>${money(x.v)}</b></div>`).join('')}<div class="pt"><span>Total${a.length>1?', somando tudo':''}</span><b${c(tot)}>${money(tot)}</b></div></div>${g?`<div class="gbx" style="margin:12px 0 0">${g.v<0?`⚠ <b>${money(-g.v)}</b> saíram sem você dizer de qual lugar.`:`<b>${money(g.v)}</b> estão sem lugar escolhido.`} O total está certo, falta só organizar.${nn?`<button class="btn" style="width:100%;margin-top:10px" data-act="noPl">Dizer de qual lugar é</button>`:''}</div>`:''}<div class="delta" style="margin-top:10px">Tinha no começo do mês ${money(ini)} + entrou ${money(en)} − saiu ${money(sa)} = <b>${money(tot)}</b></div><div class="acts" style="margin-top:12px"><button class="btn sec" data-act="addMove">⇄ Mover dinheiro</button><button class="btn sec" data-act="tab" data-t="ajustes">Cadastrar ou editar lugares</button></div></section>`}
+function placeSel(id,label,x){if(!S.places.length)return'';const cur=placeOf(x||{})?.id||(!x?.id&&!(x&&x.due!==undefined&&!x.paid)?mainPl():''),none=x&&x.due!==undefined&&!x.paid?'Escolher quando pagar':'Não sei agora';return`<label>${label}<select id="${id}">${S.places.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="" ${cur?'':'selected'}>${none}</option></select></label>`}
 const plVal=old=>{const e=$('#f-pl'),v=e?e.value:old?.pl;return v?{pl:v}:{}};
-function askPlace(act,x,title,name){openSheet(`<h2>${title}</h2><p class="hint" style="margin-top:0">${esc(name)} · ${money(x.amount)}</p>${[...S.places,{id:'',name:'Geral (não escolher)'}].map(p=>`<button class="row" data-act="${act}" data-id="${esc(x.id)}" data-pl="${esc(p.id)}"><div class="rt"><b>${esc(p.name)}</b></div><div class="rv">›</div></button>`).join('')}`)}
+function askPlace(act,x,title,name){openSheet(`<h2>${title}</h2><p class="hint" style="margin-top:0">${esc(name)} · ${money(x.amount)}</p>${[...S.places,{id:'',name:'Não sei agora'}].map(p=>`<button class="row" data-act="${act}" data-id="${esc(x.id)}" data-pl="${esc(p.id)}"><div class="rt"><b>${esc(p.name)}</b></div><div class="rv">›</div></button>`).join('')}`)}
 function formPlace(it){
   const e=!!it,g=r2(placeBal(todayStr())['']+(+it?.mv||0)),show=g>0||+it?.mv>0;it=it||{name:'',ini:''};
   openSheet(`<h2>${e?'Editar lugar':'Novo lugar'}</h2>
   <label>Nome do lugar<input id="p-name" maxlength="30" placeholder="Ex.: Nubank, Caixa, Dinheiro na mão" autocomplete="off" value="${esc(it.name)}"></label>
   <label>Saldo inicial (R$) <small>quanto tem lá agora, ao cadastrar</small><input class="inp" id="p-ini" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${e?amtIn(it.ini):''}"></label>
   ${show?`<label class="chk"><input type="checkbox" id="p-mv" ${!e||+it.mv>0?'checked':''}> <span>É o mesmo dinheiro que já está no app <small>(${money(g)} sem lugar)</small></span></label><p class="hint">Marcado: é o mesmo dinheiro, só muda de lugar e não conta duas vezes. Desmarcado: é outro dinheiro e soma no total.</p>`:''}
+  ${S.places.length>(e?1:0)?`<label class="chk"><input type="checkbox" id="p-main" ${e&&mainPl()===it.id?'checked disabled':''}> <span>Usar este lugar quando eu não escolher</span></label>`:''}
   <p class="hint">Só o nome. Não coloque senha nem número de conta.</p>
-  ${e?'<p class="hint" >Ao excluir, os lançamentos continuam no app e passam para o Geral. O saldo inicial deste lugar deixa de contar, menos a parte que veio do Geral.</p>':''}
+  ${e?'<p class="hint" >Ao excluir, os lançamentos continuam no app e ficam como “dinheiro sem lugar”, para você escolher outro. O saldo inicial dele deixa de contar, menos a parte que já estava no app.</p>':''}
   <div class="acts">${e?`<button class="btn danger" data-act="del" data-k="place" data-id="${esc(it.id)}">Excluir</button>`:''}<button class="btn" data-act="savePlace" data-id="${e?esc(it.id):''}">Salvar</button></div>`);
   setTimeout(()=>{if(!e)$('#p-name')?.focus({preventScroll:true})},60)}
 const mvSum=()=>r2(S.places.reduce((t,p)=>t+(+p.mv||0),0));
@@ -523,7 +532,7 @@ function openAdj(){
   if(!P)return inp('Saldo inicial (R$)','todo o dinheiro que você tinha ao começar a usar o app')+'<p class="hint">Quer separar por banco ou carteira? Use “Onde está meu dinheiro”, mais abaixo. É um ou outro: não coloque o mesmo dinheiro nos dois.</p>';
   if(!o)return'<div class="lb">Saldo inicial</div><div class="gbx">Você separa o dinheiro por lugar, então o saldo inicial fica em cada lugar, em “Onde está meu dinheiro”. Aqui não precisa colocar nada.</div>';
   return inp('Saldo inicial sem lugar (R$)','dinheiro que não está em nenhum lugar cadastrado')+`<div class="gbx">${mv>=o?'✓ Esse dinheiro já foi separado nos seus lugares e <b>não conta duas vezes</b>. Não precisa apagar.':mv>0?`✓ ${money(mv)} já ${mv===1?'foi separado':'foram separados'} nos seus lugares e <b>${mv===1?'não conta':'não contam'} duas vezes</b>.`:'⚠ É o mesmo dinheiro que você colocou nos lugares? <b>Então apague este valor</b>, senão conta duas vezes. Se for outro dinheiro, pode deixar.'}<br>${ex>0?`O app está contando ${money(o)} daqui + ${money(ex)} dos lugares = <b>${money(openT())}</b>.`:`O app está contando <b>${money(openT())}</b> de saldo inicial.`}</div>`}
-function placeAdj(){const B=placeBal(todayStr());return`<section class="card"><h3>Onde está meu dinheiro <small style="font-weight:400;color:var(--ink2)">opcional</small></h3><p class="sub">Separe o dinheiro por lugar, como Nubank, Caixa ou Dinheiro na mão. Se não quiser usar, é só deixar vazio.${S.places.length||!(+S.cfg.opening)?'':` Você já informou ${money(S.cfg.opening)} de saldo inicial lá em cima. Ao cadastrar um lugar, o app pergunta se é o mesmo dinheiro, para não contar duas vezes.`}</p>${S.places.map(p=>`<button class="row" data-act="editPlace" data-id="${esc(p.id)}"><div class="rt"><b>${esc(p.name)}</b><small>Saldo inicial ${money(p.ini)}</small></div><div class="rv">${money(B[p.id])}</div></button>`).join('')}${S.places.length&&B['']?`<div class="row" style="cursor:default"><div class="rt"><b>Geral</b><small>Sem lugar escolhido</small></div><div class="rv">${money(B[''])}</div></div>`:''}<div class="acts" style="margin-top:10px">${S.places.length?'<button class="btn sec" data-act="addMove">⇄ Mover dinheiro</button>':''}<button class="btn sec" data-act="addPlace">+ Cadastrar lugar</button></div></section>`}
+function placeAdj(){const B=placeBal(todayStr());return`<section class="card"><h3>Onde está meu dinheiro <small style="font-weight:400;color:var(--ink2)">opcional</small></h3><p class="sub">Separe o dinheiro por lugar, como Nubank, Caixa ou Dinheiro na mão. Se não quiser usar, é só deixar vazio.${S.places.length||!(+S.cfg.opening)?'':` Você já informou ${money(S.cfg.opening)} de saldo inicial lá em cima. Ao cadastrar um lugar, o app pergunta se é o mesmo dinheiro, para não contar duas vezes.`}</p>${S.places.map(p=>`<button class="row" data-act="editPlace" data-id="${esc(p.id)}"><div class="rt"><b>${esc(p.name)}</b><small>${S.places.length>1&&mainPl()===p.id?'Lugar principal · ':''}Saldo inicial ${money(p.ini)}</small></div><div class="rv">${money(B[p.id])}</div></button>`).join('')}${S.places.length&&B['']?`<div class="row" style="cursor:default"><div class="rt"><b>${NOPL}</b><small>Falta dizer onde está</small></div><div class="rv">${money(B[''])}</div><button class="mini" data-act="noPl">Organizar</button></div>`:''}<div class="acts" style="margin-top:10px">${S.places.length?'<button class="btn sec" data-act="addMove">⇄ Mover dinheiro</button>':''}<button class="btn sec" data-act="addPlace">+ Cadastrar lugar</button></div></section>`}
 function flow(ym){
   const E=cashEvents(),N=daysIn(ym),st=ym+'-01',op=openT();let r0=op,p0=op;
   const dr=Array(N+1).fill(0),dp=Array(N+1).fill(0),inD=Array(N+1).fill(0),outD=Array(N+1).fill(0);
@@ -532,15 +541,16 @@ function flow(ym){
   return{N,real,proj,inD,outD}
 }
 function closeRows(ym){
-  const T=totals(ym),rows=[['Recebido',T.rec]];if(T.prev>0)rows.push(['A receber (previsto)',T.prev]);
-  rows.push(['Gastos do dia a dia',-T.tx],['Faturas de cartão',-T.card],['Contas fixas',-T.util],['Total que saiu',-T.total],['Saldo do mês (recebido − saiu)',T.rec-T.total]);
-  if(T.unpaid>0)rows.push(['Ainda falta pagar',-T.unpaid]);
-  return{T,rows}
+  const T=totals(ym),sal=T.rec-T.total,rows=[['Recebido',T.rec],['Gastos do dia a dia',-T.tx],['Faturas de cartão do mês',-T.card],['Contas do mês',-T.util],['Total do mês, pago e a pagar',-T.total,'t'],['Saldo do mês (recebido − total)',sal,'s']],info=[];
+  if(T.unpaid>0)info.push(['Falta pagar',T.unpaid,'já está dentro do total e já foi descontado do saldo. Não desconte de novo.']);
+  if(T.prev>0)info.push(['Falta receber',T.prev,`ainda não está no saldo. Se tudo entrar, o saldo vai para ${money(sal+T.prev)}.`]);
+  return{T,rows,info}
 }
 const topCats=T=>[...new Set(T.txs.map(t=>t.cat))].map(n=>[n,sum(T.txs.filter(t=>t.cat===n))]).sort((a,b)=>b[1]-a[1]).slice(0,3);
 function closeText(ym){
-  const {T,rows}=closeRows(ym),P=totals(addM(ym,-1)),H=health(T),cats=topCats(T);
-  const L=['FECHAMENTO DE '+ymLabel(ym).toUpperCase(),''];rows.forEach(r=>L.push(`${r[0]}: ${r[1]<0?'-':''}${money(Math.abs(r[1]))}`));
+  const {T,rows,info}=closeRows(ym),P=totals(addM(ym,-1)),H=health(T),cats=topCats(T);
+  const L=['FECHAMENTO DE '+ymLabel(ym).toUpperCase(),''];rows.forEach(r=>L.push(`${r[0]}: ${money(r[1])}`));
+  if(info.length){L.push('','Para saber:');info.forEach(r=>L.push(`- ${r[0]}: ${money(r[1])} (${r[2].replace(/\.$/,'')})`))}
   if(cats.length){L.push('','Maiores categorias:');cats.forEach(c=>L.push(`- ${c[0]}: ${money(c[1])}`))}
   if(P.total>0)L.push('',`Mês anterior: saiu ${money(P.total)} (${T.total>P.total?'+':''}${Math.round((T.total-P.total)/P.total*100)}%)`);
   if(H)L.push(`Saúde financeira: ${H.sc}/100 — ${H.lab[0]}`);
@@ -554,18 +564,18 @@ function vResumo(){
   else h+=`<div class="delta">Dia a dia + faturas + contas do mês</div>`;
   if(b){const p=T.total/b;h+=`<div class="rgw">${ring(p*100,p>=1?'var(--bad)':p>=.8?'var(--warn)':'var(--gr)',Math.round(p*100)+'%','da meta')}<div><div class="t">${p>=1?'⚠ Passou '+money(T.total-b):'Restam '+money(b-T.total)}</div><div class="d">Sua meta do mês é ${money(b)}</div></div></div>`}
   else h+=`<div class="delta" style="margin-top:8px">Defina uma meta mensal em <a href="#" data-act="tab" data-t="ajustes">Ajustes</a> para acompanhar o limite.</div>`;
-  {const base=T.rec>0?T.rec:inc,ok=base>0;h+=`<div class="bal"><div><small>${T.rec>0?'Recebi':'Renda prevista'}</small><b>${ok?money(base):'—'}</b></div><div class="${!ok?'':base-T.total<0?'neg':'pos'}"><small>Saldo do mês</small><b>${ok?money(base-T.total):'—'}</b></div></div>`;if(!ok)h+=`<div class="delta" style="margin-top:8px">Lance o que você recebe: <a href="#" data-act="addInc">+ Recebi</a></div>`;if(T.prev>0)h+=`<div class="delta" style="margin-top:8px">⏳ Ainda a receber <b>${money(T.prev)}</b> · saldo previsto <b>${money((T.rec>0?T.rec:inc)+T.prev-T.total)}</b></div>`}
+  {const base=T.rec>0?T.rec:inc,ok=base>0;h+=`<div class="bal"><div><small>${T.rec>0?'Recebi':'Renda prevista'}</small> <b>${ok?money(base):'—'}</b></div><div class="${!ok?'':base-T.total<0?'neg':'pos'}"><small>${T.rec>0||!ok?'Saldo do mês':'Saldo, se a renda entrar'}</small> <b>${ok?money(base-T.total):'—'}</b></div></div>`;if(!ok)h+=`<div class="delta" style="margin-top:8px">Lance o que você recebe: <a href="#" data-act="addInc">+ Recebi</a></div>`;if(T.prev>0)h+=`<div class="delta" style="margin-top:8px">⏳ Ainda a receber <b>${money(T.prev)}</b> · saldo previsto <b>${money((T.rec>0?T.rec:inc)+T.prev-T.total)}</b></div>`}
   h+='</section>';
   h+=`<div class="tiles">
    <button class="tile" data-act="tab" data-t="gastos"><div class="t1"><i style="background:var(--gr)"></i>Dia a dia</div><div class="t2">${money(T.tx)}</div><div class="t3">${T.txs.length} lançamento${T.txs.length===1?'':'s'}</div></button>
    <button class="tile" data-act="tab" data-t="cartoes"><div class="t1"><i style="background:var(--s1)"></i>Faturas de cartão</div><div class="t2">${money(T.card)}</div><div class="t3">${T.faturas.length} fatura${T.faturas.length===1?'':'s'}</div></button>
    <button class="tile" data-act="tab" data-t="contas"><div class="t1"><i style="background:var(--s2)"></i>Contas (luz, água…)</div><div class="t2">${money(T.util)}</div><div class="t3">${T.contas.length} conta${T.contas.length===1?'':'s'}</div></button>
-   <button class="tile" data-act="tab" data-t="resumo"><div class="t1"><i style="background:var(--s4)"></i>Falta pagar</div><div class="t2">${money(T.unpaid)}</div><div class="t3">${T.nUnpaid} pendente${T.nUnpaid===1?'':'s'}</div></button></div>`;
+   <button class="tile" data-act="tab" data-t="resumo"><div class="t1"><i style="background:var(--s4)"></i>Falta pagar</div><div class="t2">${money(T.unpaid)}</div><div class="t3">${T.nUnpaid} pendente${T.nUnpaid===1?'':'s'}${T.nUnpaid?', já no total':''}</div></button></div>`;
   h+=placeCard()+bizCard();
   // vencimentos
   const start=UI.ym+'-01',pend=S.bills.filter(x=>!x.paid&&(x.due.startsWith(UI.ym)||x.due<start)).sort((a,b)=>a.due.localeCompare(b.due)),pAll=pend.length,pv=pend.filter(x=>dayDiff(todayStr(),x.due)>1),vr=x=>{const i=dueInfo(x);return`<div class="row" style="cursor:default"><div class="ico">${billIco(x)}</div><div class="rt"><b>${esc(billName(x))}</b><small><span class="pill ${i.k}">${i.t}</span></small></div><div class="rv">${money(x.amount)}</div><button class="mini" data-act="paid" data-id="${x.id}">Pagar</button></div>`};
   if(pv.length||!pAll)h+=`<section class="card"><h3>Próximos vencimentos</h3><p class="sub">Toque em “Pagar” quando quitar.</p>`+(pv.length?pv.slice(0,3).map(vr).join('')+(pv.length>3?`<details class="tv"><summary>Ver mais ${pv.length-3}</summary>${pv.slice(3).map(vr).join('')}</details>`:''):`<div class="empty" style="padding:10px">${T.bills.length?'✓ Tudo pago neste mês.':'Nenhuma fatura ou conta lançada neste mês.'}</div>`)+'</section>';
-  if(nothing){h+=`<section class="card empty"><img src="logo.png" alt="Meu Controle Financeiro" width="150" height="150" style="border-radius:28px;box-shadow:0 6px 18px rgba(0,0,0,.18)"><p><b>Comece pelo primeiro lançamento</b><br>Cada gasto, fatura ou conta que você lançar atualiza todos os gráficos na hora.</p><button class="btn" data-act="add">+ Lançar agora</button></section>`}
+  if(nothing){h+=`<section class="card empty"><img src="logo.png" alt="Meu Controle Financeiro" width="150" height="150" style="border-radius:28px;box-shadow:0 6px 18px rgba(0,0,0,.18)"><p><b>Comece pelo primeiro lançamento</b><br>Cada gasto, fatura ou conta que você lançar atualiza todos os gráficos na hora.</p><button class="btn" data-act="add">+ Lançar meu primeiro gasto</button></section>`}
   // composição + categorias
   const parts=[{n:'Dia a dia',v:T.tx,c:'--gr'},{n:'Faturas',v:T.card,c:'--s1'},{n:'Contas',v:T.util,c:'--s2'}];
   let g1=`<section class="card"><h3>Composição do mês</h3><p class="sub">Dia a dia, faturas e contas</p>`;
@@ -597,7 +607,7 @@ function vResumo(){
   const g6=hasCash?`<section class="card"><h3>Fluxo de caixa do mês</h3><p class="sub">Quanto dinheiro você tem, dia a dia</p><div class="kp3"><div><small>Saldo ${curM?'hoje':'real'}</small><b>${saldoHoje==null?'—':money(saldoHoje)}</b></div><div><small>Previsto no fim</small><b>${money(F.proj[N0-1])}</b></div></div>`+chartBox('c-flow',w=>areaFlow(w,{n:N0,now:nowIdx,real:realV,proj:F.proj,
     tipAt:i=>`Dia ${i+1}\nSaldo real: ${realV[i]==null?'—':money(realV[i])}\nSaldo previsto: ${money(F.proj[i])}`+(F.inD[i+1]?`\nEntradas: ${money(F.inD[i+1])}`:'')+(F.outD[i+1]?`\nSaídas: ${money(F.outD[i+1])}`:'')}),200)+`<div class="delta" style="margin-top:6px">${nowIdx<N0-1?'Tracejado = previsto com o que falta pagar e receber. ':''}Menor saldo previsto: <b>${money(minProj)}</b></div>`+tbl(['Dia','Saldo real','Saldo previsto'],F.proj.map((v,i)=>[String(i+1),realV[i]==null?'—':money(realV[i]),money(v)]))+(+S.cfg.opening||S.places.length?'':`<p class="hint" style="margin:8px 0 0">Dica: informe o <b>saldo inicial</b> em Ajustes para o saldo refletir o que você realmente tem em conta.</p>`)+'</section>':'';
   const CR=closeRows(UI.ym),catTop=topCats(T);
-  const fc=`<section class="card"><h3>Fechamento de ${esc(ymLabel(UI.ym).toLowerCase())}</h3><p class="sub">Resumo do mês para guardar ou mandar para alguém</p><table class="fc">${CR.rows.map(r=>`<tr class="${/^Saldo|^Total/.test(r[0])?'tot':''}"><td>${esc(r[0])}</td><td style="${r[0].startsWith('Saldo')?`color:${r[1]<0?'var(--bad)':'var(--ok)'}`:''}">${r[1]<0?'−':''}${money(Math.abs(r[1]))}</td></tr>`).join('')}</table>${catTop.length?`<div class="lb" style="margin-top:10px">Onde mais gastou</div>`+catTop.map(c=>`<div class="delta" style="margin:4px 0;display:flex;align-items:center;gap:8px;color:var(--ink)">${cico(catOf(c[0]),16)} ${esc(c[0])} — <b>${money(c[1])}</b></div>`).join(''):''}<div class="acts" style="margin-top:12px"><button class="btn" data-act="copyClose">📋 Copiar resumo</button></div></section>`;
+  const fc=`<section class="card"><h3>Fechamento de ${esc(ymLabel(UI.ym).toLowerCase())}</h3><p class="sub">Resumo do mês para guardar ou mandar para alguém</p><table class="fc">${CR.rows.map(r=>`<tr class="${r[2]?'tot':''}"><td>${esc(r[0])}</td><td style="${r[2]==='s'?`color:${r[1]<0?'var(--bad)':'var(--ok)'}`:''}">${money(r[1])}</td></tr>`).join('')}</table>${CR.info.map(r=>`<div class="gbx" style="margin:10px 0 0"><b>${r[0]}: ${money(r[1])}</b><br>${r[2][0].toUpperCase()+r[2].slice(1)}</div>`).join('')}${catTop.length?`<div class="lb" style="margin-top:10px">Onde mais gastou</div>`+catTop.map(c=>`<div class="delta" style="margin:4px 0;display:flex;align-items:center;gap:8px;color:var(--ink)">${cico(catOf(c[0]),16)} ${esc(c[0])} — <b>${money(c[1])}</b></div>`).join(''):''}<div class="acts" style="margin-top:12px"><button class="btn" data-act="copyClose">📋 Copiar resumo</button></div></section>`;
   const g5=`<section class="card"><h3>Entrou x saiu</h3><p class="sub">Últimos 6 meses · toque na barra para ver o valor</p>`+(MT.some(m=>m.rec>0||m.total>0)?legend([{n:'Entrou',c:'--gr'},{n:'Saiu',c:'--s1'}])+chartBox('c-io',w=>barsIO(w,ms,MT),200)+tbl(['Mês','Recebido','Gastos','Saldo'],ms.map((m,i)=>[ymLabel(m),money(MT[i].rec),money(MT[i].total),money(MT[i].rec-MT[i].total)])):`<div class="empty" style="padding:10px"><p>Lance o que você recebe (salário, extras…) para comparar com o que gasta.</p><button class="btn" data-act="addInc">+ Lançar recebimento</button></div>`)+'</section>';
   const gd=T.total>0?`<section class="card"><h3>Para onde foi o dinheiro</h3><p class="sub">Cada parte do que você gastou no mês</p>${catBars(catRows(T,cats),T.total)}</section>`:'';
   return h+`<div class="grid2">${hc}${gd}${g5}${g6}</div>${yearCard()}<button class="mb" data-act="more" aria-expanded="${!!UI.more}">${UI.more?'Ver menos ▴':'Ver mais detalhes ▾'}</button>`+(UI.more?`<div class="grid2">${g1}${g2}${g3}${g4}</div>`+utilCard(UI.ym,6,topUtil(UI.ym,6).length?topUtil(UI.ym,6):['Energia','Água'],'Contas fixas ao longo do tempo')+fc:'');
@@ -647,9 +657,9 @@ function gHero(){
   const T=totals(UI.ym),rc=UI.gv==='receb',sal=T.rec-T.total,k=UI.q.trim(),m=ymLabel(UI.ym).toLowerCase();
   if(k||(!rc&&UI.cat)){
     const a=rc?incF():txF(),v=rc?sum(a.filter(t=>t.got!==false)):sum(a),pv=rc?sum(a.filter(t=>t.got===false)):0,w=rc?'recebimento':'lançamento';
-    return`<section class="card hero" style="padding:14px 16px"><div class="lbl">${rc?'Recebido':'Gastos'} em ${m} · total filtrado</div><div class="big" style="font-size:34px;margin:2px 0">${money(v)}</div><div class="delta">${a.length} ${w}${a.length===1?'':'s'}${pv>0?` · ⏳ a receber <b>${money(pv)}</b>`:''}</div><div class="delta">Total do mês: <b>${money(rc?T.rec:T.tx)}</b>${rc&&T.prev>0?` · a receber <b>${money(T.prev)}</b>`:''} · saldo <b>${money(sal)}</b></div></section>`}
-  return rc?`<section class="card hero" style="padding:14px 16px"><div class="lbl">Total recebido em ${ymLabel(UI.ym).toLowerCase()}</div><div class="big" style="font-size:34px;margin:2px 0">${money(T.rec)}</div><div class="delta">${T.incs.length} recebimento${T.incs.length===1?'':'s'} · saiu ${money(T.total)} · saldo <b>${money(sal)}</b></div>${T.prev>0?`<div class="delta">⏳ Ainda a receber <b>${money(T.prev)}</b> · saldo previsto <b>${money(sal+T.prev)}</b></div>`:''}</section>`
-   :`<section class="card hero" style="padding:14px 16px"><div class="lbl">Total de gastos em ${ymLabel(UI.ym).toLowerCase()}</div><div class="big" style="font-size:34px;margin:2px 0">${money(T.tx)}</div><div class="delta">${T.txs.length} lançamento${T.txs.length===1?'':'s'}</div><div class="delta">Recebi ${money(T.rec)} · saldo do mês <b>${money(sal)}</b></div></section>`;
+    return`<section class="card hero" style="padding:14px 16px"><div class="lbl">${rc?'Recebido':'Gastos'} em ${m} · total filtrado</div><div class="big" style="font-size:34px;margin:2px 0">${money(v)}</div><div class="delta">${a.length} ${w}${a.length===1?'':'s'}${pv>0?` · ⏳ a receber <b>${money(pv)}</b>`:''}</div><div class="delta">Total do mês: <b>${money(rc?T.rec:T.tx)}</b>${rc&&T.prev>0?` · a receber <b>${money(T.prev)}</b>`:''} · saldo do mês: <b>${money(sal)}</b></div></section>`}
+  return rc?`<section class="card hero" style="padding:14px 16px"><div class="lbl">Total recebido em ${ymLabel(UI.ym).toLowerCase()}</div><div class="big" style="font-size:34px;margin:2px 0">${money(T.rec)}</div><div class="delta">${T.incs.length} recebimento${T.incs.length===1?'':'s'} · saiu ${money(T.total)} · saldo do mês: <b>${money(sal)}</b></div>${T.prev>0?`<div class="delta">⏳ Ainda a receber <b>${money(T.prev)}</b> · saldo previsto <b>${money(sal+T.prev)}</b></div>`:''}</section>`
+   :`<section class="card hero" style="padding:14px 16px"><div class="lbl">Total de gastos em ${ymLabel(UI.ym).toLowerCase()}</div><div class="big" style="font-size:34px;margin:2px 0">${money(T.tx)}</div><div class="delta">${T.txs.length} lançamento${T.txs.length===1?'':'s'}</div><div class="delta">Recebi ${money(T.rec)} · saldo do mês: <b>${money(sal)}</b></div></section>`;
 }
 function vGastos(){
   const rc=UI.gv==='receb';
@@ -684,7 +694,7 @@ function vEmpresa(){
   else if(v==='eu')h+=B.eu.length?box([...B.eu].sort(byDue).map(bizRow).join('')):em('Você não deve nada para fornecedor.');
   else{const a=S.people.filter(p=>p.kind===v).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
     h+=`<div class="bar"><button class="btn sec" data-act="addPerson" data-k="${v}">+ Cadastrar ${v==='cli'?'cliente':'fornecedor'}</button></div>`+(a.length?box(a.map(p=>{const o=r2(sum(S.biz.filter(x=>x.who===p.id&&!x.paid)));return`<button class="row" data-act="editPerson" data-id="${esc(p.id)}"><div class="rt"><b>${esc(p.name)}</b><small>${p.tel?esc(p.tel):'Sem telefone'}</small></div><div class="rv">${o?`<span class="pill warn">${v==='cli'?'deve':'devo'} ${money(o)}</span>`:'›'}</div></button>`}).join('')):em(v==='cli'?'Nenhum cliente ainda.':'Nenhum fornecedor ainda.'))}
-  return h+'<p class="hint" style="margin-top:12px">As contas do negócio ficam separadas das contas de casa. Quando tirar dinheiro do negócio para você, lance em Recebimentos.</p>'}
+  return h+'<p class="hint" style="margin-top:12px">As contas do negócio ficam separadas das contas de casa. Quando tirar dinheiro do negócio para você, lance em Recebimentos.</p>'+zbAdj()}
 function formBiz(k,it){
   const e=!!it,i=(it?.kind||k)==='in';it=it||{kind:k,desc:'',amount:'',date:defDate(),due:'',paid:true};const L=S.people.filter(p=>p.kind===(i?'cli':'for'));
   openSheet(`<h2>${e?'Editar':i?'Vendi':'Gastei no negócio'}</h2>
@@ -810,7 +820,7 @@ async function impRead(file){
   if(!R.length){toast('Não achei lançamentos nesse arquivo');return}
   impMatch(R);R.forEach(x=>x.on=!x.dup&&!x.ask&&!P.card||!!(x.pay&&x.k==='f'));
   const n=upC(file.name+' '+(P.org||'')),pl=S.places.find(p=>n.replace(/[^A-Z0-9]/g,'').includes(upC(p.name).replace(/[^A-Z0-9]/g,'')));
-  IMP={R,card:!!P.card,pl:pl?.id||'',name:file.name};impShow()}
+  IMP={R,card:!!P.card,pl:pl?.id||mainPl(),name:file.name};impShow()}
 const impOpts=x=>{const o=(v,t)=>`<option value="${esc(v)}" ${x.k===v?'selected':''}>${esc(t)}</option>`,mv=S.places.length?`<optgroup label="Não é gasto">${o('m','Só mudou de lugar')}</optgroup>`:'';
   return x.v>0?`<optgroup label="Recebimento">${INC.map(t=>o('i:'+t,t)).join('')}</optgroup>`+mv:`<optgroup label="Gasto">${uniqC([...pickList(),...(x.k[0]==='t'?[catOf(x.k.slice(2))]:[])]).map(c=>o('t:'+c[0],short(c[0]))).join('')}</optgroup><optgroup label="Conta paga">${Object.keys(UTILS).filter(t=>t!=='Outra').map(t=>o('u:'+t,'Conta: '+utl(t))).join('')}</optgroup><optgroup label="Cartão">${o('f','Fatura de cartão')}</optgroup>`+mv};
 function impRow(x){const n=x.same?'Já entrou de outro extrato':x.dup?`Parece igual a “${esc(x.dup.n)}” de ${fmtD(x.dup.d)}`:x.pay?`Vai marcar “${esc(x.pay.n)}” como ${x.v>0?'recebido':'pago'}${Math.abs(x.pay.v-x.v)>.005?` e acertar o valor (estava ${money(Math.abs(x.pay.v))})`:''}`:x.ask||(!x.sure?'Não reconheci. Confira o tipo.':'');
@@ -819,7 +829,7 @@ function impShow(){
   const R=IMP.R,D=R.filter(x=>x.dup),A=R.filter(x=>!x.dup&&(x.ask||IMP.card)),N=R.filter(x=>!x.dup&&!x.ask&&!IMP.card),sec=(t,s,a)=>a.length?`<div class="day" style="padding:14px 0 4px"><span>${t} (${a.length})</span></div>${s?`<p class="hint" style="margin:0 0 6px">${s}</p>`:''}${a.map(impRow).join('')}`:'';
   openSheet(`<h2>Confira antes de colocar</h2><p class="hint" style="margin-top:0">Achei ${R.length} lançamento${R.length===1?'':'s'}. Só entra o que estiver marcado.</p>
   ${IMP.card?'<div class="gbx" style="margin-bottom:12px"><b>Esse extrato é de cartão de crédito.</b> No app, compra no cartão entra pelo total da fatura. Se marcar aqui e lançar a fatura também, conta duas vezes. Por isso deixei tudo sem marcar.</div>':''}
-  ${S.places.length?`<label>De qual lugar é esse extrato?<select id="imp-pl"><option value="">Geral (não escolher)</option>${S.places.map(p=>`<option value="${esc(p.id)}" ${p.id===IMP.pl?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><p class="hint">Depois confira o saldo desse lugar no Resumo, porque ele muda com esses lançamentos.</p>`:''}
+  ${S.places.length?`<label>De qual lugar é esse extrato?<select id="imp-pl"><option value="">Não sei agora</option>${S.places.map(p=>`<option value="${esc(p.id)}" ${p.id===IMP.pl?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><p class="hint">Depois confira o saldo desse lugar no Resumo, porque ele muda com esses lançamentos.</p>`:''}
   ${sec('Novos','',N)}${sec(IMP.card?'Compras no cartão':'Você decide',IMP.card?'':'Esses podem não ser gasto. Marque só se quiser.',A)}
   ${D.length?`<details class="tv" style="margin-top:12px"><summary>${D.length} já ${D.length===1?'está':'estão'} no app (não vou repetir)</summary>${D.map(impRow).join('')}</details>`:''}
   <div class="acts"><button class="btn" data-act="impSave" id="imp-ok"></button></div>`);impCount()}
@@ -919,36 +929,36 @@ function qkBuy(x){const c=S.cards.find(c=>c.id===x.cardId)||S.cards[0];if(!c)ret
 /* saque sai do banco e vai para a mao; guardar vai para o lugar que a pessoa falou */
 function qkMv(x){
   const U=upC(UI.qn||''),cash=S.places.find(p=>/DINHEIRO|\bMAO\b|CARTEIRA|BOLSO/.test(upC(p.name))),save=/\b(GUARD|APLIQ|INVEST)/.test(U),box=S.places.find(p=>/POUP|COFR|RESERVA|CAIXINHA|INVEST/.test(upC(p.name)));let from,to,gf=true,gt=true;
-  if(save){to=x.pl||box?.id||'';gt=!x.pl;const f=S.places.find(p=>p.id!==to&&p!==cash)||S.places.find(p=>p.id!==to);from=f?f.id:''}
-  else{to=cash?.id||'';from=x.pl&&x.pl!==to?x.pl:(S.places.find(p=>p.id!==to)?.id||'');gf=!(x.pl&&x.pl===from)}
-  return{from,to,gf,gt,ok:from!==to}}
-const plN=id=>S.places.find(p=>p.id===id)?.name||'Geral';
+  let mk='';if(save){to=x.pl||box?.id||'';gt=!x.pl;if(!to){to='+';mk='Dinheiro guardado'}const f=S.places.find(p=>p.id!==to&&p!==cash)||S.places.find(p=>p.id!==to);from=f?f.id:''}
+  else{to=cash?.id||'';if(!to){to='+';mk='Dinheiro na mão'}from=x.pl&&x.pl!==to?x.pl:(S.places.find(p=>p.id!==to)?.id||'');gf=!(x.pl&&x.pl===from)}
+  return{from,to,gf,gt,mk,ok:!!from&&from!==to}}
+const plN=id=>S.places.find(p=>p.id===id)?.name||NOPL;
 function qkOut(){
   const x=qkRead(UI.qn||'');if(!x)return'';
   const b=(a,t,c)=>`<button class="btn ${c||''}" data-act="${a}">${t}</button>`,no=b('qkCancel','Cancelar','sec'),ed=b('qkEdit','Mudar','sec'),v=money(x.amount),au=' <small class="qa">o app escolheu</small>';
   if(x.need)return`<div class="qo"><div class="qm">${esc(x.need)}</div><div class="qb">${no}</div></div>`;
   const when=(x.date===todayStr()?'Hoje, ':'')+fmtD(x.date),box=(t,big,rows,note,btns)=>`<div class="qo"><div class="qt">${t}</div><div class="qv">${big}</div><dl class="qd">${rows.filter(Boolean).map(([k,val])=>`<div><dt>${k}</dt><dd>${val}</dd></div>`).join('')}</dl>${note?`<div class="qs">${note}</div>`:''}<div class="qb">${btns}${no}</div></div>`,
     bz=S.cfg.biz&&['tx','inc','util'].includes(x.k)&&!x.card?b('qkBiz','É do meu negócio','sec'):'',U=' '+upC(UI.qn)+' ',said=n=>U.includes(' '+upC(n)+' '),
-    plR=(lab,o)=>{if(!S.places.length)return null;const id=x.pl||(o&&placeOf(o)?.id)||'';return[lab,id?esc(plN(id)):'Geral <small class="qa">nenhum lugar escolhido</small>']},
+    plR=(lab,o)=>{if(!S.places.length)return null;const say=x.pl||(o&&placeOf(o)?.id),id=say||mainPl();return[lab,esc(plN(id))+(say?'':au)]},
     was=o=>Math.abs(o.amount-x.amount)>.004?`Estava ${money(o.amount)} e vai ficar ${v}.`:'';
   if(x.k==='mv'){
     if(!S.places.length)return box('Isso não é gasto',v,[],'Sacar ou guardar só muda o dinheiro de lugar. Anote quando usar o dinheiro. Se quiser acompanhar, cadastre seus lugares em Ajustes.',ed);
-    const m=qkMv(x),B=placeBal(todayStr()),row=(id,g)=>`<b>${esc(plN(id))}</b>${g?au:''}<br><small>tem ${money(B[id])} e fica com ${money(r2(B[id]+(id===m.from?-x.amount:x.amount)))}</small>`;
+    const m=qkMv(x),B=placeBal(todayStr()),row=(id,g)=>id==='+'?`<b>${m.mk}</b><br><small>lugar novo, vou criar e fica com ${v}</small>`:`<b>${esc(plN(id))}</b>${g?au:''}<br><small>tem ${money(B[id])} e fica com ${money(r2(B[id]+(id===m.from?-x.amount:x.amount)))}</small>`;
     return m.ok?box('Mover dinheiro',v,[['Sai de',row(m.from,m.gf)],['Vai para',row(m.to,m.gt)],['Dia',when]],'Não é gasto. O dinheiro só muda de lugar.'+(B[m.from]<x.amount?` <span class="qw">⚠ ${esc(plN(m.from))} vai ficar negativo.</span>`:''),b('qkSave','✓ Mover')+b('qkMove','Mudar','sec')):box('Mover dinheiro',v,[],'Escolha de onde sai e para onde vai.',b('qkMove','Escolher os lugares'))}
   if(x.k==='parc'||x.card){
-    const q=qkBuy(x),deb=x.card&&x.k==='tx'?b('qkDeb','Foi no débito','sec'):'';if(!q)return box('Compra no cartão de crédito',v,[],'Você ainda não cadastrou o cartão.',b('qkParc','Cadastrar cartão')+deb);
+    const q=qkBuy(x),deb=x.card&&x.k==='tx'?b('qkDeb','Foi no débito','sec'):'';if(!q){const n=x.n||1,a=parcVal({total:x.amount,n},0),z=parcVal({total:x.amount,n},n-1);return box('Compra no cartão de crédito',v,[['O que é',`<b>${esc(x.desc||'Compra no cartão')}</b>`],n>1?['Parcelas',`<b>${n}x de ${money(z)}</b>${a!==z?`<br><small>${Math.round(x.amount*100)%n===1?'a primeira':'as primeiras'} de ${money(a)}</small>`:''}`]:['Pagamento','1x'],['Cartão','<small class="qa">falta cadastrar</small>'],['Comprou em',when]],'Cadastre o cartão para eu saber em qual fatura entra. Sua anotação fica guardada aqui.',b('qkParc','Cadastrar cartão')+deb)}
     const{c,p,L}=q,v0=L[0].v,v1=L.at(-1).v,k0=L.filter(y=>y.v===v0).length,past=L.filter(y=>y.how==='past').length;
     return box('Compra no cartão de crédito',v,[['O que é',`<b>${esc(p.desc)}</b>`],[p.n>1?'Parcelas':'Pagamento',p.n>1?`<b>${p.n}x de ${money(v1)}</b>${v0!==v1?`<br><small>${k0===1?'a primeira':'as '+k0+' primeiras'} de ${money(v0)}</small>`:''}`:'1x'],['Cartão',`<b>${esc(c.name)}</b>${q.guess?au:''}`],[p.n>1?'1ª parcela vence':'Vence',`<b>${fmtD(L[0].due)}/${L[0].due.slice(0,4)}</b>`],p.n>1?['Última',esc(ymLabel(addM(p.first,p.n-1)).toLowerCase())]:null,['Comprou em',when]],'Entra na fatura do cartão, não no gasto de hoje.'+(past?` <span class="qw">${past===1?'1 parcela é de fatura que já passou e não entra':past+' parcelas são de faturas que já passaram e não entram'}.</span>`:''),b('qkSave',p.n>1?'✓ Lançar parcelas':'✓ Lançar no cartão')+b('qkParc','Mudar','sec')+deb)}
   if(x.k==='fat')return x.bill?box('Pagar '+esc(billName(x.bill)),v,[['Vence',fmtD(x.bill.due)],plR('Sai de',x.bill)],was(x.bill),b('qkSave','✓ Marcar como paga')+ed):box('Fatura de cartão',v,[],'Confira o cartão antes de salvar.',b('qkEdit','Conferir e salvar'));
   if(x.k==='inc')return box(x.got?'Recebi':'Vou receber',`<span class="pos">+ ${v}</span>`,[['De onde veio',`<b>${esc(x.desc||x.type)}</b>`],['Tipo',esc(x.type)+(said(x.type)?'':au)],plR('Entra em'),['Dia',when]],'',b('qkSave','✓ Salvar')+ed+bz);
   if(x.k==='util')return box(x.bill?'Pagar '+esc(billName(x.bill)):'Conta paga',v,[['Conta',`<b>${esc(utl(x.type))}</b>${said(x.type)?'':au}`],x.bill?['Vence',fmtD(x.bill.due)]:null,plR('Sai de',x.bill),['Pago em',when]],[x.bill?was(x.bill):'',x.dup?`<span class="qw">⚠ Já tem ${esc(billName(x.dup))} de ${money(x.dup.amount)} paga neste mês. Confira se não é a mesma.</span>`:''].filter(Boolean).join(' '),b('qkSave',x.bill?'✓ Marcar como paga':'✓ Salvar')+ed+bz);
   return box('Gastei',v,[x.desc&&upC(x.desc)!==upC(short(x.cat))?['Com o quê',`<b>${esc(x.desc)}</b>`]:null,['Categoria',`<b>${esc(short(x.cat))}</b>${x.sure&&!said(short(x.cat))&&!said(x.cat)?au:''}`],plR('Sai de'),['Pago com',esc(x.method||draft.method||'Pix')+(x.method?'':au)],['Dia',when]],x.sure?'':'<span class="qw">Não reconheci a categoria. Toque em Mudar para escolher.</span>',b('qkSave','✓ Salvar')+ed+bz)}
-function qkCancel(){if(VO)try{VO.abort?VO.abort():VO.stop()}catch(e){}qkDone();voSay('');qkShow();toast('Anotação apagada. Nada foi salvo.')}
+function qkCancel(){if(VO)try{VO.abort?VO.abort():VO.stop()}catch(e){}qkDone();voSay('');qkShow();toast('Nada foi salvo')}
 function qkSave(deb){
   const x=qkRead(UI.qn||'');if(!x||x.need)return;
   if((x.k==='parc'||x.card)&&!deb){const q=qkBuy(x);if(!q)return;const p={id:uid(),ts:Date.now(),...q.p};save('parc',p);applyParc(p);qkDone();toast(`✓ ${p.desc} em ${p.n}x no ${q.c.name}`);render();return}
-  if(x.k==='mv'){if(!S.places.length)return;const m=qkMv(x);if(!m.ok)return;const nm=id=>S.places.find(p=>p.id===id)?.name||'',o={id:uid(),ts:Date.now(),date:x.date,from:m.from,to:m.to,amount:x.amount,fromN:nm(m.from),toN:nm(m.to)};save('moves',o);qkDone();toast('✓ '+mvText(o));render();return}
-  if(!['tx','inc','util','fat'].includes(x.k)||(x.k==='fat'&&!x.bill))return;const P=x.pl?{pl:x.pl}:{},base={id:uid(),ts:Date.now()};let msg;
+  if(x.k==='mv'){if(!S.places.length)return;const m=qkMv(x);if(!m.ok)return;if(m.to==='+'){m.to=uid();save('places',{id:m.to,name:m.mk,ini:0,mv:0})}const nm=id=>S.places.find(p=>p.id===id)?.name||'',o={id:uid(),ts:Date.now(),date:x.date,from:m.from,to:m.to,amount:x.amount,fromN:nm(m.from),toN:nm(m.to)};save('moves',o);qkDone();toast('✓ '+mvText(o));render();return}
+  if(!['tx','inc','util','fat'].includes(x.k)||(x.k==='fat'&&!x.bill))return;const pq=x.pl||(x.bill&&placeOf(x.bill)?.id)||mainPl(),P=pq?{pl:pq}:{},base={id:uid(),ts:Date.now()};let msg;
   if(x.k==='tx'){save('tx',{...base,date:x.date,desc:x.desc||x.cat,cat:x.cat,method:x.method||(x.card?'Débito':draft.method||'Pix'),amount:x.amount,...P});msg=`Gasto de ${money(x.amount)} em ${short(x.cat)}`}
   else if(x.k==='inc'){save('inc',{...base,date:x.date,desc:x.desc||x.type,type:x.type,amount:x.amount,got:x.got,gotAt:x.got?x.date:'',...P});msg=(x.got?'Recebido ':'A receber ')+money(x.amount)}
   else if(x.bill){const o=x.bill;save('bills',{...o,...(o.pa&&o.amount!==x.amount?{pa:zeroPa(o.pa)}:{}),amount:x.amount,paid:true,paidAt:x.date<=todayStr()?x.date:todayStr(),...P});msg=billName(o)+' paga'}
@@ -964,7 +974,7 @@ function qkEdit(){
   $('#f-amt').value=am;if(!x.need&&['tx','inc','mv'].includes(x.k)){set('f-date',x.date);$('#f-desc').value=x.desc||''}if(x.pl)set('f-pl',x.pl);UI.qf=1}
 const draftSel=(q,v)=>{const L=$$(q);if(L.some(b=>b.dataset.v===v))L.forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
 function qkParc(){const x=qkRead(UI.qn||'');formParc(x.cardId);if(!$('#r-desc'))return;$('#r-desc').value=x.desc||'';$('#f-amt').value=amtIn(x.amount);$('#r-n').value=x.n||1;$('#f-date').value=x.date;$('#f-date').dispatchEvent(new Event('change'));UI.qf=1}
-function qkMove(){const x=qkRead(UI.qn||''),m=qkMv(x);formMove();$('#f-amt').value=amtIn(x.amount);$('#m-from').value=m.from;$('#m-to').value=m.to;$('#f-date').value=x.date;UI.qf=1}
+function qkMove(){const x=qkRead(UI.qn||''),m=qkMv(x);if(S.places.length<2&&!placeBal(todayStr())['']){formPlace();toast('Para mover, cadastre mais um lugar');return}formMove();$('#f-amt').value=amtIn(x.amount);if(m.from)$('#m-from').value=m.from;if(m.to!=='+')$('#m-to').value=m.to;$('#f-date').value=x.date;UI.qf=1}
 function qkBiz(){const x=qkRead(UI.qn||'');formBiz(x.inc?'in':'out');$('#f-amt').value=amtIn(x.amount);$('#f-desc').value=x.desc||'';$('#f-date').value=x.date;UI.qf=1}
 /* ---------- voz: so no aparelho ----------
    processLocally=true obriga o navegador a transcrever no proprio celular. Se nao houver esse modo, NAO usa o do servidor:
@@ -1000,9 +1010,139 @@ function dayPlan(){
 function todayCard(){
   if(UI.ym!==todayStr().slice(0,7))return'';const P=dayPlan();
   if(!P)return`<section class="card td"><div class="tl">Quanto você pode gastar hoje?</div><p class="ts">Anote o que você recebe e o app calcula. Exemplo: “recebi 2000 salário”.</p></section>`;
-  const dd=P.days===1?'hoje é o último dia do mês':`faltam ${P.days} dias, contando hoje`,src=P.meta?'da sua meta':'do mês';
-  if(P.left+P.spent<=0)return`<section class="card td no"><div class="tl">Você pode gastar hoje</div><div class="tv0">R$ 0,00</div><p class="ts">${P.meta?`Você já passou ${money(-P.left)} da sua meta do mês.`:P.left<0?`Este mês já saiu ${money(-P.left)} a mais do que entrou.`:'O dinheiro deste mês já está todo comprometido.'} Se der, segure os gastos.</p></section>`;
-  return`<section class="card td ${P.now<=0?'no':''}"><div class="tl">Você pode gastar hoje</div><div class="tv0">${money(Math.max(0,P.now))}</div><p class="ts">${P.spent>0?(P.now<0?`Hoje você já gastou ${money(P.spent)}, passou ${money(-P.now)} do ideal do dia. Amanhã o app refaz a conta.`:`Já descontei ${money(P.spent)} que você gastou hoje.`)+' ':''}Sobram ${money(P.left)} ${src} e ${dd}.${P.prev>0&&!P.meta?` Já conta ${money(P.prev)} que você ainda vai receber.`:P.est?' Usei a renda que você previu em Ajustes.':''}${P.late>0?' As contas a pagar do mês já estão descontadas.':''}</p></section>`}
+  const T=totals(todayStr().slice(0,7)),inc=+S.cfg.income||0,has=T.rec+T.prev>0,sob=r2(P.left+P.spent),bill=r2(T.card+T.util),row=(a,b,c)=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`,mi=v=>'− '+money(v),rows=[];let base;
+  if(P.meta){rows.push(row('Sua meta do mês',money(+S.cfg.budget)));
+    base=has||inc?`Conta feita pela <b>sua meta</b>, porque ela é mais apertada que o dinheiro que sobra.`:`Conta feita pela <b>sua meta</b>, porque você ainda não lançou o que recebe.`}
+  else if(has){rows.push(row('Já entrou no mês',money(T.rec)));if(T.prev>0)rows.push(row('Ainda vai entrar',money(T.prev)));
+    base=(T.prev>0?`Conta feita com <b>o que já entrou e o que falta receber</b> neste mês.`:`Conta feita <b>só com o que já entrou</b> neste mês.`)+(inc>0&&r2(T.rec+T.prev)<inc?` A renda prevista de ${money(inc)} não entra mais na conta, porque você já lançou recebimento. Falta receber mais? Anote “vou receber” com o valor e o dia.`:'')}
+  else{rows.push(row('Renda prevista',money(inc)));base='Conta feita com a <b>renda prevista</b> que está em Ajustes. <b>Esse dinheiro ainda não entrou.</b> Quando você lançar um recebimento, a conta passa a usar o que entrou.'}
+  rows.push(row('Gastos do dia a dia'+(P.spent>0?', sem os de hoje':''),mi(r2(T.tx-P.spent))));if(bill>0)rows.push(row('Faturas e contas do mês'+(T.unpaid>0?`<small>já com ${money(T.unpaid)} que falta pagar</small>`:''),mi(bill)));
+  rows.push(row(sob<0?'Falta':'Sobra',money(Math.abs(sob)),'tt'));if(sob>0){rows.push(row(P.days===1?'Hoje é o último dia do mês':'Dias que faltam, com hoje','÷ '+P.days));if(P.spent>0)rows.push(row('Dá por dia',money(P.day)),row('Você já gastou hoje',mi(P.spent)))}
+  const zero=sob<=0||P.now<=0,msg=sob<=0?(P.meta?'Você já usou toda a sua meta do mês. ':sob<0?'Este mês já saiu mais do que entrou. ':'O dinheiro deste mês já está todo comprometido. ')+'Se der, segure os gastos.':P.now<0?`Hoje você já passou ${money(-P.now)} do ideal do dia. Amanhã o app refaz a conta.`:P.now===0?'Você já usou o valor de hoje.':'';
+  return`<section class="card td ${zero?'no':''}"><div class="tl">Você pode gastar hoje</div><div class="tv0">${money(sob<=0?0:Math.max(0,P.now))}</div>${msg?`<p class="ts" style="color:var(--ink);margin-bottom:8px">${msg}</p>`:''}<p class="ts">${base}</p><dl class="tc">${rows.join('')}</dl></section>`}
+/* ---------- dinheiro sem lugar: sempre a vista e com botao para resolver ---------- */
+const NOPL='Dinheiro sem lugar';
+const mainPl=()=>(S.places.find(p=>p.main)||S.places[0])?.id||'';
+function noPl(){
+  const L=[];S.tx.forEach(t=>{if(!placeOf(t))L.push({k:'tx',o:t,v:-t.amount,d:t.date,n:t.desc||t.cat})});S.inc.forEach(t=>{if(t.got!==false&&!placeOf(t))L.push({k:'inc',o:t,v:t.amount,d:t.gotAt||t.date,n:t.desc||t.type})});S.bills.forEach(b=>{if(b.paid&&!placeOf(b))L.push({k:'bills',o:b,v:-b.amount,d:b.paidAt||b.due,n:billName(b)})});
+  S.moves.forEach(m=>['from','to'].forEach(s=>{if(!placeOf({pl:m[s]}))L.push({k:'moves',s,o:m,v:s==='from'?-m.amount:m.amount,d:m.date,n:mvText(m)})}));
+  const g=openG();L.sort((a,b)=>b.d.localeCompare(a.d));if(g)L.unshift({k:'open',v:g,d:'',n:g<0?'Acerto do saldo inicial':'Saldo inicial'});return L}
+let NP=null;
+function formNoPl(){
+  NP=noPl();if(!NP.length||!S.places.length)return;const mx=60,op=(v)=>`<option value="">Escolher…</option>${S.places.map(p=>`<option value="${esc(p.id)}" ${v===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}`;
+  openSheet(`<h2>De qual lugar é esse dinheiro?</h2><p class="hint" style="margin-top:0">${NP.length} ${NP.length===1?'item está':'itens estão'} sem lugar. Isso só organiza: o total não muda.</p>
+  <label>Colocar tudo em<select id="np-all">${op('')}</select></label>
+  ${NP.slice(0,mx).map((x,i)=>`<div class="row" style="cursor:default"><div class="rt"><b>${esc(x.n)}</b><small>${x.d?fmtD(x.d)+' · ':''}${money(x.v)}</small></div><select class="nps" data-np="${i}" aria-label="Lugar">${op('')}</select></div>`).join('')}
+  ${NP.length>mx?`<p class="hint" style="margin-top:10px">E mais ${NP.length-mx} mais antigos. Eles vão para o lugar escolhido em “Colocar tudo em”.</p>`:''}
+  <div class="acts"><button class="btn" data-act="saveNoPl">Salvar</button></div>`);
+  $('#np-all').addEventListener('change',e=>$$('.nps').forEach(s=>s.value=e.target.value))}
+function saveNoPl(){
+  const all=$('#np-all').value,sel=[...$$('.nps')].map(s=>s.value);let n=0;
+  NP.forEach((x,i)=>{const pl=i<sel.length?sel[i]:all;if(!pl)return;n++;
+    if(x.k==='open'){const p=S.places.find(p=>p.id===pl);save('places',{...p,ini:r2((+p.ini||0)+x.v),mv:r2((+p.mv||0)+x.v)});return}
+    const o=S[x.k].find(y=>y.id===x.o.id);if(!o)return;
+    if(x.k==='moves'){const m={...o,[x.s]:pl,[x.s+'N']:S.places.find(p=>p.id===pl).name};if(m.from===m.to)remove('moves',m.id);else save('moves',m)}else save(x.k,{...o,pl})});
+  if(!n)return toast('Escolha pelo menos um lugar');NP=null;closeSheet();toast(`✓ ${n} ${n===1?'item organizado':'itens organizados'}`);render()}
+/* ---------- apagar tudo ---------- */
+let WB=false;
+const sure2=a=>{const n=Date.now(),t=+a.dataset.sure||0;if(t&&n-t<450)return false;if(t)return true;a.dataset.sure=n;a.textContent='Confirmar';return false};
+function formWipe(){WB=false;
+  openSheet(`<h2>Apagar tudo e começar do zero</h2>
+  <div class="gbx" style="background:var(--badbg);color:var(--bad)"><b>Isso apaga deste aparelho:</b> gastos, recebimentos, faturas, contas, cartões, lugares, metas, categorias criadas, parcelas e tudo do seu negócio. <b>Não dá para desfazer.</b></div>
+  <div class="lb">1. Guarde uma cópia antes</div><button type="button" class="btn sec" style="width:100%;margin-bottom:6px" data-act="wipeBk">⬇ Baixar meu backup</button><p class="hint" id="w-st">Sem baixar o backup, o botão de apagar não libera.</p>
+  <label>2. Escreva APAGAR<input id="w-t" autocomplete="off" autocapitalize="characters" placeholder="APAGAR"></label>
+  <div class="acts"><button class="btn danger" id="w-ok" data-act="wipe" disabled>Apagar tudo</button></div>`);
+  $('#w-t').addEventListener('input',wipeCk)}
+const wipeCk=()=>{const b=$('#w-ok');if(b)b.disabled=!(WB&&upC($('#w-t').value)==='APAGAR')};
+async function wipeBk(){let ok=false;try{ok=await ACT.backup()===true}catch(e){}WB=WB||ok;const s=$('#w-st');if(s){s.textContent=WB?'✓ Backup baixado. Confira se o arquivo está na pasta de downloads antes de apagar.':'O backup não foi baixado. Tente de novo.';s.style.color=WB?'var(--ok)':'var(--bad)'}wipeCk()}
+function wipe(){if(!WB||upC($('#w-t').value)!=='APAGAR')return;
+  S={...S,...Object.fromEntries(KS.map(k=>[k,[]])),cfg:{budget:0,income:0},del:[],cfgU:false,imp:null,impB:null};draft={cat:'Supermercado'};WB=false;
+  Object.assign(UI,{tab:'resumo',ym:todayStr().slice(0,7),q:'',cat:'',qn:'',qtip:'',year:'',more:false,bz:'mov'});persist();closeSheet();scrollTo(0,0);toast('✓ Tudo apagado. Pode começar do zero.');render()}
+/* ---------- planilha do negocio (CSV do sistema da pessoa) ---------- */
+let ZB=null;
+const ZT={in:'Vendas',out:'Gastos e compras',mix:'Entradas e saídas juntas',me:'Quem me deve',eu:'Quem eu devo',cli:'Clientes',for:'Fornecedores'};
+const ZF={date:'Data',val:'Valor',who:'Nome',desc:'O que é',st:'Pago ou não',due:'Vencimento',tel:'Telefone'};
+const ZH={
+  paidAt:/(DATA|DT)\b.*\b(PAG|RECEB|BAIXA|QUIT)|^(PAGO|RECEBIDO|QUITADO) EM/,due:/VENCIMENTO|^VENCE|^VENC\b|PRAZO/,date:/^(DATA|DT|DATE|DIA)\b|EMISSAO|^CRIADO EM/,
+  unit:/UNIT/,qty:/^(QTD|QTDE|QUANT)/,open:/ABERTO|DEVEDOR|A RECEBER|A PAGAR|QUANTO (DEVE|DEVO)|^DEVE|^DIVIDA|^SALDO/,ein:/^(ENTRADAS?|RECEITAS?|CREDITO)$|^(ENTRADA|RECEITA|CREDITO) ?\(/,eout:/^(SAIDAS?|DESPESAS?|DEBITO)$|^(SAIDA|DESPESA|DEBITO) ?\(/,
+  val:/^(VALOR|VLR|TOTAL|PRECO|MONTANTE|AMOUNT|VL)\b/,kind:/^(TIPO|NATUREZA|OPERACAO|MOVIMENTO|MOVIMENTACAO)\b/,tel:/TELEFONE|CELULAR|WHATS|\bFONE\b|^TEL\b/,
+  cli:/CLIENTE|COMPRADOR|CONSUMIDOR/,sup:/FORNECEDOR/,name:/^(NOME|RAZAO|CONTATO|PESSOA|FAVORECIDO)/,st:/^(STATUS|SITUACAO|PAGO|PAGA|RECEBIDO|QUITADO)\b\??|^PAGAMENTO$/,desc:/PRODUTO|DESCRICAO|DESCRITIVO|\bITE(M|NS)\b|SERVICO|HISTORICO|^O QUE|REFERENTE|^OBS|CATEGORIA/};
+const zHead=c=>upC(c).replace(/_/g,' ').trim();
+function zbMap(H){const M={},used=new Set(),pick=(k,re,no)=>{const i=H.findIndex((h,i)=>h&&!used.has(i)&&re.test(h)&&!(no&&no.test(h)));if(i>=0){M[k]=i;used.add(i)}};
+  for(const k of['paidAt','due','date','unit','qty','ein','eout'])pick(k,ZH[k]);pick('val',/^(VALOR|VLR|VL)\.? TOTAL|^TOTAL/,/PAGO|COMPRADO|ITENS|DESC/);if(M.val==null)pick('val',ZH.val,/DESCONTO|FRETE|CUSTO|PAGO|ABERTO|DEVEDOR|COMPRADO|TOTAL DE ITENS/);pick('open',ZH.open);
+  for(const k of['tel','cli','sup','name','st','kind','desc'])pick(k,ZH[k],k==='cli'||k==='sup'?/COD|\bID\b|CPF|CNPJ/:k==='st'?/FORMA|MEIO|VALOR/:null);
+  return M}
+function zbOpen(txt,file){
+  const R=csvRows(txt),fn=zHead(file.replace(/\.[a-z]+$/i,'').replace(/[-_]/g,' '));let hi=-1,best=0;R.slice(0,25).forEach((r,i)=>{const n=Object.keys(zbMap(r.map(zHead))).length;if(n>best){best=n;hi=i}});
+  if(hi<0||(best<2&&!(best===1&&R[hi].filter(Boolean).length<=3)))return null;
+  const raw=R[hi],H=raw.map(zHead),m=zbMap(H),B=R.slice(hi+1),has=k=>m[k]!=null;let T;
+  const hv=has('val')||has('open')||has('unit')||(has('ein')||has('eout')),nm=has('cli')||has('sup')||has('name'),nodate=!has('date')&&!has('due')&&!has('paidAt');
+  if(!hv||(nodate&&nm&&(has('tel')||/CLIENTE|FORNECEDOR/.test(fn))&&!/DEVE|DEVO|RECEBER|PAGAR/.test(fn)))T=has('sup')||/FORNECEDOR/.test(fn)?'for':'cli';
+  else if(/ME DEVE|RECEBER|FIADO|INADIMPL|DEVEDOR/.test(fn)||(has('open')&&!has('val')&&!has('sup')))T='me';else if(/EU DEVO|PAGAR/.test(fn)||(has('open')&&!has('val')))T='eu';
+  else if((has('ein')&&has('eout'))||(has('kind')&&B.some(r=>zKind(r[m.kind])==='out')&&B.some(r=>zKind(r[m.kind])==='in')))T='mix';
+  else if(has('sup')||/COMPRA|GASTO|DESPESA|SAIDA|CUSTO/.test(fn))T='out';else if(has('kind')&&B.length&&B.every(r=>zKind(r[m.kind])==='out'))T='out';
+  else{T='in'}
+  const cols={date:m.date??'',val:(T==='me'||T==='eu')&&has('open')?m.open:m.val??(has('open')?m.open:has('ein')||has('eout')?'io':has('unit')?'uq':''),who:m.cli??m.sup??m.name??'',desc:m.desc??'',st:m.st??'',due:m.due??'',tel:m.tel??''};
+  if(T==='in'&&!has('kind')&&cols.val!==''&&cols.val!=='io'&&cols.val!=='uq'){const v=B.map(r=>impNum(r[cols.val],true)).filter(v=>v);if(v.some(x=>x<0)&&v.some(x=>x>0)&&v.filter(x=>x<0).length>v.length*.1)T='mix'}
+  return{raw,m,B,T,cols,name:file}}
+const zKind=c=>{const u=upC(c||'');return/SAIDA|DESPESA|COMPRA|PAGAR|DEBITO|^D$|GASTO|CUSTO|PAGAMENTO/.test(u)?'out':/ENTRADA|RECEITA|VENDA|RECEBER|CREDITO|^C$|RECEBIMENTO/.test(u)?'in':''};
+/* 0 = em aberto, 1 = pago, -1 = cancelado, null = nao diz */
+const zPaid=c=>{const u=upC(c||'');return!u?null:/CANCEL|DEVOLV|ESTORN/.test(u)?-1:/ABERTO|PENDENTE|A RECEBER|A PAGAR|^N(AO)?\b|ATRASAD|VENCID|FIADO|DEVE|PARCIAL|AGUARD/.test(u)?0:/^S(IM)?$|PAGO|PAGA|RECEBID|QUITAD|CONCLUID|LIQUIDAD|FINALIZAD|APROVAD|^OK$/.test(u)?1:null};
+const zTxt=s=>String(s||'').replace(/^'(?=[=+\-@])/,'').replace(/\s+/g,' ').trim();
+function zbRows(){
+  const{B,T,cols:c,m}=ZB,g=(r,k)=>c[k]===''||c[k]==null?'':zTxt(r[c[k]]),R=[];
+  if(T==='cli'||T==='for'){const seen=new Set();B.forEach((r,i)=>{const name=g(r,'who').slice(0,40),k=normC(name);if(!name||/^TOTA(L|IS)\b/.test(upC(name))||seen.has(k))return;seen.add(k);const o=S.people.find(p=>p.kind===T&&normC(p.name)===k),tel=g(r,'tel').slice(0,20);R.push({i,p:1,name,tel,dup:o&&(!tel||o.tel)?o:null,upd:o&&tel&&!o.tel?o:null})})}
+  else{
+    const io=c.val==='io',uq=c.val==='uq',I=io?[m.ein,m.eout].filter(x=>x!=null):uq?[m.unit]:[c.val],N=B.flatMap(r=>I.map(i=>r[i]||'')),br=N.some(x=>/,\d{1,2}\D*$/.test(x))||!N.some(x=>/\.\d{1,2}\D*$/.test(x)),cnt={};
+    B.forEach((r,i)=>{
+      if(/^TOTA(L|IS)\b|^SUBTOTAL/.test(upC(r.find(Boolean)||'')))return;let v,k='';
+      if(io){const a=m.ein!=null?Math.abs(impNum(r[m.ein],br)||0):0,b=m.eout!=null?Math.abs(impNum(r[m.eout],br)||0):0;v=a||b;k=a?'in':'out'}else if(uq)v=r2((impNum(r[m.unit],br)||0)*(m.qty!=null?impNum(r[m.qty],true)||1:1));else v=c.val===''?0:impNum(r[c.val],br);
+      if(!v)return;const neg=v<0;if(T==='in'||T==='me')k='in';else if(T==='out'||T==='eu')k='out';else if(!k)k=(m.kind!=null&&zKind(r[m.kind]))||(neg?'out':'in');
+      const due=impDate(g(r,'due')),pd=m.paidAt!=null?impDate(r[m.paidAt]):'',dt=impDate(g(r,'date'))||pd||(T==='me'||T==='eu'||due?todayStr():'');if(!dt)return;
+      const s=zPaid(g(r,'st')),paid=T==='me'||T==='eu'?s===1:s==null?(pd||m.paidAt==null?true:!g(r,'st')&&!pd?false:true):s===1,who=g(r,'who').slice(0,40),desc=g(r,'desc').slice(0,60)||(k==='in'?'Venda':'Gasto do negócio'),amount=r2(Math.abs(v)),nd=!impDate(g(r,'date'))&&!pd,b=['n',k,nd?'':dt,amount,normC(desc),normC(who)].join('|');cnt[b]=(cnt[b]||0)+1;
+      R.push({i,kind:k,amount,date:dt,due,paid,paidAt:paid?pd||dt:'',who,desc,nd,f:b+'|'+cnt[b],ask:s===-1?'Venda cancelada ou devolvida.':neg&&(T==='in'||T==='me')?'Valor negativo. Pode ser devolução.':!paid&&!who?'Está em aberto, mas sem o nome de quem deve.':''})});
+    const used=new Set(),same=(a,x)=>a.kind===x.kind&&Math.abs(a.amount-x.amount)<.005,wh=a=>normC(bizName(a)),hit=fn=>{for(const x of R){if(x.dup||x.pay)continue;const a=S.biz.find(a=>!used.has(a.id)&&fn(a,x));if(a){used.add(a.id);if(!a.paid&&x.paid)x.pay=a;else x.dup=a}}};
+    const day=(a,x)=>x.nd||[a.date,a.paidAt,a.due].filter(Boolean).some(d=>d===x.date||d===x.due||d===x.paidAt);
+    hit((a,x)=>a.f===x.f);hit((a,x)=>same(a,x)&&wh(a)===normC(x.who)&&normC(a.desc)===normC(x.desc)&&day(a,x));hit((a,x)=>same(a,x)&&!a.f&&day(a,x)&&(wh(a)===normC(x.who)||!wh(a)||!x.who)&&(!x.nd||wh(a)===normC(x.who)));
+    hit((a,x)=>same(a,x)&&!a.paid&&x.paid&&x.who&&wh(a)===normC(x.who)&&normC(a.desc)===normC(x.desc))}
+  R.forEach(x=>x.on=!x.dup&&!x.ask);ZB.R=R}
+function zbRow(x){const j=ZB.R.indexOf(x),n=x.p?x.dup?'Já está cadastrado':x.upd?'Já existe. Vai completar o telefone.':'':x.dup?`Já está no app: “${esc(x.dup.desc)}” de ${fmtD(x.dup.paidAt||x.dup.date)}`:x.pay?`Já existe em aberto. Vai marcar como ${x.kind==='in'?'recebido':'pago'}.`:x.ask;
+  return`<div class="im ${x.on?'on':''}" id="zb${j}"><input type="checkbox" data-zb="${j}" ${x.on?'checked':''} aria-label="Colocar no app"><div><b>${esc(x.p?x.name:x.desc)}</b><small>${x.p?esc(x.tel||'Sem telefone'):`${x.nd?'Sem data':fmtD(x.date)+'/'+x.date.slice(2,4)}${x.who?' · '+esc(x.who):''}${x.paid||x.ask.startsWith('Venda canc')?'':' · <b class="zop">em aberto</b>'+(x.due?', vence '+fmtD(x.due):'')}`}</small>${n?`<em class="${x.pay||x.upd?'g':'w'}">${n}</em>`:''}</div>${x.p?'<span></span>':`<span class="${x.kind==='in'?'pos':''}">${x.kind==='in'?'+ ':'− '}${money(x.amount)}</span>`}</div>`}
+function zbShow(){
+  zbRows();const{R,T,cols:c,raw,m}=ZB,ppl=T==='cli'||T==='for',N=R.filter(x=>!x.dup&&!x.ask),A=R.filter(x=>!x.dup&&x.ask),D=R.filter(x=>x.dup),mx=300,sec=(t,a)=>a.length?`<div class="day" style="padding:14px 0 4px"><span>${t} (${a.length})</span></div>${a.slice(0,mx).map(zbRow).join('')}${a.length>mx?`<p class="hint" style="margin-top:8px">E mais ${a.length-mx}, que seguem a mesma regra.</p>`:''}`:'',
+    F=ppl?['who','tel']:['date','val','who','desc','st','due'],opt=(k,v)=>`<option value="">Não tem</option>${k==='val'&&(m.ein!=null||m.eout!=null)?`<option value="io" ${v==='io'?'selected':''}>Entrada e saída</option>`:''}${k==='val'&&m.unit!=null?`<option value="uq" ${v==='uq'?'selected':''}>Quantidade × unitário</option>`:''}${raw.map((h,i)=>h?`<option value="${i}" ${String(v)===String(i)?'selected':''}>${esc(h)}</option>`:'').join('')}`,
+    tot=k=>r2(sum(R.filter(x=>x.on&&x.kind===k)));
+  openSheet(`<h2>Confira antes de colocar</h2><label>Que planilha é essa?<select id="zb-t">${Object.keys(ZT).map(k=>`<option value="${k}" ${k===T?'selected':''}>${ZT[k]}</option>`).join('')}</select></label>
+  <details class="tv zc" ${ZB.op||!R.length?'open':''}><summary>Colunas que reconheci</summary><div class="zg">${F.map(k=>`<label>${k==='who'?(ppl?'Nome':T==='out'||T==='eu'?'Fornecedor':T==='mix'?'Cliente ou fornecedor':'Cliente'):ZF[k]}<select data-zc="${k}">${opt(k,c[k])}</select></label>`).join('')}</div></details>
+  ${R.length?`<p class="hint" style="margin:10px 0 0">Achei ${R.length} ${R.length===1?'linha':'linhas'}. Só entra o que estiver marcado.${ppl?'':` Marcado: ${[tot('in')?'+ '+money(tot('in')):'',tot('out')?'− '+money(tot('out')):''].filter(Boolean).join(' e ')||'nada'}.`}</p>`:'<div class="gbx" style="margin-top:12px">Não achei linhas com essas colunas. Confira acima se o tipo e as colunas estão certos.</div>'}
+  ${sec('Novos',N)}${sec('Você decide',A)}${D.length?`<details class="tv" style="margin-top:12px"><summary>${D.length} já ${D.length===1?'está':'estão'} no app (não vou repetir)</summary>${D.slice(0,mx).map(zbRow).join('')}</details>`:''}
+  <div class="acts"><button class="btn" data-act="zbSave" id="zb-ok"></button></div>`);zbCount()}
+function zbCount(){const n=ZB.R.filter(x=>x.on).length,b=$('#zb-ok');if(b){b.disabled=!n;b.textContent=n?`Colocar ${n} no app`:'Nada marcado'}}
+async function zbRead(file){
+  const t=readTxt(await file.arrayBuffer()),no=(h,p)=>openSheet(`<h2>${h}</h2><p class="hint">${p}</p><div class="acts"></div>`);
+  if(/^PK|^\xd0\xcf/.test(t)||/\.(xlsx?|ods)$/i.test(file.name))return no('Essa é uma planilha do Excel','O app lê CSV. Abra a planilha e use <b>Arquivo &gt; Salvar como &gt; CSV</b>. No Google Planilhas: <b>Arquivo &gt; Fazer download &gt; CSV</b>. Depois escolha o arquivo CSV aqui.');
+  if(/<OFX>|<STMTTRN>/i.test(t))return no('Esse é um extrato de banco','Para trazer extrato, use “Trazer extrato do banco”, em Ajustes.');
+  const z=/^%PDF/.test(t)?null:zbOpen(t,file.name);if(!z)return no('Não reconheci as colunas','A primeira linha precisa ter o nome das colunas, como Data, Cliente, Produto e Valor. Exporte do seu sistema em CSV e tente de novo.');ZB=z;zbShow()}
+function zbSave(){
+  const L=ZB.R.filter(x=>x.on),bt=uid(),now=Date.now(),prev=[],p0=new Set(S.people.map(p=>p.id));let n=0;
+  for(const x of L){n++;
+    if(x.p){if(x.upd){prev.push(['people',{...x.upd}]);save('people',{...x.upd,tel:x.tel})}else if(x.dup)n--;else save('people',{id:uid(),ts:now-x.i,name:x.name,tel:x.tel,kind:ZB.T,bt})}
+    else if(x.pay){prev.push(['biz',{...x.pay}]);save('biz',{...x.pay,paid:true,paidAt:x.paidAt})}
+    else save('biz',{id:uid(),ts:now-x.i,kind:x.kind,who:bizWho(x.who,x.kind==='in'?'cli':'for'),desc:x.desc,amount:x.amount,date:x.date,due:x.due,paid:x.paid,paidAt:x.paidAt,f:x.f,bt})}
+  S.people.filter(p=>!p0.has(p.id)&&!p.bt).forEach(p=>save('people',{...p,bt}));
+  S.impB={bt,n,at:todayStr(),prev};persist();const P=L.filter(x=>x.paid);if(P.length){const c={};P.forEach(x=>c[x.paidAt.slice(0,7)]=(c[x.paidAt.slice(0,7)]||0)+1);UI.ym=Object.keys(c).sort((a,b)=>c[b]-c[a]||b.localeCompare(a))[0]}
+  UI.bz=ZB.T==='cli'||ZB.T==='for'?ZB.T:P.length?'mov':L.some(x=>x.kind==='in')?'me':'eu';ZB=null;closeSheet();toast(`✓ ${n} ${n===1?'linha entrou':'linhas entraram'}`);render()}
+function zbUndo(){const I=S.impB;if(!I)return;S.biz.filter(x=>x.bt===I.bt).forEach(x=>remove('biz',x.id));S.people.filter(x=>x.bt===I.bt&&!S.biz.some(b=>b.who===x.id)).forEach(x=>remove('people',x.id));I.prev.forEach(([k,o])=>{if(S[k].some(x=>x.id===o.id))save(k,o)});S.impB=null;persist();toast('Importação desfeita');render()}
+/* exportar: um arquivo para cada coisa */
+const ZX={vendas:'Vendas',gastos:'Gastos',clientes:'Clientes',fornecedores:'Fornecedores','quem-me-deve':'Quem me deve','quem-eu-devo':'Quem eu devo'};
+function zbCsv(k){
+  const t=v=>{v=String(v??'');return/^[=+\-@]/.test(v)?"'"+v:v},n=v=>(+v).toFixed(2).replace('.',','),d=v=>v?v.split('-').reverse().join('/'):'',mv=(kind,w)=>[['Data','Descrição',w,'Valor','Situação',kind==='in'?'Recebido em':'Pago em','Vencimento'],...S.biz.filter(x=>x.kind===kind).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>[d(x.date),t(x.desc),t(bizName(x)),n(x.amount),x.paid?(kind==='in'?'Recebido':'Pago'):'Em aberto',x.paid?d(x.paidAt||x.date):'',d(x.due)])],
+    pp=(kind,k2,h1,h2)=>[['Nome','Telefone',h1,h2],...S.people.filter(p=>p.kind===kind).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')).map(p=>{const L=S.biz.filter(x=>x.who===p.id&&x.kind===k2);return[t(p.name),t(p.tel),n(sum(L.filter(x=>!x.paid))),n(sum(L))]})],
+    ow=(kind,w)=>[[w,'Descrição','Valor em aberto','Data','Vencimento','Telefone'],...S.biz.filter(x=>x.kind===kind&&!x.paid).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).map(x=>[t(bizName(x)),t(x.desc),n(x.amount),d(x.date),d(x.due),t(S.people.find(p=>p.id===x.who)?.tel||'')])];
+  return{vendas:()=>mv('in','Cliente'),gastos:()=>mv('out','Fornecedor'),clientes:()=>pp('cli','in','Quanto deve','Total comprado'),fornecedores:()=>pp('for','out','Quanto devo','Total que comprei'),'quem-me-deve':()=>ow('in','Cliente'),'quem-eu-devo':()=>ow('out','Fornecedor')}[k]()}
+async function zbExp(k){const R=zbCsv(k);if(R.length<2)return toast('Ainda não tem nada em '+ZX[k]);let dl=null;try{dl=(await window.claude?.use?.('downloads'))||_dlShim}catch(e){dl=_dlShim}
+  try{await dl.save({filename:'negocio-'+k+'.csv',data:'\ufeff'+R.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n')});toast(`✓ ${ZX[k]}: ${R.length-1} ${R.length===2?'linha':'linhas'}`)}catch(e){if(e?.code!=='declined')toast('Não foi possível baixar')}}
+const zbAdj=()=>`<section class="card" style="margin-top:14px"><h3>Planilhas do negócio</h3><p class="sub">Tem um sistema ou planilha de vendas? Exporte de lá em CSV e escolha aqui. Você confere tudo antes, e o que já existe não repete.</p><button class="btn sec" style="width:100%" data-act="zbPick">⬆ Trazer planilha do meu negócio</button><input type="file" id="zx" hidden>${S.impB?`<div class="row" style="cursor:default;margin-top:8px"><div class="rt"><b>Última vez: ${S.impB.n} ${S.impB.n===1?'linha':'linhas'}</b><small>Em ${fmtD(S.impB.at)}</small></div><button class="mini" data-act="zbUndo">Desfazer</button></div>`:''}<div class="lb" style="margin-top:14px">Baixar planilha de</div><div class="zx">${Object.keys(ZX).map(k=>`<button class="btn sec" data-act="zbExp" data-k="${k}">⬇ ${ZX[k]}</button>`).join('')}</div></section>`;
 function vCartoes(){
   const T=totals(UI.ym);let h=`<div class="bar"><button class="btn" data-act="addBill">+ Lançar fatura</button>${S.cards.length?'<button class="btn sec" data-act="addParc">+ Compra parcelada</button>':''}<button class="btn sec" data-act="addCard">+ Cadastrar cartão</button></div>`;
   const others=T.faturas.filter(x=>!x.cardId);if(!S.cards.length&&!others.length)return h+`<section class="card empty"><div class="em">${ic('cartao',52)}</div><p><b>Cadastre seus cartões</b><br>Informe o nome e o dia de vencimento; depois é só lançar o valor de cada fatura.</p><button class="btn" data-act="addCard">Cadastrar primeiro cartão</button></section>`;
@@ -1016,7 +1156,7 @@ function vCartoes(){
     else h+=`<div class="delta" style="margin:10px 0">Sem fatura lançada neste mês.</div><button class="mini" data-act="addBill" data-card="${c.id}">+ Lançar fatura de ${esc(ymLabel(UI.ym).split(' ')[0].toLowerCase())}</button>`;
     h+='</section>';
   }
-  if(others.length)h+=`<section class="card cc" style="border-left-color:var(--sn)"><div class="head"><h3>Outros cartões / pessoas</h3><button class="mini" data-act="addBill" data-card="__o">+ Adicionar</button></div><div class="meta"><span>Contas que você deve fora dos seus cartões</span></div>`+others.sort((a,b)=>a.due.localeCompare(b.due)).map(x=>{const i=dueInfo(x);return`<div class="row" data-act="editBill" data-id="${x.id}" style="cursor:pointer;margin-top:6px"><div class="rt"><b>${esc(billName(x))}</b><small><span class="pill ${i.k}">${i.t}</span></small></div><div class="rv">${money(x.amount)}</div>${x.paid?'':`<button class="mini" data-act="paid" data-id="${x.id}">Pagar</button>`}</div>`}).join('')+'</section>';
+  if(others.length)h+=`<section class="card cc" style="border-left-color:var(--sn)"><div class="head"><h3>Outros cartões / pessoas</h3><button class="mini" data-act="addBill" data-card="__o">+ Lançar outra fatura</button></div><div class="meta"><span>Contas que você deve fora dos seus cartões</span></div>`+others.sort((a,b)=>a.due.localeCompare(b.due)).map(x=>{const i=dueInfo(x);return`<div class="row" data-act="editBill" data-id="${x.id}" style="cursor:pointer;margin-top:6px"><div class="rt"><b>${esc(billName(x))}</b><small><span class="pill ${i.k}">${i.t}</span></small></div><div class="rv">${money(x.amount)}</div>${x.paid?'':`<button class="mini" data-act="paid" data-id="${x.id}">Pagar</button>`}</div>`}).join('')+'</section>';
   h+=parcSection();
   const ms=[-5,-4,-3,-2,-1,0].map(k=>addM(UI.ym,k)),cards=[...S.cards.slice(0,8),...(S.bills.some(b=>b.kind==='card'&&!b.cardId)?[{id:'',name:'Outros',col:'--sn'}]:[])];
   const val=(m,c)=>sum(S.bills.filter(b=>b.kind==='card'&&b.cardId===c.id&&b.due.startsWith(m)));
@@ -1062,8 +1202,10 @@ ${ucatAdj()}  ${placeAdj()}
   <div class="acts"><button class="btn sec" data-act="backup">⬇ Fazer backup</button><button class="btn sec" data-act="restore">⬆ Restaurar backup</button></div><input type="file" id="bk" accept=".json,application/json" hidden></section>
   <section class="card"><h3>Seus dados</h3><p class="sub">${S.tx.length} ${S.tx.length===1?'gasto':'gastos'} · ${S.inc.length} ${S.inc.length===1?'recebimento':'recebimentos'} · ${S.cards.length} ${S.cards.length===1?'cartão':'cartões'} · ${S.bills.length} ${S.bills.length===1?'fatura ou conta':'faturas e contas'}. Ficam salvos só neste aparelho (não vão para a internet). Faça um backup de vez em quando — principalmente antes de trocar de celular ou limpar os dados do navegador.</p>
   <div class="acts"><button class="btn sec" data-act="export">⬇ Exportar planilha (CSV)</button></div></section>
+  
   <section class="card"><h3>Como usar</h3><p class="sub" style="margin:0">• <b>+</b> lança um gasto, fatura, conta ou recebimento.<br>• <b>Compras no cartão de crédito</b> entram pelo valor da <b>fatura</b> — não lance o mesmo gasto duas vezes.<br>• Em <b>Contas</b>, informe o consumo (kWh / m³) para ver no gráfico.<br>• Use ‹ › no topo para navegar entre os meses.</p></section>
   ${bizAdj()}
+  <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga todos os seus dados deste aparelho. O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
   <p class="hint" style="text-align:center;margin:4px 0 0">Meu Controle Financeiro · versão ${VER}</p>`;
 }
 function alertsHtml(){
@@ -1093,8 +1235,13 @@ const fitOv=()=>{const v=window.visualViewport;if(!v||v.scale>1.01)return;ov.sty
 window.visualViewport?.addEventListener('resize',fitOv);window.visualViewport?.addEventListener('scroll',fitOv);
 function closeSheet(){UI.qf=0;clearErr();ov.classList.remove('open');document.body.classList.remove('lock');sheet.innerHTML=''}
 ov.addEventListener('mousedown',e=>{if(e.target===ov)closeSheet()});
+/* icone: enquanto a imagem nao abre (ou se falhar), mostra o emoji da categoria */
+document.addEventListener('load',e=>{const n=e.target.dataset?.ic;if(n){ICOK.add(n);const p=e.target.previousElementSibling;if(p?.classList.contains('ce'))p.remove()}},true);
+document.addEventListener('error',e=>{if(e.target.dataset?.ic)e.target.remove()},true);
+CATS.forEach(c=>{const i=new Image();i.onload=()=>ICOK.add(c[3]);i.src='ic/'+c[3]+'.png'});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='qn'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='f-nc'){e.preventDefault();ACT.saveCat()}});
 function clearErr(){if(toast.err){$('#toast').classList.remove('show');toast.err=false}}
+const clearToast=()=>$('#toast').classList.remove('show');
 function toast(m){toast.err=false;if(persist.bad&&m[0]==='✓')m='⚠ Não deu para salvar neste aparelho. Libere espaço ou saia da aba anônima e tente de novo.';const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 const defDate=()=>{const t=todayStr();return t.startsWith(UI.ym)?t:UI.ym+'-01'};
 const seg=(k,edit)=>edit?'':`<div class="seg"><button data-act="form" data-k="tx" class="${k==='tx'?'on':''}">${ic('c-compras',18)} Gasto</button><button data-act="form" data-k="card" class="${k==='card'?'on':''}">${ic('cartao',18)} Fatura</button><button data-act="form" data-k="util" class="${k==='util'?'on':''}">${ic('calendario',18)} Conta</button><button data-act="form" data-k="inc" class="${k==='inc'?'on':''}">${ic('dinheiro',18)} Recebi</button></div>`;
@@ -1184,14 +1331,15 @@ const ACT={
     const n=parseInt($('#r-n').value);if(!(n>=1&&n<=60))return bad('r-n','De 1 a 60 vezes');if(!$('#f-date').value)return bad('f-date','Informe o dia da compra');
     const q=readParc();if(!q)return bad('f-amt','Confira o valor');const p={id:uid(),ts:Date.now(),...q};save('parc',p);applyParc(p);
     closeSheet();toast(`✓ ${p.desc} em ${p.n}x · primeira na fatura de ${ymLabel(p.first).toLowerCase()}`);render()},
-  impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Confirmar';return}impUndo()},
+  impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!sure2(a))return;impUndo()},
+  noPl(){formNoPl()},saveNoPl(){saveNoPl()},formWipe(){formWipe()},wipeBk(){wipeBk()},wipe(){wipe()},zbPick(){$('#zx').click()},zbSave(){zbSave()},zbExp(a){zbExp(a.dataset.k)},zbUndo(a){if(!sure2(a))return;zbUndo()},
   bizOn(){S.cfg.biz=true;saveCfg();UI.tab='empresa';scrollTo(0,0);toast('✓ Modo empresa ligado');render()},bizOff(){S.cfg.biz=false;saveCfg();toast('Modo empresa desligado. Nada foi apagado.');render()},
   bz(a){UI.bz=a.dataset.v;render()},addBiz(a){formBiz(a.dataset.k)},editBiz(a){const x=S.biz.find(x=>x.id===a.dataset.id);if(x)formBiz(x.kind,x)},bizPay(a,e){e.stopPropagation();const x=S.biz.find(x=>x.id===a.dataset.id);if(x)bizPay(x)},
   saveBiz(a){
     const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');const k=a.dataset.k,paid=$('#z-paid').checked,nm=$('#z-who').value.trim(),date=$('#f-date').value;
     if(!paid&&!nm)return bad('z-who',k==='in'?'Diga quem ficou devendo':'Diga para quem você deve');if(!date)return bad('f-date','Informe a data');
     const old=a.dataset.id?S.biz.find(x=>x.id===a.dataset.id):null,who=bizWho(nm,k==='in'?'cli':'for');
-    save('biz',{id:old?.id||uid(),ts:old?.ts||Date.now(),kind:k,who,desc:$('#f-desc').value.trim()||(k==='in'?'Venda':'Gasto do negócio'),amount,date:old&&paid?old.date:date,due:paid?old?.due||'':$('#z-due').value,paid,paidAt:paid?date:''});
+    save('biz',{id:old?.id||uid(),ts:old?.ts||Date.now(),kind:k,who,desc:$('#f-desc').value.trim()||(k==='in'?'Venda':'Gasto do negócio'),amount,date:old&&paid?old.date:date,due:paid?old?.due||'':$('#z-due').value,paid,paidAt:paid?date:'',...keepF(old)});
     if(paid)UI.ym=date.slice(0,7);UI.bz=paid?'mov':k==='in'?'me':'eu';closeSheet();toast(paid?`✓ ${k==='in'?'Entrou':'Saiu'} ${money(amount)}`:`✓ Anotado: ${nm} ${k==='in'?'te deve':'tem a receber'} ${money(amount)}`);render()},
   saveBizPay(a){const x=S.biz.find(x=>x.id===a.dataset.id),v=parseAmt($('#f-amt').value),d=$('#f-date').value;if(!x)return;if(!(v>0))return bad('f-amt','Informe o valor');if(v>x.amount+.004)return bad('f-amt','É mais do que está em aberto ('+money(x.amount)+')');if(!d)return bad('f-date','Informe a data');
     const rest=r2(x.amount-v);if(rest>0){save('biz',{...x,amount:rest});save('biz',{...x,id:uid(),ts:Date.now(),amount:v,paid:true,paidAt:d})}else save('biz',{...x,paid:true,paidAt:d});
@@ -1208,7 +1356,7 @@ const ACT={
     const b=has||[...$$('#f-cat [data-v]')].at(-1);ACT.pickcat(b);$('#nc').hidden=true;$('#f-nc').value='';toast(has?'Essa categoria já existe, já marquei para você':'✓ Categoria “'+name+'” criada')},
   editCat(a){const u=S.ucats.find(x=>x.id===a.dataset.id);if(!u)return;const n=S.tx.filter(t=>t.cat===u.name).length;
     openSheet(`<h2>${esc(u.name)}</h2><p class="hint" style="margin-top:0">${n?`${n} gasto${n>1?'s':''} nesta categoria. Se apagar, ${n>1?'eles continuam':'ele continua'} no app com esse nome.`:'Nenhum gasto nesta categoria.'} Ela só deixa de aparecer para escolher${S.cfg.goals?.[u.name]?', e a meta dela sai':''}.</p><div class="acts"><button class="btn danger" data-act="del" data-k="ucat" data-id="${esc(u.id)}">Apagar categoria</button></div>`)},
-  addMove(){formMove()},editMove(a){const m=S.moves.find(x=>x.id===a.dataset.id);if(m)formMove(m)},
+  addMove(){if(S.places.length<2&&!placeBal(todayStr())['']){formPlace();toast('Para mover, cadastre mais um lugar');return}formMove()},editMove(a){const m=S.moves.find(x=>x.id===a.dataset.id);if(m)formMove(m)},
   saveMove(a){
     const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
     const from=$('#m-from').value,to=$('#m-to').value;if(from===to)return bad('m-to','Escolha dois lugares diferentes');
@@ -1226,10 +1374,11 @@ const ACT={
     const name=$('#p-name').value.trim(),old=a.dataset.id?S.places.find(x=>x.id===a.dataset.id):null;
     if(!name)return bad('p-name','Dê um nome ao lugar');
     if(/\d(?:[\s.\-\/]*\d){4,}/.test(name))return bad('p-name','Use só o nome, sem número de conta');
-    if([...S.places.filter(x=>x!==old).map(x=>x.name),'Geral'].some(n=>n.toLowerCase()===name.toLowerCase()))return bad('p-name','Já existe um lugar com esse nome');
+    if([...S.places.filter(x=>x!==old).map(x=>x.name),NOPL].some(n=>n.toLowerCase()===name.toLowerCase()))return bad('p-name','Já existe um lugar com esse nome');
     const raw=$('#p-ini').value.trim(),ini=raw?parseAmt(raw):0;if(!isFinite(ini))return bad('p-ini','Confira o valor');
     const want=!!$('#p-mv')?.checked,same=old&&ini===+old.ini&&want===(+old.mv>0),g=placeBal(todayStr())['']+(+old?.mv||0);
-    save('places',{id:old?.id||uid(),name,ini,mv:same?+old.mv||0:want?r2(Math.max(0,Math.min(ini,g))):0});
+    const mk=$('#p-main'),mn=!S.places.length||mk?.checked||(old&&mainPl()===old.id),nid=old?.id||uid();if(mn)S.places.filter(p=>p.main&&p.id!==nid).forEach(p=>save('places',{...p,main:false}));
+    save('places',{id:nid,...(mn?{main:true}:{}),name,ini,mv:same?+old.mv||0:want?r2(Math.max(0,Math.min(ini,g))):0});
     closeSheet();toast('✓ Lugar salvo');render()},
   more(){UI.more=!UI.more;render()},
   fopen(){UI.fopen=!UI.fopen;render()},
@@ -1237,10 +1386,12 @@ const ACT={
   got(a,e){e.stopPropagation();const t=S.inc.find(x=>x.id===a.dataset.id);if(!t)return;const pl=a.dataset.pl;if(S.places.length&&pl==null&&!placeOf(t))return askPlace('got',t,'Onde entrou o dinheiro?',t.desc||t.type);save('inc',{...t,got:true,gotAt:todayStr(),...(pl!=null?{pl}:{})});if(pl!=null)closeSheet();toast('✓ Recebimento confirmado: '+money(t.amount));render()},
   async copyClose(){const t=closeText(UI.ym);try{await navigator.clipboard.writeText(t);toast('✓ Resumo copiado')}catch(e){toast('Não foi possível copiar')}},
   paid(a,e){e.stopPropagation();const b=S.bills.find(x=>x.id===a.dataset.id);if(!b)return;const pl=a.dataset.pl;if(S.places.length&&pl==null&&!placeOf(b))return askPlace('paid',b,'De onde saiu o dinheiro?',billName(b));save('bills',{...b,paid:true,paidAt:todayStr(),...(pl!=null?{pl}:{})});if(pl!=null)closeSheet();toast('✓ '+billName(b)+' marcada como paga');render()},
-  del(a){if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Confirmar exclusão';return}
+  del(a){const b=a.closest('.acts'),t=a.textContent.trim();clearToast();b._h=b.innerHTML;b.innerHTML=`<p class="dq">Tem certeza? Não dá para desfazer.</p><button class="btn sec" data-act="delNo">Não, voltar</button><button class="btn danger" data-act="delYes" data-k="${esc(a.dataset.k)}" data-id="${esc(a.dataset.id)}">Sim, ${esc(t.toLowerCase())}</button>`;b.classList.add('ask');b._t=Date.now()},
+  delNo(a){const b=a.closest('.acts');b.innerHTML=b._h;b.classList.remove('ask')},
+  delYes(a){if(Date.now()-(a.closest('.acts')._t||0)<450)return;
     const k=a.dataset.k,id=a.dataset.id;
     if(k==='tx')remove('tx',id);else if(k==='inc')remove('inc',id);else if(k==='bill')remove('bills',id);else if(k==='place')remove('places',id);else if(k==='move')remove('moves',id);else if(k==='parc')dropParc(id);else if(k==='biz')remove('biz',id);else if(k==='person'){const n=S.people.find(p=>p.id===id)?.name;S.biz.filter(x=>x.who===id).forEach(x=>save('biz',{...x,whoN:n}));remove('people',id)}else if(k==='ucat'){const n=S.ucats.find(u=>u.id===id)?.name;remove('ucats',id);if(draft.cat===n)draft={...draft,cat:'Supermercado'};if(S.cfg.goals?.[n]){const G={...S.cfg.goals};delete G[n];S.cfg.goals=G;saveCfg()}}else if(k==='goal'){const G={...S.cfg.goals};delete G[id];S.cfg.goals=G;saveCfg()}else{S.bills.filter(b=>b.cardId===id).forEach(b=>remove('bills',b.id));S.parc.filter(p=>p.cardId===id).forEach(p=>remove('parc',p.id));remove('cards',id)}
-    closeSheet();toast('Excluído');render()},
+    closeSheet();toast('✓ Excluído');render()},
   saveTx(a){
     const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
     const date=$('#f-date').value;if(!date)return bad('f-date','Informe a data');
@@ -1260,7 +1411,7 @@ const ACT={
     const got=$('#f-got').checked;
     for(let i=0;i<=rep;i++)save('inc',{id:i?uid():(old?.id||uid()),ts:old?.ts||Date.now(),date:i?clampDay(addM(date.slice(0,7),i),day):date,desc,type,amount,got:i?false:got,gotAt:i||!got?'':(old?.gotAt||todayStr()),...plVal(old),...keepF(old)});
     UI.ym=date.slice(0,7);const T=totals(UI.ym);
-    toast(`✓ ${got?'Recebido':'A receber'} ${money(amount)}${rep?' (+'+rep+' meses)':''} · saldo do mês ${money(T.rec-T.total)}`);
+    toast(`✓ ${got?'Recebido':'A receber'} ${money(amount)}${rep?' (+'+rep+' meses)':''} · saldo do mês: ${money(T.rec-T.total)}`);
     if(a.dataset.more){formInc();$('#f-date').value=date}else closeSheet();render();
   },
   saveBill(a){
@@ -1297,7 +1448,7 @@ const ACT={
     L.push('END:VCALENDAR');
     try{await dl.save({filename:'lembretes-contas.ics',data:L.join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Não foi possível baixar')}
   },
-  async backup(){await _dlShim.save({filename:'backup-controle-financeiro.json',data:JSON.stringify({v:1,tx:S.tx,inc:S.inc,cards:S.cards,bills:S.bills,places:S.places,moves:S.moves,ucats:S.ucats,parc:S.parc,people:S.people,biz:S.biz,cfg:S.cfg})});toast('✓ Backup gerado')},
+  async backup(){await _dlShim.save({filename:'backup-controle-financeiro.json',data:JSON.stringify({v:1,tx:S.tx,inc:S.inc,cards:S.cards,bills:S.bills,places:S.places,moves:S.moves,ucats:S.ucats,parc:S.parc,people:S.people,biz:S.biz,cfg:S.cfg})});toast('✓ Backup gerado');return true},
   restore(){$('#bk').click()},
   async export(){
     let dl=null;try{dl=(await window.claude?.use?.('downloads'))||_dlShim}catch(e){}
@@ -1311,7 +1462,7 @@ const ACT={
     S.moves.forEach(m=>{const x=['Moveu dinheiro',m.date,mvText(m),'Não é gasto nem recebimento','',n(m.amount),''];x.pl=mvName(m,'from')+' > '+mvName(m,'to');rows.push(x)});
     rows.sort((a,b)=>a[0]==='Tipo'?-1:b[0]==='Tipo'?1:a[1].localeCompare(b[1]));
     if(S.places.length||S.moves.length){rows[0].push('Lugar');rows.slice(1).forEach(x=>x.push(x.pl));
-      const g=openG(),L=[...(g?[['Geral',g]]:[]),...S.places.map(p=>[p.name,p.ini])].map(x=>['Saldo inicial','',x[0],'Onde está meu dinheiro','',n(x[1]),'',x[0]]),H=placeRows(todayStr()).map(x=>['Saldo hoje',todayStr(),x.name,'Onde está meu dinheiro','',n(x.v),'',x.name]);rows.splice(1,0,...L);rows.push(...H)}
+      const g=openG(),L=[...(g?[[NOPL,g]]:[]),...S.places.map(p=>[p.name,p.ini])].map(x=>['Saldo inicial','',x[0],'Onde está meu dinheiro','',n(x[1]),'',x[0]]),H=placeRows(todayStr()).map(x=>['Saldo hoje',todayStr(),x.name,'Onde está meu dinheiro','',n(x.v),'',x.name]);rows.splice(1,0,...L);rows.push(...H)}
     if(!dl){toast('Download indisponível aqui');return}
     try{await dl.save({filename:'controle-financeiro.csv',data:'\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Não foi possível baixar')}
   }
@@ -1319,11 +1470,16 @@ const ACT={
 document.addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(!a)return;const f=ACT[a.dataset.act];if(f)f(a,e)});
 document.addEventListener('input',e=>{if(e.target.id==='qn'){UI.qn=e.target.value;if(UI.qtip&&UI.qn)voSay('');qkShow();return}if(e.target.id==='q'){UI.q=e.target.value;$('#list').innerHTML=curList();$('#ghero').innerHTML=gHero()}});
 document.addEventListener('change',async e=>{
+  if(e.target.id==='zx'){const f=e.target.files[0];e.target.value='';if(f)try{await zbRead(f)}catch(err){ZB=null;toast('Não consegui ler esse arquivo')}return}
+  if(e.target.id==='zb-t'&&ZB){ZB.T=e.target.value;zbShow();return}
+  if(e.target.dataset.zc&&ZB){const v=e.target.value;ZB.cols[e.target.dataset.zc]=v===''||v==='io'||v==='uq'?v:+v;ZB.op=1;zbShow();return}
+  if(e.target.dataset.zb!=null&&ZB){const x=ZB.R[+e.target.dataset.zb];x.on=e.target.checked;$('#zb'+e.target.dataset.zb).classList.toggle('on',x.on);zbCount();return}
+  if(e.target.id==='f-paid'&&e.target.checked&&$('#f-pl')&&!$('#f-pl').value)$('#f-pl').value=mainPl();
   if(e.target.id==='ex'){const f=e.target.files[0];e.target.value='';if(f)try{await impRead(f)}catch(err){IMP=null;toast('Não consegui ler esse arquivo')}return}
   if(e.target.dataset.imp!=null&&IMP){const x=IMP.R.find(x=>x.i==e.target.dataset.imp);x.on=e.target.checked;$('#im'+x.i).classList.toggle('on',x.on);impCount();return}
   if(e.target.dataset.impk!=null&&IMP){const x=IMP.R.find(x=>x.i==e.target.dataset.impk);x.k=e.target.value;x.sure=1;x.pay=null;if(!x.dup&&!x.ask)x.on=true;const o=IMP.R.filter(y=>y.pay).map(y=>y.pay);IMP.R.forEach(y=>{if(!y.dup)y.pay=null});impMatch(IMP.R);IMP.R.forEach(y=>{const el=$('#im'+y.i);if(el&&(y===x||!!y.pay!==!!o.find(p=>p.o===y.pay?.o)))el.outerHTML=impRow(y)});impCount();return}
   if(e.target.id==='bk'){const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());let n=0;
-    for(const k of['tx','inc','cards','bills','places','moves','ucats','parc','people','biz']){if(!Array.isArray(d[k]))continue;const have=new Set(S[k].map(x=>x.id));for(const it of d[k])if(it&&it.id&&!have.has(it.id)&&(k!=='parc'||(+it.total>0&&it.n>=1&&it.n<=60&&/^\d{4}-\d\d$/.test(it.first)&&/^\d{4}-\d\d-\d\d$/.test(it.date)))&&(k!=='biz'||(+it.amount>0&&/^\d{4}-\d\d-\d\d$/.test(it.date)))&&(k!=='people'||it.name)&&(k!=='ucats'||(typeof it.name==='string'&&it.name.trim()&&!(it.name in{})&&!S.ucats.some(u=>normC(u.name)===normC(it.name))))&&(k!=='moves'||(+it.amount>0&&/^\d{4}-\d\d-\d\d$/.test(it.date)))){S[k].push(k==='places'?{id:String(it.id),name:String(it.name||'Lugar').slice(0,30),ini:+it.ini||0,mv:+it.mv||0}:k==='moves'?{id:String(it.id),ts:+it.ts||0,date:it.date,from:String(it.from||''),to:String(it.to||''),amount:+it.amount,fromN:String(it.fromN||''),toN:String(it.toN||'')}:k==='ucats'?{id:String(it.id),ts:+it.ts||0,name:it.name.trim().slice(0,30)}:it);n++}}
+    for(const k of['tx','inc','cards','bills','places','moves','ucats','parc','people','biz']){if(!Array.isArray(d[k]))continue;const have=new Set(S[k].map(x=>x.id));for(const it of d[k])if(it&&it.id&&!have.has(it.id)&&(k!=='parc'||(+it.total>0&&it.n>=1&&it.n<=60&&/^\d{4}-\d\d$/.test(it.first)&&/^\d{4}-\d\d-\d\d$/.test(it.date)))&&(k!=='biz'||(+it.amount>0&&/^\d{4}-\d\d-\d\d$/.test(it.date)))&&(k!=='people'||it.name)&&(k!=='ucats'||(typeof it.name==='string'&&it.name.trim()&&!(it.name in{})&&!S.ucats.some(u=>normC(u.name)===normC(it.name))))&&(k!=='moves'||(+it.amount>0&&/^\d{4}-\d\d-\d\d$/.test(it.date)))){S[k].push(k==='places'?{id:String(it.id),name:String(it.name||'Lugar').slice(0,30),ini:+it.ini||0,mv:+it.mv||0,...(it.main&&!S.places.some(p=>p.main)?{main:true}:{})}:k==='moves'?{id:String(it.id),ts:+it.ts||0,date:it.date,from:String(it.from||''),to:String(it.to||''),amount:+it.amount,fromN:String(it.fromN||''),toN:String(it.toN||'')}:k==='ucats'?{id:String(it.id),ts:+it.ts||0,name:it.name.trim().slice(0,30)}:it);n++}}
     if(d.cfg&&!S.cfg.budget&&!S.cfg.income){S.cfg={...S.cfg,budget:+d.cfg.budget||0,income:+d.cfg.income||0}}
     if(d.cfg&&!+S.cfg.opening&&+d.cfg.opening)S.cfg.opening=+d.cfg.opening;
     if(d.cfg?.goals){const G={...S.cfg.goals};for(const k in d.cfg.goals)if((isCat(k)||S.ucats.some(u=>u.name===k))&&!G[k]&&+d.cfg.goals[k]>0)G[k]=+d.cfg.goals[k];S.cfg.goals=G}
