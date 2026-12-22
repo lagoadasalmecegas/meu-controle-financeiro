@@ -1,7 +1,8 @@
 # Meu Controle Financeiro
 
 App de controle financeiro pessoal (gastos, recebimentos, faturas de cartão, contas fixas, gráficos e lembretes).
-Funciona 100% no navegador, sem servidor. Os dados ficam salvos no próprio aparelho.
+Funciona no navegador e também sem internet. Os dados ficam salvos no aparelho e, quando o login está ligado, também na conta da pessoa (Supabase).
+Enquanto o login estiver desligado no Supabase, o app abre direto, como antes.
 
 ## Atualizar no Netlify (site que você já criou)
 1. Descompacte este zip.
@@ -20,6 +21,8 @@ Acesse https://app.netlify.com/drop e arraste a pasta descompactada (a que cont�
 Abra o endereço no Chrome > menu (3 pontinhos) > "Instalar app" (ou "Adicionar à tela inicial").
 
 ## Importante
-- Os dados ficam só no aparelho: use Ajustes > Backup de vez em quando (e antes de trocar de celular).
-- Cada aparelho tem os seus próprios dados; para levar de um aparelho a outro, use Backup e Restaurar.
+- Login desligado: os dados ficam só no aparelho. Use Ajustes > Backup de vez em quando (e antes de trocar de celular).
+- Login ligado: em outro aparelho, entre com o mesmo e-mail e os dados aparecem.
+- Para testar o login só no seu aparelho, abra o endereço do app com ?login=teste no final. Para sair do modo de teste, use ?login=normal.
+- Nunca coloque chave secreta do Supabase nesta pasta. A chave que está no app é a pública.
 - Lembretes: em Ajustes há o arquivo .ics para a agenda do celular.

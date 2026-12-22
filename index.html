@@ -176,6 +176,19 @@ body:not(.pro) .yh{color:var(--ink)}.yh{display:flex;align-items:center;justify-
 .plh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink)}.plh .h{font-weight:700;font-size:16.5px}.plh small{grid-column:1/-1;color:var(--ink2);font-size:13px}.plh b{grid-column:1/-1;font-size:26px;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}.plh i{font-style:normal;color:var(--ink2)}
 .pll{margin-top:12px;border-top:1px solid var(--gl)}.pll div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--gl)}.pll span{min-width:0;overflow-wrap:anywhere}.pll small{color:var(--ink2)}.pll b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pro .kp3{grid-template-columns:1fr 1fr}.pro .kp3 b{font-size:18px}
+#gate{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#gate[hidden]{display:none}body.gl{overflow:hidden}
+#gate{--bg:#070b09;--sf:#111813;--ink:#f4f8f4;--ink2:#a3b0a6;--gl:#233028;--bd:rgba(255,255,255,.16);--soft:#1b251e;--brand:#45e03a;--ok:#6be262;--bad:#ff8a8b;--okbg:#14301a;color:var(--ink);color-scheme:dark}
+.gs{min-height:100%;display:flex;flex-direction:column}
+.ga{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(135deg,#0a5a16 0%,#128024 60%,#1a8f2b 100%);padding:calc(24px + env(safe-area-inset-top)) 24px 24px}
+.ga img{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.35)}.gb0{font-weight:750;font-size:22px;letter-spacing:-.01em;margin:14px 0 4px}.ga p{margin:0;font-size:15.5px;max-width:30ch;text-wrap:balance}
+.gi{flex:none;min-height:50%;background:var(--bg);display:flex;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}.gf{width:100%;max-width:400px;display:flex;flex-direction:column}
+#gate .btn{color:#062108}#gate .btn.sec{color:var(--ink)}#gate input{background:var(--sf)}body.gl #toast{background:#f4f8f4;color:#111}
+@media(min-width:800px){.gs{flex-direction:row}.ga,.gi{flex:1 1 50%;min-width:0}.gi{align-items:center;padding:40px}.ga{padding:40px}.ga img{width:132px;height:132px;border-radius:32px}.gb0{font-size:32px;margin-top:22px}.ga p{font-size:18px}}
+@media(max-height:700px) and (max-width:799px){.ga{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:14px}.ga img{width:60px;height:60px;border-radius:16px}.gb0{font-size:19px;margin-top:8px}.gi{padding-top:20px}}
+.gi h1{font-size:25px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}.gl{font-size:16px;margin:0 0 16px;overflow-wrap:anywhere}.gi label{font-size:14.5px;margin-bottom:0}.gi input{font-size:17px;min-height:50px}.gi .gc{font-size:26px;letter-spacing:.22em;text-align:center;font-variant-numeric:tabular-nums}
+.gi .btn{min-height:50px;font-size:16.5px;margin-top:10px;width:100%}.gn{font-size:14px;color:var(--ink2);margin:14px 0 0;overflow-wrap:anywhere}.gok{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14.5px;margin:0 0 16px}.gi .btn+.gok{margin-top:16px}
+.ger{color:var(--bad);font-size:14.5px;font-weight:600;margin:8px 0 0}.ger:empty{display:none}.glk{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:12px 4px;font-size:15px;min-height:44px}.glk:disabled{color:var(--ink2);text-decoration:none}.g2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}
+.tb{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:11px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.tb b{font-size:15px}.tb small{color:var(--ink2);font-size:13px}.tbp{flex:1 1 100%;display:flex;gap:4px;margin-top:7px}.tbp i{flex:1;height:5px;border-radius:3px;background:var(--gl)}.tbp i.on{background:var(--gr)}.tb.w{background:var(--warnbg);border-color:#f2a600}.tb.w .tbp i.on{background:#f2a600}
 .mb{width:100%;border:1px solid var(--bd);background:var(--sf);border-radius:18px;padding:15px;font-weight:650;margin-bottom:14px;color:var(--ink)}
 .pro .grid2>*,.pro .tiles>*,.pro .bal>*,.pro .kp3>*{min-width:0}.pro .grid2{grid-template-columns:minmax(0,1fr)}
 @media(min-width:760px){.pro .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -192,6 +205,7 @@ body:not(.pro) .yh{color:var(--ink)}.yh{display:flex;align-items:center;justify-
   <button data-act="tab" data-t="contas"><img src="ic/m-contas.png" alt="" width="36" height="36">Contas</button>
   <button data-act="tab" data-t="ajustes"><img src="ic/m-ajustes.png" alt="" width="36" height="36">Ajustes</button>
 </div></nav>
+<div id="gate" hidden></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div id="tip"></div><div id="toast"></div>
 
@@ -243,45 +257,181 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='22'; /* igual ao numero em sw.js */
+const VER='24'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
-const persist=()=>{try{localStorage.setItem(LSK,JSON.stringify(S));persist.bad=false}catch(e){persist.bad=true}};
+let syQ=false;
+const persist=()=>{try{localStorage.setItem(LSK,JSON.stringify(S));persist.bad=false}catch(e){persist.bad=true}if(!syQ)syncSoon()};
 const KS=['tx','cards','bills','inc','places','moves','ucats','parc','people','biz'];
 const TYPE={tx:'tx',cards:'card',bills:'bill',inc:'inc',places:'place',moves:'move',ucats:'ucat',parc:'parc',people:'person',biz:'biz'},KIND={tx:'tx',card:'cards',bill:'bills',inc:'inc',place:'places',move:'moves',ucat:'ucats',parc:'parc',person:'people',biz:'biz'};
-let col=null,synced=false,syncState='local';const chain={};
-const q=(key,fn)=>{chain[key]=(chain[key]||Promise.resolve()).then(fn).catch(()=>{})};
-function push(kind,it){const t=TYPE[kind],body={...it,t};delete body.u;q(t+it.id,()=>col.doc(t+'_'+it.id).set(body).catch(e=>{it.u=1;persist();throw e}))}
-function save(kind,item){if(UI.qf&&['tx','inc','bills','parc','moves','biz'].includes(kind)){UI.qf=0;UI.qn=''}const a=S[kind],i=a.findIndex(x=>x.id===item.id),it={...item};if(i>=0)a[i]=it;else a.push(it);if(col){delete it.u;push(kind,it)}else it.u=1;persist()}
-function remove(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);const key=TYPE[kind]+'_'+id;if(col)q(key,()=>col.doc(key).delete());else S.del.push(key);persist()}
-function saveCfg(){persist();if(col)q('cfg_main',()=>col.doc('cfg_main').set({t:'cfg',budget:S.cfg.budget||0,income:S.cfg.income||0,opening:S.cfg.opening||0,goals:S.cfg.goals||{},biz:!!S.cfg.biz}).catch(e=>{S.cfgU=true;persist()}));else S.cfgU=true}
-function setSync(s){syncState=s;const e=$('#sync'),m={local:[ic('disquete',16),'Salvo neste navegador'],wait:['☁️','Conectando…'],cloud:['☁️','Salvo na sua conta'],slow:['⚠️','Sem conexão com a conta']}[s]||['',''];e.title=m[1];e.innerHTML=m[0]+' <span class="st">'+m[1]+'</span>'}
-function onSnap(snap){
-  if(snap.metadata.fromCache)return;
-  clearTimeout(onSnap.t);setSync('cloud');
-  const ids=new Set(snap.docs.map(d=>d.id)),pend=onSnap.pend||(onSnap.pend=new Set());
-  if(!synced){synced=true;
-    for(const k of KS)for(const it of S[k])if(it.u&&!ids.has(TYPE[k]+'_'+it.id)){delete it.u;pend.add(TYPE[k]+'_'+it.id);push(k,it)}
-    S.del.forEach(key=>{q(key,()=>col.doc(key).delete());ids.delete(key)});S.del=[];
-    if(S.cfgU&&!ids.has('cfg_main')){S.cfgU=false;saveCfg()}
-  }
-  const n=Object.fromEntries(KS.map(k=>[k,[]]));let cfg=null;
-  for(const d of snap.docs){const v=d.data();if(!v)continue;if(v.t==='cfg'){if(!S.cfgU)cfg={budget:v.budget||0,income:v.income||0,opening:v.opening||0,goals:v.goals||{},biz:!!v.biz}}else if(KIND[v.t]){const o={...v};delete o.t;n[KIND[v.t]].push(o)}}
-  for(const k of KS){const have=new Set(n[k].map(x=>x.id));for(const it of S[k])if(!have.has(it.id)&&(it.u||pend.has(TYPE[k]+'_'+it.id)))n[k].push(it);S[k]=n[k]}
-  if(cfg)S.cfg=cfg;
-  persist();render();
-}
-(async()=>{
-  try{
-    if(!window.claude?.use)return;
-    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
-    const id=db&&user?await user.id():null;if(!id)return;
-    col=db.collection('data/users/'+id);setSync('wait');
-    onSnap.t=setTimeout(()=>{if(!synced)setSync('slow')},10000);
-    col.onSnapshot(onSnap,()=>{col=null;setSync('slow')});
-  }catch(e){}
-})();
+let syncState='local';
+function save(kind,item){if(UI.qf&&['tx','inc','bills','parc','moves','biz'].includes(kind)){UI.qf=0;UI.qn=''}const a=S[kind],i=a.findIndex(x=>x.id===item.id),it={...item};if(i>=0)a[i]=it;else a.push(it);persist()}
+function remove(kind,id){S[kind]=S[kind].filter(x=>x.id!==id);persist()}
+function saveCfg(){persist()}
+function setSync(s){const ch=s!==syncState;syncState=s;const e=$('#sync'),m={local:[ic('disquete',16),'Salvo neste navegador','Salvo neste navegador'],wait:['☁️','Guardando…','Guardando na sua conta'],cloud:['☁️','Salvo na sua conta','Salvo na sua conta'],slow:['⚠️','Salvo só aqui','Salvo neste aparelho. Sobe para a sua conta quando a internet voltar']}[s];e.title=m[2];e.innerHTML=m[0]+' <span class="st">'+m[1]+'</span>';if(ch&&s!=='wait'&&UI.tab==='ajustes'&&$('#cta'))$('#cta').outerHTML=contaAdj()}
+/* ---------- conta, teste gratis e copia na nuvem ----------
+   O app continua gravando no aparelho primeiro e funciona sem internet. Com a conta, uma copia sobe para o Supabase.
+   A chave abaixo e a publica: quem protege os dados e o cadeado (RLS) do banco. Nunca ponha chave secreta aqui. */
+const SB={u:'https://rrlbldshmhaotwgfenyw.supabase.co',k:'sb_publishable_mRgj6ykTrjT_CpSWAX89Iw_qhaSGb7Y'};
+const CK='fin_conta',DIA=864e5;
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const ctRead=()=>{try{return JSON.parse(ls.get(CK))||CT}catch(e){return CT}};
+/* CT = {on,test,dias, uid,email,at,rt,exp, fim,lib,skew,seen, pend:{email,ts}} */
+let CT={};CT=ctRead();
+const ctSave=()=>ls.set(CK,JSON.stringify(CT));
+const ctOn=()=>!!(CT.on||CT.test),ctIn=()=>!!(CT.uid&&CT.rt&&S.syn?.u===CT.uid);
+const nowS=()=>Math.max(Date.now()+(CT.skew||0),CT.seen||0),libre=()=>CT.lib>nowS();
+/* tudo por POST: assim nenhuma resposta com dado da pessoa fica no cache do navegador */
+async function sb(path,body,tk){
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);let r,j=null;
+  try{r=await fetch(SB.u+path,{method:'POST',cache:'no-store',headers:{apikey:SB.k,'Content-Type':'application/json',...(tk?{Authorization:'Bearer '+tk}:{})},body:JSON.stringify(body||{}),signal:ac.signal});const t=await r.text();try{j=t?JSON.parse(t):null}catch(e){}}
+  catch(e){throw{st:0}}finally{clearTimeout(to)}
+  if(!r.ok)throw{st:r.status,code:String(j?.error_code||j?.code||''),msg:String(j?.msg||j?.message||'')};
+  return j}
+function sess(j){Object.assign(CT,{at:j.access_token,rt:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000});if(j.user?.id){CT.uid=j.user.id;CT.email=j.user.email||CT.email}ctSave()}
+const DEAD=/refresh_token|session_|user_not_found|user_banned|invalid_grant|bad_jwt/;
+async function acc(force){
+  if(!CT.rt)throw{st:401};if(!force&&CT.at&&CT.exp-Date.now()>60000)return CT.at;
+  const old=CT.at,run=async()=>{const n=ctRead();if(n.uid!==CT.uid)throw{st:401};
+    if(n.at&&n.at!==old&&n.exp-Date.now()>60000){Object.assign(CT,{at:n.at,rt:n.rt,exp:n.exp});return CT.at}
+    try{sess(await sb('/auth/v1/token?grant_type=refresh_token',{refresh_token:n.rt||CT.rt}));return CT.at}
+    catch(e){if(e.st>=400&&e.st<500&&DEAD.test(e.code+' '+e.msg.toLowerCase().replace(/ /g,'_'))){CT.at=CT.rt='';ctSave();gate();render();throw{st:401}}throw e}};
+  return navigator.locks?navigator.locks.request('fin_rt',run):run()}
+async function rpc(fn,b){try{return await sb('/rest/v1/rpc/'+fn,b,await acc())}catch(e){if(e.st===401&&CT.rt)return sb('/rest/v1/rpc/'+fn,b,await acc(true));throw e}}
+/* o dono ligou o login? sem o SQL no Supabase, fica desligado e o app abre direto, como sempre */
+async function estado(){try{const j=await sb('/rest/v1/rpc/mcf_estado');CT.on=!!j?.login;CT.dias=+j?.dias||7}catch(e){if(e.code==='PGRST202')CT.on=false;else return}ctSave();gate();render()}
+async function conta(){const j=await rpc('mcf_entrar'),n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,skew:n-Date.now(),seen:n});ctSave()}
+
+/* ----- copia na nuvem: S.syn = {u:dono, c:ultima versao lida, h:{chave:marca do que ja esta igual}, x:{chave:marca recusada}} ----- */
+const stj=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stj)+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stj(v[k]))+'}':JSON.stringify(v)??'null';
+function mk(o){const s=stj(o);let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+const semU=({u,...o})=>o;
+function cfgOut(){const c=S.cfg,g=c.goals&&Object.keys(c.goals).length?c.goals:null;return+c.budget||+c.income||+c.opening||g||c.biz?{budget:+c.budget||0,income:+c.income||0,opening:+c.opening||0,goals:c.goals||{},biz:!!c.biz}:null}
+function mapa(){const M=new Map();for(const k of KS)for(const i of S[k])if(i?.id)M.set(TYPE[k]+'_'+i.id,semU(i));const c=cfgOut();if(c)M.set('cfg_main',c);return M}
+function falta(){const y=S.syn,M=mapa(),L=[];for(const[c,d]of M){const m=mk(d);if(m!==y.h[c]&&m!==y.x[c])L.push({c,d,m})}for(const c in y.h)if(!M.has(c))L.push({c,d:null});for(const c in y.x)if(!M.has(c))delete y.x[c];return L}
+const novoS=()=>({...Object.fromEntries(KS.map(k=>[k,[]])),cfg:{budget:0,income:0},del:[],cfgU:false});
+const temN=()=>S.tx.length+S.inc.length+S.bills.length+S.biz.length;
+/* junta o que veio da conta. O que a pessoa mudou aqui e ainda nao subiu nunca e trocado pelo de la */
+function junta(itens,B){
+  const y=S.syn,I={};let n=0;for(const k of KS)I[k]=new Map(S[k].map((x,i)=>[String(x.id),i]));const tira={};
+  for(const{c,d,a}of itens){
+    if(c==='cfg_main'){const L=cfgOut(),m=L&&mk(L),R=a||!d?null:mk(d),b=y.h[c]||null;
+      if(m===b||m===R){S.cfg=R?{...d}:{budget:0,income:0};if(R)y.h[c]=R;else delete y.h[c];n++}
+      else if(!b&&L&&R){B.cfg={L,d};y.h[c]=R}
+      else if(R)y.h[c]=R;else delete y.h[c];continue}
+    const p=c.indexOf('_'),k=KIND[c.slice(0,p)],id=c.slice(p+1);if(!k)continue;B.veio?.add(c);
+    const i=I[k].get(id),l=i==null||tira[k]?.has(id)?null:semU(S[k][i]),m=l&&mk(l),b=y.h[c]||null,R=a||!d?null:mk(d);
+    if(m===b){if(R===m)continue;n++;if(R){if(l)S[k][i]=d;else if(i!=null){S[k][i]=d;tira[k].delete(id)}else{I[k].set(id,S[k].length);S[k].push(d)}y.h[c]=R}else{(tira[k]??=new Set()).add(id);delete y.h[c]}}
+    else if(m===R){if(R)y.h[c]=R;else delete y.h[c]}
+    else if(!m){if(R!==b&&R){n++;if(i!=null){S[k][i]=d;tira[k]?.delete(id)}else{I[k].set(id,S[k].length);S[k].push(d)}y.h[c]=R}}
+    else if(R)y.h[c]=R;else delete y.h[c]}
+  for(const k in tira)if(tira[k].size)S[k]=S[k].filter(x=>!tira[k].has(String(x.id)));
+  return n}
+/* 1a vez neste aparelho e a conta ja tinha ajustes: vale o da conta, e o que la estava vazio vem daqui */
+function juntaCfg(B){if(!B.cfg)return;const{L,d}=B.cfg,mv=S.places.filter(p=>B.veio&&!B.veio.has('place_'+p.id)).reduce((t,p)=>t+(+p.mv||0),0);
+  S.cfg={budget:d.budget||L.budget,income:d.income||L.income,opening:d.opening?r2(d.opening+(mv&&d.opening!==L.opening?mv:0)):L.opening,goals:{...L.goals,...d.goals},biz:!!(d.biz||L.biz)}}
+let syP=null,syA=false,syT=0;
+const syncSoon=()=>{if(!ctIn())return;clearTimeout(syT);syT=setTimeout(sync,1500)};
+const grava=()=>{syQ=true;try{persist()}finally{syQ=false}};
+async function manda(L,y){
+  try{const r=await rpc('mcf_guardar',{lote:L.map(x=>({c:x.c,d:x.d}))});if(S.syn!==y)return;for(const x of L){if(x.m)y.h[x.c]=x.m;else delete y.h[x.c];delete y.x[x.c]}if(r.antes<=y.c)y.c=Math.max(y.c,r.depois)}
+  catch(e){if(e.st!==400||/limite/.test(e.msg))throw e;if(L.length>1){const h=L.length>>1;await manda(L.slice(0,h),y);await manda(L.slice(h),y)}else if(L[0].m)y.x[L[0].c]=L[0].m;else delete y.h[L[0].c]}}
+function sync(){
+  if(!ctIn())return Promise.resolve(false);if(syP){syA=true;return syP}
+  clearTimeout(syT);setSync('wait');const y=S.syn,mine=()=>S.syn===y&&ctIn();
+  syP=(async()=>{let n=0;try{
+    const B={veio:y.c?null:new Set()};let m=true;
+    while(m){const r=await rpc('mcf_puxar',{desde:y.c});if(!mine())return false;n+=junta(r.itens,B);if(r.itens.length)y.c=r.itens.at(-1).v;m=r.mais&&r.itens.length>0}
+    juntaCfg(B);if(n||B.cfg)grava();
+    for(let L;mine()&&(L=falta()).length;){await manda(L.slice(0,300),y);if(!mine())return false;grava()}
+    if(!mine())return false;y.ok=1;grava();setSync('cloud');if(n||B.cfg)render();return true}
+    catch(e){if(S.syn===y){grava();setSync('slow');if(n)render()}return false}
+    finally{syP=null;if(syA){syA=false;syncSoon()}}})();
+  return syP}
+
+/* ----- entrar e sair ----- */
+function limpaTela(){draft={cat:'Supermercado'};ZB=null;IMP=null;lastTotal=null;Object.assign(UI,{tab:'resumo',ym:todayStr().slice(0,7),q:'',cat:'',qn:'',qtip:'',qf:0,year:'',more:false,bz:'mov'});scrollTo(0,0)}
+/* liga os dados do aparelho a esta conta. Se o aparelho tem dados de OUTRA conta, guarda separado: nunca mistura */
+function ligaConta(u){
+  const p=S.syn?.u;if(p===u)return 0;
+  if(p){if(!ls.set('fin_g_'+p,JSON.stringify(S)))throw{st:-1};S=novoS();limpaTela()}
+  const n=mapa().size;let g=null;try{g=JSON.parse(ls.get('fin_g_'+u))}catch(e){}
+  if(g?.syn?.u===u){const L=S;S={...novoS(),...g};for(const k of KS){const h=new Set(S[k].map(x=>x.id));for(const i of L[k])if(!h.has(i.id))S[k].push(i)}if(!cfgOut())S.cfg=L.cfg}
+  else S.syn={u,c:0,h:{},x:{}};
+  grava();if(!persist.bad)ls.del('fin_g_'+u);return n}
+const erroC=e=>{const c=e.code+' '+e.msg;return e.st===0?'Sem internet agora. Confira a conexão e tente de novo.':e.st===-1?'Este aparelho está sem espaço. Libere espaço e tente de novo.':/otp_expired|token has expired|invalid.*token/i.test(c)?'Código errado ou vencido. Confira os números ou peça outro.':/not.?authorized|PGRST202|provider_disabled|signup_disabled|otp_disabled|Error sending/i.test(c)?'O envio do código ainda não está pronto. Avise quem te passou o app.':e.st===429?'Muitos pedidos seguidos. Espere alguns minutos e tente de novo.':/email.*invalid|validation_failed|invalid.*email/i.test(c)?'Esse e-mail parece errado. Confira e tente de novo.':'Não deu certo agora. Tente de novo daqui a pouco.'};
+let GT='',gBusy=false,gErr='';
+const quando=t=>{const d=new Date(t),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),h=pad(d.getHours())+':'+pad(d.getMinutes()),x=dayDiff(todayStr(),k);return(x===0?'hoje':x===1?'amanhã':wday(k)+', '+fmtD(k))+', às '+h};
+const guardou=()=>{const n=temN();return n?`<div class="gok"><b>✓ ${n===1?'O seu lançamento está guardado':`Os seus ${n} lançamentos estão guardados`} neste aparelho.</b> `:''};
+function gHtml(){
+  const D=CT.dias||7,er=`<p class="ger" id="g-e" role="alert">${esc(gErr)}</p>`,b=(a,t,c='')=>`<button type="button" class="btn ${c}" data-act="${a}" ${gBusy?'disabled':''}>${t}</button>`,mt=CT.test&&!CT.on?'<p class="gn">Modo de teste do dono: só este aparelho está vendo esta tela.</p>':'';
+  if(GT==='fim')return`<h1>Seu teste grátis de ${D} dias acabou</h1><p class="gl">A assinatura chega <b>em breve</b>. Ainda não dá para assinar, e nada foi cobrado de você.</p>
+    <div class="gok"><b>✓ Nada foi apagado.</b> ${temN()?`${temN()===1?'O seu lançamento continua guardado':`Os seus ${temN()} lançamentos continuam guardados`}${ctIn()&&!falta().length?' na sua conta':' neste aparelho'}. `:''}Quando a assinatura abrir, é só entrar com o mesmo e-mail e continuar de onde parou.</div>
+    ${er}${b('ctTry',gBusy?'Conferindo…':'Conferir se já liberou')}${b('backup','⬇ Baixar uma cópia dos meus dados','sec')}${b('export','⬇ Baixar em planilha','sec')}
+    <p class="gn">Você entrou como ${esc(CT.email||'')}.</p><button type="button" class="glk" data-act="ctOut">Sair desta conta</button>`;
+  if(GT==='wait')return`<h1>Falta só um passo</h1><p class="gl">Seu e-mail está certo, mas não consegui abrir a sua conta agora.</p>${er}${b('ctTry',gBusy?'Tentando…':'Tentar de novo')}${guardou()?guardou()+'</div>':''}<button type="button" class="glk" data-act="ctOut">Usar outro e-mail</button>${mt}`;
+  if(GT==='cod')return`<h1>Veja seu e-mail</h1><p class="gl">Mandamos um código de números para <b>${esc(CT.pend?.email||'')}</b>.</p>
+    <label>Digite o código<input id="g-c" class="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••"></label>${er}${b('ctOk',gBusy?'Entrando…':'Entrar')}
+    <p class="gn">Não chegou? Espere um minutinho e olhe também a caixa de <b>spam</b> ou lixo eletrônico.</p><div class="g2"><button type="button" class="glk" id="g-r" data-act="ctSend" data-v="1">Mandar outro código</button><button type="button" class="glk" data-act="ctBack">Trocar o e-mail</button></div>${mt}`;
+  const o=S.syn?.u&&CT.email;
+  return`<h1>${o?'Entre de novo':'Entre com seu e-mail'}</h1><p class="gl">${o?'Por segurança, o app pede para confirmar que é você.':`São <b>${D} dias grátis</b>. Não pede cartão e não cobra nada.`}</p>
+    ${guardou()?guardou()+(o?'O que já tinha subido continua na sua conta.':`Quando você entrar, ${temN()===1?'ele vai':'eles vão'} para a sua conta. Nada se perde.`)+'</div>':''}
+    <label>Seu e-mail<input id="g-m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nome@email.com" value="${esc(CT.pend?.email||CT.email||'')}"></label>${er}${b('ctSend',gBusy?'Enviando…':'Receber código')}
+    <p class="gn">Não tem senha. Mandamos um código para o seu e-mail e você digita aqui.</p>
+    <p class="gn">Seus dados ficam guardados na sua conta, na internet. Os outros usuários do app não veem nada seu.</p>
+    ${temN()?'<button type="button" class="glk" data-act="backup">⬇ Baixar uma cópia antes de entrar</button>':''}${mt}`}
+const gQual=()=>!ctOn()?'':!CT.uid||!CT.rt||S.syn?.u!==CT.uid?(CT.pend?.sent&&Date.now()-CT.pend.ts<36e5?'cod':'mail'):!CT.fim?'wait':nowS()>=CT.fim&&!libre()?'fim':'';
+const APP=()=>$$('header.top,#view,.fab,.nav');
+function gate(f){
+  const q=gQual(),el=$('#gate');if(q===GT&&!f)return;const v=GT==='mail'&&q===GT?$('#g-m')?.value:GT==='cod'&&q===GT?$('#g-c')?.value:null;
+  if(q!==GT){gErr='';if(q==='fim'||q==='mail'&&GT==='')scrollTo(0,0)}GT=q;
+  document.body.classList.toggle('gl',!!q);el.hidden=!q;APP().forEach(x=>x.inert=!!q);
+  el.innerHTML=q?`<div class="gs"><div class="ga"><img src="icon-192.png" alt="" width="104" height="104"><div class="gb0">Meu Controle Financeiro</div><p>Anote seus gastos e veja quanto dá para gastar hoje.</p></div><div class="gi"><div class="gf">${gHtml().replace(/\be-mail\b(?![@.\w-]+)/g,'e\u2011mail')}</div></div></div>`:'';
+  if(v!=null){const i=$(q==='mail'?'#g-m':'#g-c');if(i)i.value=v}gTick();if(!q)drawCharts()}
+function gTick(){const r=$('#g-r');if(!r)return;const s=Math.ceil((60000-(Date.now()-(CT.pend?.ts||0)))/1000);r.disabled=s>0||gBusy;r.textContent=s>0?`Mandar outro código (${s}s)`:'Mandar outro código'}
+setInterval(gTick,1000);
+const gFaz=async fn=>{if(gBusy)return;gBusy=true;gErr='';gate(true);try{await fn()}catch(e){gErr=e?.t||erroC({st:-9,code:'',msg:'',...e})}gBusy=false;gate(true)};
+const ctSend=a=>{const m=(a?.dataset.v?CT.pend?.email:$('#g-m')?.value||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){gErr='Escreva o e-mail completo, como nome@email.com';gate(true);$('#g-m')?.focus();return}
+  const p=CT.pend;if(!a?.dataset.v&&p?.sent===false&&p.email===m&&Date.now()-p.ts<60000){CT.pend.sent=true;ctSave();gate(true);return}
+  CT.pend={email:m,ts:p?.email===m?p.ts:0,sent:!!a?.dataset.v};
+  return gFaz(async()=>{await sb('/auth/v1/otp',{email:m,create_user:true});CT.pend={email:m,ts:Date.now(),sent:true};ctSave();if(a?.dataset.v)toast('✓ Mandamos outro código')}).then(()=>{if(GT==='cod')$('#g-c')?.focus()})};
+const ctOk=()=>{const c=($('#g-c')?.value||'').replace(/\D/g,'');if(c.length<6){gErr='O código tem pelo menos 6 números.';gate(true);$('#g-c')?.focus();return}
+  return gFaz(async()=>{const j=await sb('/auth/v1/verify',{type:'email',email:CT.pend.email,token:c});
+    if(!j?.access_token)throw{};if(CT.uid!==j.user.id)Object.assign(CT,{fim:0,lib:0});const n=ligaConta(j.user.id);sess(j);CT.pend=null;ctSave();await abre(n)})};
+async function abre(n){
+  try{await conta()}catch(e){if(e.st===401)throw e;gErr=erroC({code:'',msg:'',...e});gate();gErr=erroC({code:'',msg:'',...e});throw{t:gErr}}
+  gate();render();const ok=await sync();render();
+  toast(!ok?'Você entrou. Seus dados sobem quando a internet voltar.':n?'✓ Pronto! O que estava neste aparelho já está na sua conta.':temN()?'✓ Pronto! Seus dados chegaram neste aparelho.':'✓ Pronto! Você entrou.')}
+const ctTry=()=>gFaz(async()=>{await conta();if(gQual()==='fim')throw{t:'Ainda não liberou. Assim que a assinatura abrir, você continua daqui.'};gate();render();sync()});
+const ctBack=()=>{if(CT.pend)CT.pend.sent=false;gErr='';ctSave();gate(true);$('#g-m')?.focus()};
+function ctOut(){
+  if(GT==='wait'&&!S.syn?.ok){sync().then(()=>{if(falta().length&&S.syn){delete S.syn;grava()}fora()});return}
+  openSheet(`<h2>Sair desta conta?</h2><p class="hint" style="margin-top:0">Os seus dados ficam guardados na conta <b>${esc(CT.email||'')}</b> e saem deste aparelho. Para ver de novo, é só entrar com o mesmo e-mail.</p><p class="ger" id="so-e" role="alert"></p><div class="acts"><button class="btn danger" id="so" data-act="ctOutOk">Sair</button></div>`)}
+async function ctOutOk(){const b=$('#so'),m=$('#so-e');b.disabled=true;b.textContent='Guardando…';m.textContent='';
+  await sync();const ok=await sync(),x=ctIn()?Object.keys(S.syn.x).length:0;
+  if(!ok||falta().length||x){if($('#so')){b.disabled=false;b.textContent='Tentar de novo';m.textContent=x&&ok?'Tem item que não coube na conta. Faça um backup em Ajustes antes de sair.':'Ainda tem coisa que não subiu para a sua conta. Conecte na internet e tente de novo, para não perder nada.'}return}
+  S=novoS();grava();closeSheet();fora();toast('✓ Você saiu. Seus dados estão guardados na conta.')}
+function fora(){const t=CT.at;CT={on:CT.on,test:CT.test,dias:CT.dias};ctSave();if(t)sb('/auth/v1/logout?scope=local',{},t).catch(()=>{});limpaTela();setSync('local');gate(true);render()}
+
+/* ----- dentro do app ----- */
+/* conta pelos dias do calendario: 'falta 1 dia' = acaba amanha */
+function diasTxt(){const f=CT.fim-nowS(),x=new Date(CT.fim-(CT.skew||0)),d=Math.max(0,dayDiff(todayStr(),x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate())));return{d,t:f<=0?'Teste grátis: acabou':d>1?`Teste grátis: faltam ${d} dias`:d?'Teste grátis: falta 1 dia':'Último dia do teste grátis',q:quando(+x)}}
+function trialBar(){if(!ctOn()||!ctIn()||!CT.fim||libre())return'';const x=diasTxt(),D=CT.dias||7;
+  return`<section class="tb${x.d<=1?' w':''}" id="tb"><b>${x.t}</b><small>${x.d?'Vai até':'Acaba'} ${x.q}. Não cobra nada.</small><div class="tbp" aria-hidden="true">${Array.from({length:Math.min(D,31)},(_,i)=>`<i class="${i<Math.max(1,x.d)?'on':''}"></i>`).join('')}</div></section>`}
+function contaAdj(){if(!ctIn())return'';const x=CT.fim?diasTxt():null,r=Object.keys(S.syn.x).length;
+  return`<section class="card" id="cta"><h3>Minha conta</h3><p class="sub" style="overflow-wrap:anywhere">Você entrou como <b>${esc(CT.email||'')}</b>.${ctOn()&&x?'<br>'+(libre()?'Seu acesso está liberado.':`${x.t}. ${x.d?'Vai até':'Acaba'} ${x.q}.`):''}<br>${syncState==='cloud'?'✓ Tudo guardado na sua conta.':syncState==='wait'?'Guardando na sua conta…':'Está salvo neste aparelho e sobe para a conta quando a internet voltar.'}${r?`<br>⚠ ${r===1?'1 item não coube':r+' itens não couberam'} na conta e ${r===1?'está':'estão'} só neste aparelho. Faça um backup.`:''}</p><div class="acts"><button class="btn sec" data-act="ctOut">Sair desta conta</button></div></section>`}
+let ctT=0;
+async function ctBoot(){
+  const p=new URLSearchParams(location.search).get('login');if(p==='teste'||p==='normal'){CT.test=p==='teste';ctSave();try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  gate();ctT=Date.now();await estado();
+  if(CT.uid&&CT.rt&&S.syn?.u===CT.uid){try{await conta()}catch(e){}gate();render();sync()}}
+const ctVolta=()=>{if(document.visibilityState!=='visible')return;if(Date.now()-ctT>6e5)ctBoot();else{gate();if(ctIn())sync()}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(ctIn()&&falta().length)sync()}else ctVolta()});
+addEventListener('online',()=>{ctT=0;ctVolta()});
+setInterval(()=>{if(document.visibilityState!=='visible')return;if(ctOn()&&CT.fim){const n=nowS();if(n-(CT.seen||0)>6e5){CT.seen=n;ctSave()}const b=$('#tb');if(b){const h=trialBar();if(h)b.outerHTML=h}}gate();if(ctIn())sync()},60000);
+addEventListener('storage',e=>{if(e.key!==CK)return;const n=ctRead();if((n.uid||'')!==(CT.uid||''))location.reload();else CT=n});
 
 /* ---------- cálculos ---------- */
 function totals(ym){
@@ -848,7 +998,7 @@ function impSave(){
   if(L.length){const m={};L.forEach(x=>m[x.date.slice(0,7)]=(m[x.date.slice(0,7)]||0)+1);UI.ym=Object.keys(m).sort((a,b)=>m[b]-m[a]||b.localeCompare(a))[0]}
   IMP=null;closeSheet();toast(`✓ ${n} lançamento${n===1?' entrou':'s entraram'}`+(skip?` · ${skip} de mudar de lugar ${skip===1?'ficou':'ficaram'} de fora: escolha de qual lugar é o extrato`:''));render()}
 function impUndo(){const I=S.imp;if(!I)return;for(const k of['tx','inc','bills','moves'])S[k].filter(x=>x.bt===I.bt).forEach(x=>remove(k,x.id));(I.prev||[]).forEach(([k,o])=>{if(S[k].some(x=>x.id===o.id))save(k,o)});S.imp=null;persist();toast('Importação desfeita');render()}
-const impAdj=()=>`<section class="card"><h3>Trazer extrato do banco <small style="font-weight:400;color:var(--ink2)">opcional</small></h3><p class="sub">Baixe o extrato no aplicativo do banco, em OFX ou CSV, e escolha o arquivo aqui. Você confere tudo antes. O arquivo é lido só neste aparelho e não vai para a internet.</p><div class="acts"><button class="btn sec" data-act="impPick">Escolher arquivo do extrato</button></div><input type="file" id="ex" hidden>${S.imp?`<div class="row" style="cursor:default;margin-top:8px"><div class="rt"><b>Última vez: ${S.imp.n} lançamento${S.imp.n===1?'':'s'}</b><small>Em ${fmtD(S.imp.at)}</small></div><button class="mini" data-act="impUndo">Desfazer</button></div>`:''}</section>`;
+const impAdj=()=>`<section class="card"><h3>Trazer extrato do banco <small style="font-weight:400;color:var(--ink2)">opcional</small></h3><p class="sub">Baixe o extrato no aplicativo do banco, em OFX ou CSV, e escolha o arquivo aqui. Você confere tudo antes. ${ctIn()?'O arquivo é lido só neste aparelho. O que você aprovar fica na sua conta.':'O arquivo é lido só neste aparelho e não vai para a internet.'}</p><div class="acts"><button class="btn sec" data-act="impPick">Escolher arquivo do extrato</button></div><input type="file" id="ex" hidden>${S.imp?`<div class="row" style="cursor:default;margin-top:8px"><div class="rt"><b>Última vez: ${S.imp.n} lançamento${S.imp.n===1?'':'s'}</b><small>Em ${fmtD(S.imp.at)}</small></div><button class="mini" data-act="impUndo">Desfazer</button></div>`:''}</section>`;
 /* ---------- anotar rapido ----------
    qkRead(texto) so interpreta. Nada e gravado antes do toque em "Salvar" */
 const NW={ZERO:0,UM:1,UMA:1,DOIS:2,DUAS:2,TRES:3,QUATRO:4,CINCO:5,SEIS:6,SETE:7,OITO:8,NOVE:9,DEZ:10,ONZE:11,DOZE:12,TREZE:13,QUATORZE:14,CATORZE:14,QUINZE:15,DEZESSEIS:16,DEZESSETE:17,DEZOITO:18,DEZENOVE:19,VINTE:20,TRINTA:30,QUARENTA:40,CINQUENTA:50,SESSENTA:60,SETENTA:70,OITENTA:80,NOVENTA:90,CEM:100,CENTO:100,DUZENTOS:200,DUZENTAS:200,TREZENTOS:300,TREZENTAS:300,QUATROCENTOS:400,QUATROCENTAS:400,QUINHENTOS:500,QUINHENTAS:500,SEISCENTOS:600,SEISCENTAS:600,SETECENTOS:700,SETECENTAS:700,OITOCENTOS:800,OITOCENTAS:800,NOVECENTOS:900,NOVECENTAS:900};
@@ -1048,7 +1198,7 @@ let WB=false;
 const sure2=a=>{const n=Date.now(),t=+a.dataset.sure||0;if(t&&n-t<450)return false;if(t)return true;a.dataset.sure=n;a.textContent='Confirmar';return false};
 function formWipe(){WB=false;
   openSheet(`<h2>Apagar tudo e começar do zero</h2>
-  <div class="gbx" style="background:var(--badbg);color:var(--bad)"><b>Isso apaga deste aparelho:</b> gastos, recebimentos, faturas, contas, cartões, lugares, metas, categorias criadas, parcelas e tudo do seu negócio. <b>Não dá para desfazer.</b></div>
+  <div class="gbx" style="background:var(--badbg);color:var(--bad)"><b>Isso apaga deste aparelho${ctIn()?' e da sua conta, em todos os celulares':''}:</b> gastos, recebimentos, faturas, contas, cartões, lugares, metas, categorias criadas, parcelas e tudo do seu negócio. <b>Não dá para desfazer.</b></div>
   <div class="lb">1. Guarde uma cópia antes</div><button type="button" class="btn sec" style="width:100%;margin-bottom:6px" data-act="wipeBk">⬇ Baixar meu backup</button><p class="hint" id="w-st">Sem baixar o backup, o botão de apagar não libera.</p>
   <label>2. Escreva APAGAR<input id="w-t" autocomplete="off" autocapitalize="characters" placeholder="APAGAR"></label>
   <div class="acts"><button class="btn danger" id="w-ok" data-act="wipe" disabled>Apagar tudo</button></div>`);
@@ -1189,7 +1339,7 @@ function formGoal(k){
   <div class="acts fix">${k?`<button class="btn danger" data-act="del" data-k="goal" data-id="${esc(k)}">Tirar meta</button>`:''}<button class="btn" data-act="saveGoal" data-id="${k?esc(k):''}">Salvar</button></div>`);
   setTimeout(()=>{if(!k)$('#f-amt')?.focus({preventScroll:true})},60)}
 function vAjustes(){
-  return`<section class="card"><h3>Meta e renda do mês</h3><p class="sub">A meta mostra quanto ainda dá para gastar. A renda prevista só é usada quando você ainda não lançou nenhum recebimento no mês.</p>
+  return contaAdj()+`<section class="card"><h3>Meta e renda do mês</h3><p class="sub">A meta mostra quanto ainda dá para gastar. A renda prevista só é usada quando você ainda não lançou nenhum recebimento no mês.</p>
   <label>Meta de gastos por mês (R$)<input id="s-b" inputmode="decimal" placeholder="Ex.: 4500,00" value="${amtIn(S.cfg.budget||'')}"></label>
   <label>Renda prevista por mês (R$) <small>opcional</small><input id="s-i" inputmode="decimal" placeholder="Ex.: 6000,00" value="${amtIn(S.cfg.income||'')}"></label>
   ${openAdj()}</section>
@@ -1200,12 +1350,12 @@ ${ucatAdj()}  ${placeAdj()}
   <div class="acts"><button class="btn sec" data-act="ics">📅 Baixar lembretes para a agenda (.ics)</button></div></section>
   <section class="card"><h3>💾 Backup</h3><p class="sub">Salve uma cópia dos seus dados em um arquivo e restaure em outro aparelho. Ao restaurar, os lançamentos do arquivo são somados aos que já existem (nada é apagado).</p>
   <div class="acts"><button class="btn sec" data-act="backup">⬇ Fazer backup</button><button class="btn sec" data-act="restore">⬆ Restaurar backup</button></div><input type="file" id="bk" accept=".json,application/json" hidden></section>
-  <section class="card"><h3>Seus dados</h3><p class="sub">${S.tx.length} ${S.tx.length===1?'gasto':'gastos'} · ${S.inc.length} ${S.inc.length===1?'recebimento':'recebimentos'} · ${S.cards.length} ${S.cards.length===1?'cartão':'cartões'} · ${S.bills.length} ${S.bills.length===1?'fatura ou conta':'faturas e contas'}. Ficam salvos só neste aparelho (não vão para a internet). Faça um backup de vez em quando — principalmente antes de trocar de celular ou limpar os dados do navegador.</p>
+  <section class="card"><h3>Seus dados</h3><p class="sub">${S.tx.length} ${S.tx.length===1?'gasto':'gastos'} · ${S.inc.length} ${S.inc.length===1?'recebimento':'recebimentos'} · ${S.cards.length} ${S.cards.length===1?'cartão':'cartões'} · ${S.bills.length} ${S.bills.length===1?'fatura ou conta':'faturas e contas'}. ${ctIn()?'Ficam salvos neste aparelho e na sua conta. Em outro celular, é só entrar com o mesmo e-mail.':'Ficam salvos só neste aparelho (não vão para a internet). Faça um backup de vez em quando — principalmente antes de trocar de celular ou limpar os dados do navegador.'}</p>
   <div class="acts"><button class="btn sec" data-act="export">⬇ Exportar planilha (CSV)</button></div></section>
   
   <section class="card"><h3>Como usar</h3><p class="sub" style="margin:0">• <b>+</b> lança um gasto, fatura, conta ou recebimento.<br>• <b>Compras no cartão de crédito</b> entram pelo valor da <b>fatura</b> — não lance o mesmo gasto duas vezes.<br>• Em <b>Contas</b>, informe o consumo (kWh / m³) para ver no gráfico.<br>• Use ‹ › no topo para navegar entre os meses.</p></section>
   ${bizAdj()}
-  <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga todos os seus dados deste aparelho. O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
+  <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga todos os seus dados deste aparelho${ctIn()?' e da sua conta':''}. O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
   <p class="hint" style="text-align:center;margin:4px 0 0">Meu Controle Financeiro · versão ${VER}</p>`;
 }
 function alertsHtml(){
@@ -1221,7 +1371,7 @@ function render(){
   $('#mlabel').textContent=ymLabel(UI.ym);$('#btn-hoje').hidden=UI.ym===todayStr().slice(0,7);
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===UI.tab));
   const keepQ=a&&a.id==='q'?[a.selectionStart,true]:null;
-  $('#view').innerHTML=(UI.tab==='resumo'?quickCard()+todayCard()+alertsHtml():'')+VIEWS[UI.tab]();drawCharts();
+  $('#view').innerHTML=trialBar()+(UI.tab==='resumo'?quickCard()+todayCard()+alertsHtml():'')+VIEWS[UI.tab]();drawCharts();
   if(keepQ){const q=$('#q');if(q){q.focus();q.setSelectionRange(keepQ[0],keepQ[0])}}
   if(UI.tab==='resumo'){const t=totals(UI.ym).total;if(lastTotal!=null&&t!==lastTotal)$('#bigtotal')?.classList.add('pulse');lastTotal=t}
 }
@@ -1239,7 +1389,7 @@ ov.addEventListener('mousedown',e=>{if(e.target===ov)closeSheet()});
 document.addEventListener('load',e=>{const n=e.target.dataset?.ic;if(n){ICOK.add(n);const p=e.target.previousElementSibling;if(p?.classList.contains('ce'))p.remove()}},true);
 document.addEventListener('error',e=>{if(e.target.dataset?.ic)e.target.remove()},true);
 CATS.forEach(c=>{const i=new Image();i.onload=()=>ICOK.add(c[3]);i.src='ic/'+c[3]+'.png'});
-addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='qn'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='f-nc'){e.preventDefault();ACT.saveCat()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();if(e.key==='Enter'&&e.target.id==='g-m')ctSend();if(e.key==='Enter'&&e.target.id==='g-c')ctOk();if(e.key==='Enter'&&e.target.id==='qn'){e.preventDefault();e.target.blur()}if(e.key==='Enter'&&e.target.id==='f-nc'){e.preventDefault();ACT.saveCat()}});
 function clearErr(){if(toast.err){$('#toast').classList.remove('show');toast.err=false}}
 const clearToast=()=>$('#toast').classList.remove('show');
 function toast(m){toast.err=false;if(persist.bad&&m[0]==='✓')m='⚠ Não deu para salvar neste aparelho. Libere espaço ou saia da aba anônima e tente de novo.';const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
@@ -1332,6 +1482,7 @@ const ACT={
     const q=readParc();if(!q)return bad('f-amt','Confira o valor');const p={id:uid(),ts:Date.now(),...q};save('parc',p);applyParc(p);
     closeSheet();toast(`✓ ${p.desc} em ${p.n}x · primeira na fatura de ${ymLabel(p.first).toLowerCase()}`);render()},
   impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!sure2(a))return;impUndo()},
+  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},ctOutOk(){ctOutOk()},
   noPl(){formNoPl()},saveNoPl(){saveNoPl()},formWipe(){formWipe()},wipeBk(){wipeBk()},wipe(){wipe()},zbPick(){$('#zx').click()},zbSave(){zbSave()},zbExp(a){zbExp(a.dataset.k)},zbUndo(a){if(!sure2(a))return;zbUndo()},
   bizOn(){S.cfg.biz=true;saveCfg();UI.tab='empresa';scrollTo(0,0);toast('✓ Modo empresa ligado');render()},bizOff(){S.cfg.biz=false;saveCfg();toast('Modo empresa desligado. Nada foi apagado.');render()},
   bz(a){UI.bz=a.dataset.v;render()},addBiz(a){formBiz(a.dataset.k)},editBiz(a){const x=S.biz.find(x=>x.id===a.dataset.id);if(x)formBiz(x.kind,x)},bizPay(a,e){e.stopPropagation();const x=S.biz.find(x=>x.id===a.dataset.id);if(x)bizPay(x)},
@@ -1493,6 +1644,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventLi
 setSync('local');
 function start(d){if(d.ym)UI.ym=d.ym;if(d.tab&&VIEWS[d.tab])UI.tab=d.tab;window.claude?.hot?.snapshot?.(()=>({ym:UI.ym,tab:UI.tab}));render()}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+ctBoot();
 </script>
 </body>
 </html>
