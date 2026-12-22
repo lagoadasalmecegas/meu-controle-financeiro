@@ -176,15 +176,18 @@ body:not(.pro) .yh{color:var(--ink)}.yh{display:flex;align-items:center;justify-
 .plh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink)}.plh .h{font-weight:700;font-size:16.5px}.plh small{grid-column:1/-1;color:var(--ink2);font-size:13px}.plh b{grid-column:1/-1;font-size:26px;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}.plh i{font-style:normal;color:var(--ink2)}
 .pll{margin-top:12px;border-top:1px solid var(--gl)}.pll div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--gl)}.pll span{min-width:0;overflow-wrap:anywhere}.pll small{color:var(--ink2)}.pll b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pro .kp3{grid-template-columns:1fr 1fr}.pro .kp3 b{font-size:18px}
+textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical;min-height:120px}textarea:focus{outline:2px solid var(--brand);outline-offset:-1px}
 #gate{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#gate[hidden]{display:none}body.gl{overflow:hidden}
 #gate{--bg:#070b09;--sf:#111813;--ink:#f4f8f4;--ink2:#a3b0a6;--gl:#233028;--bd:rgba(255,255,255,.16);--soft:#1b251e;--brand:#45e03a;--ok:#6be262;--bad:#ff8a8b;--okbg:#14301a;color:var(--ink);color-scheme:dark}
-.gs{min-height:100%;display:flex;flex-direction:column}
-.ga{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:linear-gradient(135deg,#0a5a16 0%,#128024 60%,#1a8f2b 100%);padding:calc(24px + env(safe-area-inset-top)) 24px 24px}
-.ga img{width:84px;height:84px;border-radius:22px;box-shadow:0 8px 24px rgba(0,0,0,.35)}.gb0{font-weight:750;font-size:22px;letter-spacing:-.01em;margin:14px 0 4px}.ga p{margin:0;font-size:15.5px;max-width:30ch;text-wrap:balance}
-.gi{flex:none;min-height:50%;background:var(--bg);display:flex;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}.gf{width:100%;max-width:400px;display:flex;flex-direction:column}
-#gate .btn{color:#062108}#gate .btn.sec{color:var(--ink)}#gate input{background:var(--sf)}body.gl #toast{background:#f4f8f4;color:#111}
-@media(min-width:800px){.gs{flex-direction:row}.ga,.gi{flex:1 1 50%;min-width:0}.gi{align-items:center;padding:40px}.ga{padding:40px}.ga img{width:132px;height:132px;border-radius:32px}.gb0{font-size:32px;margin-top:22px}.ga p{font-size:18px}}
-@media(max-height:700px) and (max-width:799px){.ga{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:14px}.ga img{width:60px;height:60px;border-radius:16px}.gb0{font-size:19px;margin-top:8px}.gi{padding-top:20px}}
+.gs{min-height:100%;display:flex;flex-direction:column;background:var(--bg)}
+.ga{position:relative;overflow:hidden;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:radial-gradient(120% 90% at 100% 100%,rgba(190,220,40,.30),transparent 60%),radial-gradient(90% 90% at 0% 100%,rgba(4,20,8,.75),transparent 65%),linear-gradient(150deg,#0c6a1b 0%,#128a28 55%,#0d5c1a 100%);padding:calc(26px + env(safe-area-inset-top)) 24px 74px}
+.ga>*{position:relative;z-index:1}.ga::before,.ga::after{content:'';position:absolute;border:1.5px solid rgba(170,255,150,.30);border-radius:50%;width:300px;height:300px;z-index:0}.ga::before{right:-90px;top:-110px;box-shadow:0 0 0 46px rgba(170,255,150,.05)}.ga::after{left:-170px;bottom:-190px;background:rgba(3,16,7,.35)}
+.ga img{width:88px;height:88px;border-radius:23px;box-shadow:0 8px 24px rgba(0,0,0,.4)}.gb0{font-weight:800;font-size:26px;letter-spacing:-.01em;line-height:1.15;margin:14px 0 6px}.ga p{margin:0;font-size:15.5px;max-width:32ch;text-wrap:balance}.gbr{display:none!important}
+.gi{position:relative;z-index:2;flex:none;background:var(--sf);border:1px solid var(--bd);border-radius:26px;box-shadow:0 14px 40px rgba(0,0,0,.5);display:flex;justify-content:center;margin:-46px 12px calc(20px + env(safe-area-inset-bottom));padding:22px 18px 18px}.gf{width:100%;max-width:400px;display:flex;flex-direction:column}
+#gate input{background:var(--bg)}#gate .btn{color:#062108;background:linear-gradient(90deg,#35d62f,#a4e63a);box-shadow:0 6px 22px rgba(69,224,58,.32);font-weight:700}#gate .btn.sec{color:var(--ink);background:var(--soft);box-shadow:none}body.gl #toast{background:#f4f8f4;color:#111}
+@media(min-width:600px) and (max-width:799px){.gi{align-self:center;width:480px}}
+@media(min-width:800px){.gs{flex-direction:row}.ga,.gi{flex:1 1 50%;min-width:0}.ga{padding:40px 40px 110px}.ga::before{width:560px;height:560px;right:-150px;top:-190px}.ga::after{width:480px;height:480px;left:-230px;bottom:-240px}.ga img{width:132px;height:132px;border-radius:32px}.gb0{font-size:38px;margin-top:22px}.ga p{font-size:18px}
+.gi{align-items:center;margin:0;padding:40px;border:0;border-radius:0;box-shadow:none;background:var(--bg)}#gate input{background:var(--sf)}.ga .gbr{display:flex!important;position:absolute;left:0;right:0;bottom:0;height:120px;align-items:flex-end;gap:10px;padding:0 24px;z-index:0}.gbr i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#b6f04a,#35d62f);opacity:.35}}
 .gi h1{font-size:25px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}.gl{font-size:16px;margin:0 0 16px;overflow-wrap:anywhere}.gi label{font-size:14.5px;margin-bottom:0}.gi input{font-size:17px;min-height:50px}.gi .gc{font-size:26px;letter-spacing:.22em;text-align:center;font-variant-numeric:tabular-nums}
 .gi .btn{min-height:50px;font-size:16.5px;margin-top:10px;width:100%}.gn{font-size:14px;color:var(--ink2);margin:14px 0 0;overflow-wrap:anywhere}.gok{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14.5px;margin:0 0 16px}.gi .btn+.gok{margin-top:16px}
 .ger{color:var(--bad);font-size:14.5px;font-weight:600;margin:8px 0 0}.ger:empty{display:none}.glk{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:12px 4px;font-size:15px;min-height:44px}.glk:disabled{color:var(--ink2);text-decoration:none}.g2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}
@@ -257,7 +260,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='24'; /* igual ao numero em sw.js */
+const VER='26'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -372,12 +375,12 @@ function gHtml(){
     <p class="gn">Você entrou como ${esc(CT.email||'')}.</p><button type="button" class="glk" data-act="ctOut">Sair desta conta</button>`;
   if(GT==='wait')return`<h1>Falta só um passo</h1><p class="gl">Seu e-mail está certo, mas não consegui abrir a sua conta agora.</p>${er}${b('ctTry',gBusy?'Tentando…':'Tentar de novo')}${guardou()?guardou()+'</div>':''}<button type="button" class="glk" data-act="ctOut">Usar outro e-mail</button>${mt}`;
   if(GT==='cod')return`<h1>Veja seu e-mail</h1><p class="gl">Mandamos um código de números para <b>${esc(CT.pend?.email||'')}</b>.</p>
-    <label>Digite o código<input id="g-c" class="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••"></label>${er}${b('ctOk',gBusy?'Entrando…':'Entrar')}
+    <label>Digite o código<input id="g-c" class="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••"></label>${er}${b('ctOk',gBusy?'Entrando…':'Entrar →')}
     <p class="gn">Não chegou? Espere um minutinho e olhe também a caixa de <b>spam</b> ou lixo eletrônico.</p><div class="g2"><button type="button" class="glk" id="g-r" data-act="ctSend" data-v="1">Mandar outro código</button><button type="button" class="glk" data-act="ctBack">Trocar o e-mail</button></div>${mt}`;
   const o=S.syn?.u&&CT.email;
   return`<h1>${o?'Entre de novo':'Entre com seu e-mail'}</h1><p class="gl">${o?'Por segurança, o app pede para confirmar que é você.':`São <b>${D} dias grátis</b>. Não pede cartão e não cobra nada.`}</p>
     ${guardou()?guardou()+(o?'O que já tinha subido continua na sua conta.':`Quando você entrar, ${temN()===1?'ele vai':'eles vão'} para a sua conta. Nada se perde.`)+'</div>':''}
-    <label>Seu e-mail<input id="g-m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nome@email.com" value="${esc(CT.pend?.email||CT.email||'')}"></label>${er}${b('ctSend',gBusy?'Enviando…':'Receber código')}
+    <label>Seu e-mail<input id="g-m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nome@email.com" value="${esc(CT.pend?.email||CT.email||'')}"></label>${er}${b('ctSend',gBusy?'Enviando…':'Receber código →')}
     <p class="gn">Não tem senha. Mandamos um código para o seu e-mail e você digita aqui.</p>
     <p class="gn">Seus dados ficam guardados na sua conta, na internet. Os outros usuários do app não veem nada seu.</p>
     ${temN()?'<button type="button" class="glk" data-act="backup">⬇ Baixar uma cópia antes de entrar</button>':''}${mt}`}
@@ -387,7 +390,7 @@ function gate(f){
   const q=gQual(),el=$('#gate');if(q===GT&&!f)return;const v=GT==='mail'&&q===GT?$('#g-m')?.value:GT==='cod'&&q===GT?$('#g-c')?.value:null;
   if(q!==GT){gErr='';if(q==='fim'||q==='mail'&&GT==='')scrollTo(0,0)}GT=q;
   document.body.classList.toggle('gl',!!q);el.hidden=!q;APP().forEach(x=>x.inert=!!q);
-  el.innerHTML=q?`<div class="gs"><div class="ga"><img src="icon-192.png" alt="" width="104" height="104"><div class="gb0">Meu Controle Financeiro</div><p>Anote seus gastos e veja quanto dá para gastar hoje.</p></div><div class="gi"><div class="gf">${gHtml().replace(/\be-mail\b(?![@.\w-]+)/g,'e\u2011mail')}</div></div></div>`:'';
+  el.innerHTML=q?`<div class="gs"><div class="ga"><img src="icon-192.png" alt="" width="104" height="104"><div class="gb0">${GT==='fim'?'Meu Controle Financeiro':CT.email?'Bem-vindo de volta':'Bem-vindo'}</div>${GT==='fim'?'':'<p>Entre para anotar seus gastos e ver quanto dá para gastar hoje.</p>'}<div class="gbr" aria-hidden="true">${[14,22,18,30,26,40,34,52,46,64,58,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="gi"><div class="gf">${gHtml().replace(/\be-mail\b(?![@.\w-]+)/g,'e\u2011mail')}</div></div></div>`:'';
   if(v!=null){const i=$(q==='mail'?'#g-m':'#g-c');if(i)i.value=v}gTick();if(!q)drawCharts()}
 function gTick(){const r=$('#g-r');if(!r)return;const s=Math.ceil((60000-(Date.now()-(CT.pend?.ts||0)))/1000);r.disabled=s>0||gBusy;r.textContent=s>0?`Mandar outro código (${s}s)`:'Mandar outro código'}
 setInterval(gTick,1000);
@@ -413,7 +416,7 @@ async function ctOutOk(){const b=$('#so'),m=$('#so-e');b.disabled=true;b.textCon
   await sync();const ok=await sync(),x=ctIn()?Object.keys(S.syn.x).length:0;
   if(!ok||falta().length||x){if($('#so')){b.disabled=false;b.textContent='Tentar de novo';m.textContent=x&&ok?'Tem item que não coube na conta. Faça um backup em Ajustes antes de sair.':'Ainda tem coisa que não subiu para a sua conta. Conecte na internet e tente de novo, para não perder nada.'}return}
   S=novoS();grava();closeSheet();fora();toast('✓ Você saiu. Seus dados estão guardados na conta.')}
-function fora(){const t=CT.at;CT={on:CT.on,test:CT.test,dias:CT.dias};ctSave();if(t)sb('/auth/v1/logout?scope=local',{},t).catch(()=>{});limpaTela();setSync('local');gate(true);render()}
+function fora(){const t=CT.at;CT={on:CT.on,test:CT.test,dias:CT.dias};ctSave();if(t)sb('/auth/v1/logout?scope=local',{},t).catch(()=>{});sgD={t:'falta',x:''};limpaTela();setSync('local');gate(true);render()}
 
 /* ----- dentro do app ----- */
 /* conta pelos dias do calendario: 'falta 1 dia' = acaba amanha */
@@ -432,6 +435,52 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('online',()=>{ctT=0;ctVolta()});
 setInterval(()=>{if(document.visibilityState!=='visible')return;if(ctOn()&&CT.fim){const n=nowS();if(n-(CT.seen||0)>6e5){CT.seen=n;ctSave()}const b=$('#tb');if(b){const h=trialBar();if(h)b.outerHTML=h}}gate();if(ctIn())sync()},60000);
 addEventListener('storage',e=>{if(e.key!==CK)return;const n=ctRead();if((n.uid||'')!==(CT.uid||''))location.reload();else CT=n});
+
+/* ---------- sugestoes ----------
+   Fila propria (fin_sug), fora de S: nao entra em calculo, backup nem na copia da conta.
+   Cada sugestao tem um numero unico: se a internet cair na resposta e ela for mandada de novo, nao chega repetida. */
+const SGK='fin_sug',SGM=1000;
+let SG=[],sgP=null,sgT=0,sgD={t:'falta',x:''};
+const sgLe=()=>{try{const a=JSON.parse(ls.get(SGK));return Array.isArray(a)?a:null}catch(e){return null}};
+SG=sgLe()||[];
+const sgGrava=()=>SG.length?ls.set(SGK,JSON.stringify(SG)):(ls.del(SGK),true);
+const sgId=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
+const sgLimpa=t=>t.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g,'').trim();
+/* manda o que esta na fila. Volta '' (tudo foi), 'net' (sem conexao), 'muitas' (passou do limite), 'prep' (falta o SQL) ou 'depois' (o servidor nao aceitou agora) */
+function sgVai(){return sgP??=(async()=>{let n=0,r='';try{
+    SG=sgLe()||SG;
+    while(SG.length){const s=SG[0];let tk=null;
+      if(s.u&&s.u===CT.uid&&CT.rt)try{tk=await acc()}catch(e){if(!e.st)throw e}
+      const b={id:s.id,tipo:s.t,texto:s.x,versao:s.v};let j;
+      try{j=await sb('/rest/v1/rpc/mcf_sugerir',b,tk)}catch(e){if(tk&&e.st===401)j=await sb('/rest/v1/rpc/mcf_sugerir',b);else throw e}
+      if(j?.ok!==true){r='muitas';sgT=Date.now()+18e5;break}
+      n++;SG=(sgLe()||SG).filter(x=>x.id!==s.id);sgGrava()}}
+    catch(e){r=e.st===0?'net':e.code==='PGRST202'?'prep':'depois';if(r!=='net')sgT=Date.now()+6e5;if(e.st===400&&SG.length>1){SG.push(SG.shift());sgGrava()}}
+    sgP=null;sgPinta();return{n,r}})()}
+const sgFila=()=>SG.length?`<p class="hint" style="margin:10px 0 0">⏳ ${SG.length===1?'1 sugestão guardada':SG.length+' sugestões guardadas'} neste aparelho, esperando para ser${SG.length===1?'':'em'} enviada${SG.length===1?'':'s'}. O app manda sozinho: é só abrir ele com internet.</p>`:'';
+const sgPinta=()=>{const e=$('#sg-f');if(e)e.innerHTML=sgFila()};
+const sgAdj=()=>`<section class="card"><h3>Sugestões</h3><p class="sub">Falta alguma coisa no app ou algo deu errado? Conte para a gente.</p><button class="btn sec" style="width:100%" data-act="sgAbre">Mandar sugestão</button><div id="sg-f">${sgFila()}</div></section>`;
+function sgAbre(){
+  openSheet(`<h2>Mandar sugestão</h2><div class="seg2" id="sg-t">${[['falta','O que falta'],['erro','O que deu errado']].map(([k,t])=>`<button type="button" class="${sgD.t===k?'on':''}" data-act="sgTipo" data-v="${k}" aria-pressed="${sgD.t===k}">${t}</button>`).join('')}</div>
+  <label>Escreva com as suas palavras<textarea id="sg-x" maxlength="${SGM}" rows="6"></textarea></label><p class="hint" id="sg-n"></p>
+  <p class="hint">Só quem cuida do app lê. Vai junto a versão do app${ctIn()?` e o seu e-mail (${esc(CT.email||'')})`:''}. Seus gastos não vão. Não escreva senha nem número de cartão.${ctIn()?'':' Se quiser resposta, deixe um contato no texto.'}</p><p class="ger" id="sg-e" role="alert"></p>
+  <div class="acts"><button class="btn" id="sg-ok" data-act="sgManda">Enviar</button></div>`);
+  const i=$('#sg-x'),c=()=>{sgD.x=i.value;$('#sg-n').textContent=`${i.value.length} de ${SGM} letras`;$('#sg-e').textContent=''};i.value=sgD.x;i.placeholder=sgPh();i.addEventListener('input',c);c()}
+const sgPh=()=>sgD.t==='erro'?'Ex.: apertei em salvar a conta de luz e não aconteceu nada':'Ex.: queria poder colocar uma foto do recibo';
+function sgTipo(a){sgD.t=a.dataset.v;$$('#sg-t button').forEach(b=>{const o=b.dataset.v===sgD.t;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('#sg-x').placeholder=sgPh()}
+async function sgManda(){
+  const b=$('#sg-ok'),x=sgLimpa(sgD.x);if(!b||b.disabled)return;const er=t=>{$('#sg-e').textContent=t};
+  if(x.length<3){er('Escreva a sua sugestão antes de enviar.');$('#sg-x').focus();return}
+  SG=sgLe()||SG;if(SG.length>=20){er('Já tem muita sugestão esperando para ser enviada. Conecte na internet e tente de novo.');return}
+  const s={id:sgId(),t:sgD.t,x,v:VER,u:ctIn()?CT.uid:''};SG.push(s);const ok=sgGrava();
+  b.disabled=true;b.textContent='Enviando…';
+  if(sgP)await sgP;const r=navigator.onLine===false?{r:'net'}:sgT>Date.now()?{r:'muitas'}:await sgVai(),foi=!SG.some(y=>y.id===s.id);
+  if(!foi&&!ok){SG=SG.filter(y=>y.id!==s.id);if($('#sg-ok')){b.disabled=false;b.textContent='Enviar';er('Não foi e este aparelho está sem espaço para guardar. Copie o texto e tente de novo com internet.')}return}
+  sgD={t:'falta',x:''};if($('#sg-ok'))closeSheet();sgPinta();
+  toast(foi?'✓ Sugestão enviada. Obrigado por ajudar!':r.r==='net'?'Sem internet agora. Guardei a sua sugestão e mando sozinho quando voltar.':'Guardei a sua sugestão. O app manda sozinho daqui a pouco.');clearTimeout(toast.t);toast.t=setTimeout(clearToast,4500)}
+/* quando a internet volta, ou o app abre de novo, manda o que ficou guardado e avisa */
+const sgTenta=async()=>{if(!SG.length||sgP||navigator.onLine===false||sgT>Date.now()||document.visibilityState!=='visible'||$('#sg-ok')?.disabled)return;const{n}=await sgVai();if(n)toast(n===1?'✓ A sugestão que estava guardada foi enviada. Obrigado!':`✓ As ${n} sugestões guardadas foram enviadas. Obrigado!`)};
+addEventListener('online',()=>{sgT=0;sgTenta()});document.addEventListener('visibilitychange',sgTenta);setInterval(sgTenta,60000);setTimeout(sgTenta,3000);
 
 /* ---------- cálculos ---------- */
 function totals(ym){
@@ -1353,6 +1402,7 @@ ${ucatAdj()}  ${placeAdj()}
   <section class="card"><h3>Seus dados</h3><p class="sub">${S.tx.length} ${S.tx.length===1?'gasto':'gastos'} · ${S.inc.length} ${S.inc.length===1?'recebimento':'recebimentos'} · ${S.cards.length} ${S.cards.length===1?'cartão':'cartões'} · ${S.bills.length} ${S.bills.length===1?'fatura ou conta':'faturas e contas'}. ${ctIn()?'Ficam salvos neste aparelho e na sua conta. Em outro celular, é só entrar com o mesmo e-mail.':'Ficam salvos só neste aparelho (não vão para a internet). Faça um backup de vez em quando — principalmente antes de trocar de celular ou limpar os dados do navegador.'}</p>
   <div class="acts"><button class="btn sec" data-act="export">⬇ Exportar planilha (CSV)</button></div></section>
   
+  ${sgAdj()}
   <section class="card"><h3>Como usar</h3><p class="sub" style="margin:0">• <b>+</b> lança um gasto, fatura, conta ou recebimento.<br>• <b>Compras no cartão de crédito</b> entram pelo valor da <b>fatura</b> — não lance o mesmo gasto duas vezes.<br>• Em <b>Contas</b>, informe o consumo (kWh / m³) para ver no gráfico.<br>• Use ‹ › no topo para navegar entre os meses.</p></section>
   ${bizAdj()}
   <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga todos os seus dados deste aparelho${ctIn()?' e da sua conta':''}. O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
@@ -1482,6 +1532,7 @@ const ACT={
     const q=readParc();if(!q)return bad('f-amt','Confira o valor');const p={id:uid(),ts:Date.now(),...q};save('parc',p);applyParc(p);
     closeSheet();toast(`✓ ${p.desc} em ${p.n}x · primeira na fatura de ${ymLabel(p.first).toLowerCase()}`);render()},
   impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!sure2(a))return;impUndo()},
+  sgAbre(){sgAbre()},sgTipo(a){sgTipo(a)},sgManda(){sgManda()},
   ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},ctOutOk(){ctOutOk()},
   noPl(){formNoPl()},saveNoPl(){saveNoPl()},formWipe(){formWipe()},wipeBk(){wipeBk()},wipe(){wipe()},zbPick(){$('#zx').click()},zbSave(){zbSave()},zbExp(a){zbExp(a.dataset.k)},zbUndo(a){if(!sure2(a))return;zbUndo()},
   bizOn(){S.cfg.biz=true;saveCfg();UI.tab='empresa';scrollTo(0,0);toast('✓ Modo empresa ligado');render()},bizOff(){S.cfg.biz=false;saveCfg();toast('Modo empresa desligado. Nada foi apagado.');render()},
