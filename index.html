@@ -189,7 +189,7 @@ textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px so
 @media(min-width:800px){.gs{flex-direction:row}.ga,.gi{flex:1 1 50%;min-width:0}.ga{padding:40px 40px 110px}.ga::before{width:560px;height:560px;right:-150px;top:-190px}.ga::after{width:480px;height:480px;left:-230px;bottom:-240px}.ga img{width:132px;height:132px;border-radius:32px}.gb0{font-size:38px;margin-top:22px}.ga p{font-size:18px}
 .gi{align-items:center;margin:0;padding:40px;border:0;border-radius:0;box-shadow:none;background:var(--bg)}#gate input{background:var(--sf)}.ga .gbr{display:flex!important;position:absolute;left:0;right:0;bottom:0;height:120px;align-items:flex-end;gap:10px;padding:0 24px;z-index:0}.gbr i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(#b6f04a,#35d62f);opacity:.35}}
 .gi h1{font-size:25px;line-height:1.2;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}.gl{font-size:16px;margin:0 0 16px;overflow-wrap:anywhere}.gi label{font-size:14.5px;margin-bottom:0}.gi input{font-size:17px;min-height:50px}.gi .gc{font-size:26px;letter-spacing:.22em;text-align:center;font-variant-numeric:tabular-nums}
-.gi .btn{min-height:50px;font-size:16.5px;margin-top:10px;width:100%}.gn{font-size:14px;color:var(--ink2);margin:14px 0 0;overflow-wrap:anywhere}.gok{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14.5px;margin:0 0 16px}.gi .btn+.gok{margin-top:16px}
+.gi .btn{min-height:50px;font-size:16.5px;margin-top:10px;width:100%}.gn{font-size:14px;color:var(--ink2);margin:14px 0 0;overflow-wrap:anywhere}.gok{background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 14px;font-size:14.5px;margin:0 0 16px}#gate a.btn{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:10px 12px}.gi .btn+.gok{margin-top:16px}
 .ger{color:var(--bad);font-size:14.5px;font-weight:600;margin:8px 0 0}.ger:empty{display:none}.glk{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:12px 4px;font-size:15px;min-height:44px}.glk:disabled{color:var(--ink2);text-decoration:none}.g2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px}
 .tb{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:11px 14px;margin-bottom:14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.tb b{font-size:15px}.tb small{color:var(--ink2);font-size:13px}.tbp{flex:1 1 100%;display:flex;gap:4px;margin-top:7px}.tbp i{flex:1;height:5px;border-radius:3px;background:var(--gl)}.tbp i.on{background:var(--gr)}.tb.w{background:var(--warnbg);border-color:#f2a600}.tb.w .tbp i.on{background:#f2a600}
 .mb{width:100%;border:1px solid var(--bd);background:var(--sf);border-radius:18px;padding:15px;font-weight:650;margin-bottom:14px;color:var(--ink)}
@@ -260,7 +260,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='28'; /* igual ao numero em sw.js */
+const VER='29'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -284,7 +284,9 @@ const ctRead=()=>{try{return JSON.parse(ls.get(CK))||CT}catch(e){return CT}};
 let CT={};CT=ctRead();
 const ctSave=()=>ls.set(CK,JSON.stringify(CT));
 const ctOn=()=>!!(CT.on||CT.test),ctIn=()=>!!(CT.uid&&CT.rt&&S.syn?.u===CT.uid);
-const nowS=()=>Math.max(Date.now()+(CT.skew||0),CT.seen||0),libre=()=>CT.lib>nowS();
+const nowS=()=>Math.max(Date.now()+(CT.skew||0),CT.seen||0),libre=()=>CT.lib>nowS()||CT.pago>nowS();
+/* links publicos de pagamento. Quem libera o acesso e o aviso da Cakto no Supabase, nunca o app */
+const PAGAR={mensal:'https://pay.cakto.com.br/cf68xgm_1530636',anual:'https://pay.cakto.com.br/e4yaynb'};
 /* tudo por POST: assim nenhuma resposta com dado da pessoa fica no cache do navegador */
 async function sb(path,body,tk){
   const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);let r,j=null;
@@ -304,7 +306,8 @@ async function acc(force){
 async function rpc(fn,b){try{return await sb('/rest/v1/rpc/'+fn,b,await acc())}catch(e){if(e.st===401&&CT.rt)return sb('/rest/v1/rpc/'+fn,b,await acc(true));throw e}}
 /* o dono ligou o login? sem o SQL no Supabase, fica desligado e o app abre direto, como sempre */
 async function estado(){try{const j=await sb('/rest/v1/rpc/mcf_estado');CT.on=!!j?.login;CT.dias=+j?.dias||7}catch(e){if(e.code==='PGRST202')CT.on=false;else return}ctSave();gate();render()}
-async function conta(){const j=await rpc('mcf_entrar'),n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,skew:n-Date.now(),seen:n});ctSave()}
+/* sem o SQL dos pagamentos no Supabase, segue so com os dias gratis */
+async function conta(){const j=await rpc('mcf_entrar');let a=null;try{a=await rpc('mcf_acesso')}catch(e){if(e.code!=='PGRST202')throw e}const n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,pago:a?.fim?Date.parse(a.fim):0,plano:a?.plano||'',canc:!!a?.cancelado,skew:n-Date.now(),seen:n});ctSave()}
 
 /* ----- copia na nuvem: S.syn = {u:dono, c:ultima versao lida, h:{chave:marca do que ja esta igual}, x:{chave:marca recusada}} ----- */
 const stj=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stj)+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stj(v[k]))+'}':JSON.stringify(v)??'null';
@@ -369,10 +372,13 @@ const quando=t=>{const d=new Date(t),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'
 const guardou=()=>{const n=temN();return n?`<div class="gok"><b>✓ ${n===1?'O seu lançamento está guardado':`Os seus ${n} lançamentos estão guardados`} neste aparelho.</b> `:''};
 function gHtml(){
   const D=CT.dias||7,er=`<p class="ger" id="g-e" role="alert">${esc(gErr)}</p>`,b=(a,t,c='')=>`<button type="button" class="btn ${c}" data-act="${a}" ${gBusy?'disabled':''}>${t}</button>`,mt=CT.test&&!CT.on?'<p class="gn">Modo de teste do dono: só este aparelho está vendo esta tela.</p>':'';
-  if(GT==='fim')return`<h1>Seu teste grátis de ${D} dias acabou</h1><p class="gl">A assinatura chega <b>em breve</b>. Ainda não dá para assinar, e nada foi cobrado de você.</p>
-    <div class="gok"><b>✓ Nada foi apagado.</b> ${temN()?`${temN()===1?'O seu lançamento continua guardado':`Os seus ${temN()} lançamentos continuam guardados`}${ctIn()&&!falta().length?' na sua conta':' neste aparelho'}. `:''}Quando a assinatura abrir, é só entrar com o mesmo e-mail e continuar de onde parou.</div>
-    ${er}${b('ctTry',gBusy?'Conferindo…':'Conferir se já liberou')}${b('backup','⬇ Baixar uma cópia dos meus dados','sec')}${b('export','⬇ Baixar em planilha','sec')}
-    <p class="gn">Você entrou como ${esc(CT.email||'')}.</p><button type="button" class="glk" data-act="ctOut">Sair desta conta</button>`;
+  if(GT==='fim')return`<h1>${CT.pago?'Seu acesso acabou':`Seu teste grátis de ${D} dias acabou`}</h1><p class="gl">Para continuar usando, escolha um plano:</p>
+    <a class="btn" href="${PAGAR.mensal}" target="_blank" rel="noopener">Assinar o plano mensal →</a><a class="btn" href="${PAGAR.anual}" target="_blank" rel="noopener">Assinar o plano anual →</a>
+    <p class="gl" style="margin:14px 0 0;font-size:15px">⚠ Na hora de pagar, use este mesmo e-mail:<br><b>${esc(CT.email||'')}</b><br>É por ele que o app libera o seu acesso.</p>
+    ${er}${b('ctTry',gBusy?'Conferindo…':'Já paguei, conferir','sec')}
+    <div class="gok" style="margin-top:16px"><b>✓ Nada foi apagado.</b> ${temN()?`${temN()===1?'O seu lançamento continua guardado':`Os seus ${temN()} lançamentos continuam guardados`}${ctIn()&&!falta().length?' na sua conta':' neste aparelho'}. `:''}Assim que o pagamento for confirmado, você continua de onde parou.</div>
+    ${b('backup','⬇ Baixar uma cópia dos meus dados','sec')}${b('export','⬇ Baixar em planilha','sec')}
+    <button type="button" class="glk" data-act="ctOut">Sair desta conta</button>`;
   if(GT==='wait')return`<h1>Falta só um passo</h1><p class="gl">Seu e-mail está certo, mas não consegui abrir a sua conta agora.</p>${er}${b('ctTry',gBusy?'Tentando…':'Tentar de novo')}${guardou()?guardou()+'</div>':''}<button type="button" class="glk" data-act="ctOut">Usar outro e-mail</button>${mt}`;
   if(GT==='cod')return`<h1>Veja seu e-mail</h1><p class="gl">Mandamos um código de números para <b>${esc(CT.pend?.email||'')}</b>.</p>
     <label>Digite o código<input id="g-c" class="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••"></label>${er}${b('ctOk',gBusy?'Entrando…':'Entrar →')}
@@ -402,12 +408,12 @@ const ctSend=a=>{const m=(a?.dataset.v?CT.pend?.email:$('#g-m')?.value||'').trim
   return gFaz(async()=>{await sb('/auth/v1/otp',{email:m,create_user:true});CT.pend={email:m,ts:Date.now(),sent:true};ctSave();if(a?.dataset.v)toast('✓ Mandamos outro código')}).then(()=>{if(GT==='cod')$('#g-c')?.focus()})};
 const ctOk=()=>{const c=($('#g-c')?.value||'').replace(/\D/g,'');if(c.length<6){gErr='O código tem pelo menos 6 números.';gate(true);$('#g-c')?.focus();return}
   return gFaz(async()=>{const j=await sb('/auth/v1/verify',{type:'email',email:CT.pend.email,token:c});
-    if(!j?.access_token)throw{};if(CT.uid!==j.user.id)Object.assign(CT,{fim:0,lib:0});const n=ligaConta(j.user.id);sess(j);CT.pend=null;ctSave();await abre(n)})};
+    if(!j?.access_token)throw{};if(CT.uid!==j.user.id)Object.assign(CT,{fim:0,lib:0,pago:0});const n=ligaConta(j.user.id);sess(j);CT.pend=null;ctSave();await abre(n)})};
 async function abre(n){
   try{await conta()}catch(e){if(e.st===401)throw e;gErr=erroC({code:'',msg:'',...e});gate();gErr=erroC({code:'',msg:'',...e});throw{t:gErr}}
   gate();render();const ok=await sync();render();
   toast(!ok?'Você entrou. Seus dados sobem quando a internet voltar.':n?'✓ Pronto! O que estava neste aparelho já está na sua conta.':temN()?'✓ Pronto! Seus dados chegaram neste aparelho.':'✓ Pronto! Você entrou.')}
-const ctTry=()=>gFaz(async()=>{await conta();if(gQual()==='fim')throw{t:'Ainda não liberou. Assim que a assinatura abrir, você continua daqui.'};gate();render();sync()});
+const ctTry=()=>gFaz(async()=>{await conta();if(gQual()==='fim')throw{t:'O pagamento ainda não apareceu. Se pagou agora, espere um pouco e toque de novo. Confira também se usou o mesmo e-mail.'};gate();render();sync()});
 const ctBack=()=>{if(CT.pend)CT.pend.sent=false;gErr='';ctSave();gate(true);$('#g-m')?.focus()};
 function ctOut(){
   if(GT==='wait'&&!S.syn?.ok){sync().then(()=>{if(falta().length&&S.syn){delete S.syn;grava()}fora()});return}
@@ -424,13 +430,16 @@ function diasTxt(){const f=CT.fim-nowS(),x=new Date(CT.fim-(CT.skew||0)),d=Math.
 function trialBar(){if(!ctOn()||!ctIn()||!CT.fim||libre())return'';const x=diasTxt(),D=CT.dias||7;
   return`<section class="tb${x.d<=1?' w':''}" id="tb"><b>${x.t}</b><small>${x.d?'Vai até':'Acaba'} ${x.q}. Não cobra nada.</small><div class="tbp" aria-hidden="true">${Array.from({length:Math.min(D,31)},(_,i)=>`<i class="${i<Math.max(1,x.d)?'on':''}"></i>`).join('')}</div></section>`}
 function contaAdj(){if(!ctIn())return'';const x=CT.fim?diasTxt():null,r=Object.keys(S.syn.x).length;
-  return`<section class="card" id="cta"><h3>Minha conta</h3><p class="sub" style="overflow-wrap:anywhere">Você entrou como <b>${esc(CT.email||'')}</b>.${ctOn()&&x?'<br>'+(libre()?'Seu acesso está liberado.':`${x.t}. ${x.d?'Vai até':'Acaba'} ${x.q}.`):''}<br>${syncState==='cloud'?'✓ Tudo guardado na sua conta.':syncState==='wait'?'Guardando na sua conta…':'Está salvo neste aparelho e sobe para a conta quando a internet voltar.'}${r?`<br>⚠ ${r===1?'1 item não coube':r+' itens não couberam'} na conta e ${r===1?'está':'estão'} só neste aparelho. Faça um backup.`:''}</p><div class="acts"><button class="btn sec" data-act="ctOut">Sair desta conta</button></div></section>`}
+  return`<section class="card" id="cta"><h3>Minha conta</h3><p class="sub" style="overflow-wrap:anywhere">Você entrou como <b>${esc(CT.email||'')}</b>.${ctOn()&&x?'<br>'+(CT.pago>nowS()?`Plano ${CT.plano}: pago até ${new Date(CT.pago-(CT.skew||0)).toLocaleDateString('pt-BR')}.${CT.canc?' A assinatura foi cancelada: vale até esse dia e não cobra mais.':''}`:libre()?'Seu acesso está liberado.':`${x.t}. ${x.d?'Vai até':'Acaba'} ${x.q}.`):''}<br>${syncState==='cloud'?'✓ Tudo guardado na sua conta.':syncState==='wait'?'Guardando na sua conta…':'Está salvo neste aparelho e sobe para a conta quando a internet voltar.'}${r?`<br>⚠ ${r===1?'1 item não coube':r+' itens não couberam'} na conta e ${r===1?'está':'estão'} só neste aparelho. Faça um backup.`:''}</p><div class="acts"><button class="btn sec" data-act="ctOut">Sair desta conta</button></div></section>`}
 let ctT=0;
 async function ctBoot(){
   const p=new URLSearchParams(location.search).get('login');if(p==='teste'||p==='normal'){CT.test=p==='teste';ctSave();try{history.replaceState(null,'',location.pathname)}catch(e){}}
   gate();ctT=Date.now();await estado();
   if(CT.uid&&CT.rt&&S.syn?.u===CT.uid){try{await conta()}catch(e){}gate();render();sync()}}
-const ctVolta=()=>{if(document.visibilityState!=='visible')return;if(Date.now()-ctT>6e5)ctBoot();else{gate();if(ctIn())sync()}};
+/* na tela de assinar, confere sozinho se o pagamento chegou */
+let pgT=0;async function pgConfere(){if(GT!=='fim'||gBusy||document.visibilityState!=='visible'||Date.now()-pgT<5000)return;pgT=Date.now();try{await conta()}catch(e){return}if(GT==='fim'&&gQual()!=='fim'){gate();render();sync();toast('✓ Pagamento confirmado. Acesso liberado!')}}
+setInterval(pgConfere,20000);
+const ctVolta=()=>{if(document.visibilityState!=='visible')return;pgConfere();if(Date.now()-ctT>6e5)ctBoot();else{gate();if(ctIn())sync()}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(ctIn()&&falta().length)sync()}else ctVolta()});
 addEventListener('online',()=>{ctT=0;ctVolta()});
 setInterval(()=>{if(document.visibilityState!=='visible')return;if(ctOn()&&CT.fim){const n=nowS();if(n-(CT.seen||0)>6e5){CT.seen=n;ctSave()}const b=$('#tb');if(b){const h=trialBar();if(h)b.outerHTML=h}}gate();if(ctIn())sync()},60000);
