@@ -24,5 +24,7 @@ Abra o endereço no Chrome > menu (3 pontinhos) > "Instalar app" (ou "Adicionar 
 - Login desligado: os dados ficam só no aparelho. Use Ajustes > Backup de vez em quando (e antes de trocar de celular).
 - Login ligado: em outro aparelho, entre com o mesmo e-mail e os dados aparecem.
 - Para testar o login só no seu aparelho, abra o endereço do app com ?login=teste no final. Para sair do modo de teste, use ?login=normal.
+- Para ligar o login para todo mundo, rode o PASSO-8 no Supabase depois de subir esta versão. No fim dele está o comando para desligar.
+- A política de privacidade é o arquivo privacidade.html e abre em SEU-SITE/privacidade.html.
 - Nunca coloque chave secreta do Supabase nesta pasta. A chave que está no app é a pública.
 - Lembretes: em Ajustes há o arquivo .ics para a agenda do celular.

@@ -157,6 +157,7 @@ body.lock{overflow:hidden}
 [data-t=e] .ov .btn,[data-t=e] #ask .btn,[data-t=e] .chip.on,[data-t=e] .seg button.on{color:#062108}[data-t=e] .ov .btn.sec,[data-t=e] #ask .btn.sec{color:var(--ink)}[data-t=e] .pro main .btn.danger,[data-t=e] .ov .btn.danger,[data-t=e] main .btn.danger{color:var(--bad)}[data-t=e] .seg button.on,[data-t=e] .seg2 button.on{color:#fff}[data-t=e] #toast,[data-t=e] #tip{background:#f4f8f4;color:#111}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img{-webkit-user-drag:none}
 .apr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--gl)}.apr:first-child{border-top:0}.apr b{display:block;font-size:15px;overflow-wrap:anywhere}.apr small{display:block;color:var(--ink2);font-size:13px}.apr .mini{flex:none;min-height:40px;padding:8px 14px}#gate .apx{padding:4px 14px;color:var(--ink);background:var(--soft)}
+.pol{display:flex;align-items:center;justify-content:center;min-height:46px;text-decoration:none}
 .tpb{flex:none;border:0;background:none;border-radius:10px;width:44px;height:46px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;line-height:1;font-weight:600;color:var(--ink2)}.tpb[hidden]{display:none}.tpb svg{width:21px;height:21px;color:var(--ink)}.tpb:hover{background:var(--soft)}
 @media(max-width:700px){.top .st{display:none}}@media(max-width:560px){.top .wrap{gap:6px}.brand img{margin-right:0}}@media(max-width:430px){.top .wrap:has(#btn-hoje:not([hidden])) .brand{display:none}.top .wrap:has(#btn-hoje:not([hidden])) .sync{margin-right:auto}}@media(max-width:380px){.top .brand{display:none}.top .sync{margin-right:auto}}@media(max-width:398px){.mnav button{width:30px}.mnav .ml{min-width:92px}.top .wrap:has(#btn-hoje:not([hidden])) .sync{display:none}.top .wrap:has(#btn-hoje:not([hidden])) #btn-tema{margin-left:auto}}@media(max-width:350px){.top .wrap{padding-left:10px;padding-right:10px;gap:4px}.mnav .ml{font-size:13px}.tpb{width:38px}.hoje{padding:5px 6px}}
 @media(min-width:900px){.top .wrap:has(.wd:not([hidden])) .st{display:none}}
@@ -279,7 +280,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='37'; /* igual ao numero em sw.js */
+const VER='38'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -448,7 +449,7 @@ function gHtml(){
     ${guardou()?guardou()+(o?'O que já tinha subido continua na sua conta.':`Quando você entrar, ${temN()===1?'ele vai':'eles vão'} para a sua conta. Nada se perde.`)+'</div>':''}
     <label>Seu e-mail<input id="g-m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nome@email.com" value="${esc(CT.pend?.email||CT.email||'')}"></label>${er}${b('ctSend',gBusy?'Enviando…':'Receber código →')}
     <p class="gn">Não tem senha. Mandamos um código para o seu e-mail e você digita aqui.</p>
-    <p class="gn">Seus dados ficam guardados na sua conta, na internet. Os outros usuários do app não veem nada seu.</p>
+    <p class="gn">Seus dados ficam guardados na sua conta, na internet. Os outros usuários do app não veem nada seu. <a class="glk" style="display:inline;padding:0" href="privacidade.html">Política de privacidade</a></p>
     ${temN()?'<button type="button" class="glk" data-act="backup">⬇ Baixar uma cópia antes de entrar</button>':''}${mt}`}
 const gQual=()=>!ctOn()?'':!CT.uid||!CT.rt||S.syn?.u!==CT.uid?(CT.pend?.sent&&Date.now()-CT.pend.ts<36e5?'cod':'mail'):CT.ap?'apar':!CT.fim?'wait':nowS()>=CT.fim&&!libre()?'fim':'';
 const APP=()=>$$('header.top,#view,.fab,.nav');
@@ -1537,6 +1538,7 @@ ${ucatAdj()}  ${placeAdj()}
   <section class="card"><h3>Como usar</h3><p class="sub" style="margin:0">• <b>+</b> lança um gasto, fatura, conta ou recebimento.<br>• <b>Compras no cartão de crédito</b> entram pelo valor da <b>fatura</b> — não lance o mesmo gasto duas vezes.<br>• Em <b>Contas</b>, informe o consumo (kWh / m³) para ver no gráfico.<br>• Use ‹ › no topo para navegar entre os meses.</p></section>
   ${bizAdj()}
   <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga os lançamentos, cartões, contas e o resto dos seus dados deste aparelho${ctIn()?' e da sua conta':''}. ${wipeFica()?'A renda prevista e a meta do mês ficam. ':''}O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
+  <section class="card"><h3>Privacidade</h3><p class="sub">O que o app guarda, para que serve e como falar com a gente.</p><a class="btn sec pol" href="privacidade.html">Ler a política de privacidade</a></section>
   <p class="hint" style="text-align:center;margin:4px 0 0">Meu Controle Financeiro · versão ${VER}</p>`;
 }
 function alertsHtml(){
