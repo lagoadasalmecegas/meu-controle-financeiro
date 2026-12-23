@@ -260,7 +260,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='29'; /* igual ao numero em sw.js */
+const VER='30'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -306,8 +306,17 @@ async function acc(force){
 async function rpc(fn,b){try{return await sb('/rest/v1/rpc/'+fn,b,await acc())}catch(e){if(e.st===401&&CT.rt)return sb('/rest/v1/rpc/'+fn,b,await acc(true));throw e}}
 /* o dono ligou o login? sem o SQL no Supabase, fica desligado e o app abre direto, como sempre */
 async function estado(){try{const j=await sb('/rest/v1/rpc/mcf_estado');CT.on=!!j?.login;CT.dias=+j?.dias||7}catch(e){if(e.code==='PGRST202')CT.on=false;else return}ctSave();gate();render()}
+/* de onde a pessoa veio (utm do link ou o site anterior), anotado so no primeiro acesso deste aparelho. Nada aqui trava o app */
+const OGK='fin_orig';
+function ogLe(){try{if(ls.get(OGK)!=null)return;let o='';
+    if(!ls.get(LSK)){const p=new URLSearchParams(location.search),c=k=>(p.get(k)||'').trim().slice(0,60);
+      o=['utm_source','utm_medium','utm_campaign'].map(c).filter(Boolean).join(' / ')||c('origem')||c('src')||c('sck');
+      if(!o&&document.referrer){const h=new URL(document.referrer).hostname.replace(/^www\./,'');if(h&&h!==location.hostname.replace(/^www\./,'')&&!/cakto|supabase|netlify\.com$/.test(h))o='site '+h.slice(0,80)}}
+    ls.set(OGK,o)}catch(e){}}
+async function ogVai(){try{const o=ls.get(OGK);if(!o)return;await rpc('mcf_origem',{p_origem:o});ls.set(OGK,'')}catch(e){}}
+ogLe();
 /* sem o SQL dos pagamentos no Supabase, segue so com os dias gratis */
-async function conta(){const j=await rpc('mcf_entrar');let a=null;try{a=await rpc('mcf_acesso')}catch(e){if(e.code!=='PGRST202')throw e}const n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,pago:a?.fim?Date.parse(a.fim):0,plano:a?.plano||'',canc:!!a?.cancelado,skew:n-Date.now(),seen:n});ctSave()}
+async function conta(){const j=await rpc('mcf_entrar');let a=null;try{a=await rpc('mcf_acesso')}catch(e){if(e.code!=='PGRST202')throw e}const n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,pago:a?.fim?Date.parse(a.fim):0,plano:a?.plano||'',canc:!!a?.cancelado,skew:n-Date.now(),seen:n});ctSave();ogVai()}
 
 /* ----- copia na nuvem: S.syn = {u:dono, c:ultima versao lida, h:{chave:marca do que ja esta igual}, x:{chave:marca recusada}} ----- */
 const stj=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stj)+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stj(v[k]))+'}':JSON.stringify(v)??'null';
