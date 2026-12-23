@@ -260,7 +260,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='27'; /* igual ao numero em sw.js */
+const VER='28'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -1245,9 +1245,12 @@ function saveNoPl(){
 /* ---------- apagar tudo ---------- */
 let WB=false;
 const sure2=a=>{const n=Date.now(),t=+a.dataset.sure||0;if(t&&n-t<450)return false;if(t)return true;a.dataset.sure=n;a.textContent='Confirmar';return false};
-function formWipe(){WB=false;
+/* o que o Apagar tudo deixa: so a renda prevista e a meta do mes */
+const wipeFica=()=>[+S.cfg.income?`renda prevista (${money(S.cfg.income)})`:'',+S.cfg.budget?`meta do mês (${money(S.cfg.budget)})`:''].filter(Boolean).join(' e ');
+function formWipe(){WB=false;const fica=wipeFica();
   openSheet(`<h2>Apagar tudo e começar do zero</h2>
-  <div class="gbx" style="background:var(--badbg);color:var(--bad)"><b>Isso apaga deste aparelho${ctIn()?' e da sua conta, em todos os celulares':''}:</b> gastos, recebimentos, faturas, contas, cartões, lugares, metas, categorias criadas, parcelas e tudo do seu negócio. <b>Não dá para desfazer.</b></div>
+  <div class="gbx" style="background:var(--badbg);color:var(--bad)"><b>Isso apaga deste aparelho${ctIn()?' e da sua conta, em todos os celulares':''}:</b> gastos, recebimentos, faturas, contas, cartões, lugares, saldo inicial, metas por categoria, categorias criadas, parcelas e tudo do seu negócio. <b>Não dá para desfazer.</b></div>
+  ${fica?`<div class="gbx" style="background:var(--okbg);color:var(--ok)"><b>Isso fica:</b> ${fica}. Para mudar, vá em Ajustes.</div>`:''}
   <div class="lb">1. Guarde uma cópia antes</div><button type="button" class="btn sec" style="width:100%;margin-bottom:6px" data-act="wipeBk">⬇ Baixar meu backup</button><p class="hint" id="w-st">Sem baixar o backup, o botão de apagar não libera.</p>
   <label>2. Escreva APAGAR<input id="w-t" autocomplete="off" autocapitalize="characters" placeholder="APAGAR"></label>
   <div class="acts"><button class="btn danger" id="w-ok" data-act="wipe" disabled>Apagar tudo</button></div>`);
@@ -1255,8 +1258,8 @@ function formWipe(){WB=false;
 const wipeCk=()=>{const b=$('#w-ok');if(b)b.disabled=!(WB&&upC($('#w-t').value)==='APAGAR')};
 async function wipeBk(){let ok=false;try{ok=await ACT.backup()===true}catch(e){}WB=WB||ok;const s=$('#w-st');if(s){s.textContent=WB?'✓ Backup baixado. Confira se o arquivo está na pasta de downloads antes de apagar.':'O backup não foi baixado. Tente de novo.';s.style.color=WB?'var(--ok)':'var(--bad)'}wipeCk()}
 function wipe(){if(!WB||upC($('#w-t').value)!=='APAGAR')return;
-  S={...S,...Object.fromEntries(KS.map(k=>[k,[]])),cfg:{budget:0,income:0},del:[],cfgU:false,imp:null,impB:null};draft={cat:'Supermercado'};WB=false;
-  Object.assign(UI,{tab:'resumo',ym:todayStr().slice(0,7),q:'',cat:'',qn:'',qtip:'',year:'',more:false,bz:'mov'});persist();closeSheet();scrollTo(0,0);toast('✓ Tudo apagado. Pode começar do zero.');render()}
+  S={...S,...Object.fromEntries(KS.map(k=>[k,[]])),cfg:{budget:+S.cfg.budget||0,income:+S.cfg.income||0},del:[],cfgU:false,imp:null,impB:null};draft={cat:'Supermercado'};WB=false;
+  Object.assign(UI,{tab:'resumo',ym:todayStr().slice(0,7),q:'',cat:'',qn:'',qtip:'',year:'',more:false,bz:'mov'});persist();closeSheet();scrollTo(0,0);toast(wipeFica()?'✓ Apagado. Renda prevista e meta do mês continuam.':'✓ Tudo apagado. Pode começar do zero.');render()}
 /* ---------- planilha do negocio (CSV do sistema da pessoa) ---------- */
 let ZB=null;
 const ZT={in:'Vendas',out:'Gastos e compras',mix:'Entradas e saídas juntas',me:'Quem me deve',eu:'Quem eu devo',cli:'Clientes',for:'Fornecedores'};
@@ -1405,7 +1408,7 @@ ${ucatAdj()}  ${placeAdj()}
   ${sgAdj()}
   <section class="card"><h3>Como usar</h3><p class="sub" style="margin:0">• <b>+</b> lança um gasto, fatura, conta ou recebimento.<br>• <b>Compras no cartão de crédito</b> entram pelo valor da <b>fatura</b> — não lance o mesmo gasto duas vezes.<br>• Em <b>Contas</b>, informe o consumo (kWh / m³) para ver no gráfico.<br>• Use ‹ › no topo para navegar entre os meses.</p></section>
   ${bizAdj()}
-  <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga todos os seus dados deste aparelho${ctIn()?' e da sua conta':''}. O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
+  <section class="card"><h3>Começar do zero</h3><p class="sub">Apaga os lançamentos, cartões, contas e o resto dos seus dados deste aparelho${ctIn()?' e da sua conta':''}. ${wipeFica()?'A renda prevista e a meta do mês ficam. ':''}O app pede para baixar um backup antes.</p><button class="btn danger" style="width:100%" data-act="formWipe">Apagar tudo e começar do zero</button></section>
   <p class="hint" style="text-align:center;margin:4px 0 0">Meu Controle Financeiro · versão ${VER}</p>`;
 }
 function alertsHtml(){
