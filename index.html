@@ -155,6 +155,8 @@ body.lock{overflow:hidden}
 .acts.fix{position:sticky;bottom:0;z-index:2;flex-wrap:nowrap;background:var(--sf);margin:6px -18px 0;padding:10px 18px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bd)}.acts.fix .btn{min-width:0;padding:10px 6px;line-height:1.2}.sheet:has(.acts.fix){padding-bottom:0;scroll-padding-bottom:90px}
 :root[data-t=c]{color-scheme:light;--neon:#0f7a1f}[data-t=c] .qr button{color:#fff}[data-t=c] .hero .rgw{--soft:rgba(255,255,255,.28);--gr:#fff;--warn:#ffd75e;--bad:#ff9a9a}[data-t=c] .hero .rgw,[data-t=c] .hero .rgw *{color:#fff}[data-t=c] .hero .rgw text{fill:#fff}[data-t=c] .hero .bal .pos b{color:#fff!important}[data-t=c] .hero .bal .pos,[data-t=c] .hero .bal .neg{color:#fff!important}[data-t=c] .hero .bal .neg b{color:#ffd0d0!important}[data-t=c] .hero .bal,[data-t=c] .kp3{grid-template-columns:1fr 1fr}[data-t=c] .hero .bal b,[data-t=c] .kp3 b{font-size:clamp(13px,4.2vw,18px)}:root[data-t=e]{color-scheme:dark;--bg:#070b09;--sf:#111813;--ink:#f4f8f4;--ink2:#a3b0a6;--gl:#233028;--ax:#3a4a40;--bd:rgba(255,255,255,.08);--soft:#1b251e;--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--sn:#7f8b83;--neon:#45e03a;--gr:#45e03a;--brand:#45e03a;--ok:#6be262;--warn:#f2b84b;--bad:#ff8a8b;--okbg:#14301a;--warnbg:#33290d;--badbg:#3a1717;background:#070b09}
 [data-t=e] .ov .btn,[data-t=e] #ask .btn,[data-t=e] .chip.on,[data-t=e] .seg button.on{color:#062108}[data-t=e] .ov .btn.sec,[data-t=e] #ask .btn.sec{color:var(--ink)}[data-t=e] .pro main .btn.danger,[data-t=e] .ov .btn.danger,[data-t=e] main .btn.danger{color:var(--bad)}[data-t=e] .seg button.on,[data-t=e] .seg2 button.on{color:#fff}[data-t=e] #toast,[data-t=e] #tip{background:#f4f8f4;color:#111}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,select,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}img{-webkit-user-drag:none}
+.apr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--gl)}.apr:first-child{border-top:0}.apr b{display:block;font-size:15px;overflow-wrap:anywhere}.apr small{display:block;color:var(--ink2);font-size:13px}.apr .mini{flex:none;min-height:40px;padding:8px 14px}#gate .apx{padding:4px 14px;color:var(--ink);background:var(--soft)}
 .tpb{flex:none;border:0;background:none;border-radius:10px;width:44px;height:46px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;line-height:1;font-weight:600;color:var(--ink2)}.tpb[hidden]{display:none}.tpb svg{width:21px;height:21px;color:var(--ink)}.tpb:hover{background:var(--soft)}
 @media(max-width:700px){.top .st{display:none}}@media(max-width:560px){.top .wrap{gap:6px}.brand img{margin-right:0}}@media(max-width:430px){.top .wrap:has(#btn-hoje:not([hidden])) .brand{display:none}.top .wrap:has(#btn-hoje:not([hidden])) .sync{margin-right:auto}}@media(max-width:380px){.top .brand{display:none}.top .sync{margin-right:auto}}@media(max-width:398px){.mnav button{width:30px}.mnav .ml{min-width:92px}.top .wrap:has(#btn-hoje:not([hidden])) .sync{display:none}.top .wrap:has(#btn-hoje:not([hidden])) #btn-tema{margin-left:auto}}@media(max-width:350px){.top .wrap{padding-left:10px;padding-right:10px;gap:4px}.mnav .ml{font-size:13px}.tpb{width:38px}.hoje{padding:5px 6px}}
 @media(min-width:900px){.top .wrap:has(.wd:not([hidden])) .st{display:none}}
@@ -277,7 +279,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='36'; /* igual ao numero em sw.js */
+const VER='37'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -333,7 +335,7 @@ function ogLe(){try{if(ls.get(OGK)!=null)return;let o='';
 async function ogVai(){try{const o=ls.get(OGK);if(!o)return;await rpc('mcf_origem',{p_origem:o});ls.set(OGK,'')}catch(e){}}
 ogLe();
 /* sem o SQL dos pagamentos no Supabase, segue so com os dias gratis */
-async function conta(){const j=await rpc('mcf_entrar');let a=null;try{a=await rpc('mcf_acesso')}catch(e){if(e.code!=='PGRST202')throw e}const n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,pago:a?.fim?Date.parse(a.fim):0,plano:a?.plano||'',canc:!!a?.cancelado,skew:n-Date.now(),seen:n});ctSave();ogVai()}
+async function conta(){const j=await rpc('mcf_entrar');await apVe();if(CT.ap)return;let a=null;try{a=await rpc('mcf_acesso')}catch(e){if(e.code!=='PGRST202')throw e}const n=Date.parse(j.agora);Object.assign(CT,{fim:Date.parse(j.fim),lib:j.liberado_ate?Date.parse(j.liberado_ate):0,pago:a?.fim?Date.parse(a.fim):0,plano:a?.plano||'',canc:!!a?.cancelado,skew:n-Date.now(),seen:n});ctSave();ogVai()}
 
 /* ----- copia na nuvem: S.syn = {u:dono, c:ultima versao lida, h:{chave:marca do que ja esta igual}, x:{chave:marca recusada}} ----- */
 const stj=v=>v&&typeof v==='object'?Array.isArray(v)?'['+v.map(stj)+']':'{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stj(v[k]))+'}':JSON.stringify(v)??'null';
@@ -370,7 +372,7 @@ async function manda(L,y){
   try{const r=await rpc('mcf_guardar',{lote:L.map(x=>({c:x.c,d:x.d}))});if(S.syn!==y)return;for(const x of L){if(x.m)y.h[x.c]=x.m;else delete y.h[x.c];delete y.x[x.c]}if(r.antes<=y.c)y.c=Math.max(y.c,r.depois)}
   catch(e){if(e.st!==400||/limite/.test(e.msg))throw e;if(L.length>1){const h=L.length>>1;await manda(L.slice(0,h),y);await manda(L.slice(h),y)}else if(L[0].m)y.x[L[0].c]=L[0].m;else delete y.h[L[0].c]}}
 function sync(){
-  if(!ctIn())return Promise.resolve(false);if(syP){syA=true;return syP}
+  if(!ctIn()||CT.ap)return Promise.resolve(false);if(syP){syA=true;return syP}
   clearTimeout(syT);setSync('wait');const y=S.syn,mine=()=>S.syn===y&&ctIn();
   syP=(async()=>{let n=0;try{
     const B={veio:y.c?null:new Set()};let m=true;
@@ -378,9 +380,40 @@ function sync(){
     juntaCfg(B);if(n||B.cfg)grava();
     for(let L;mine()&&(L=falta()).length;){await manda(L.slice(0,300),y);if(!mine())return false;grava()}
     if(!mine())return false;y.ok=1;grava();setSync('cloud');if(n||B.cfg)render();return true}
-    catch(e){if(S.syn===y){grava();setSync('slow');if(n)render()}return false}
+    catch(e){if(S.syn===y){grava();setSync('slow');if(n)render();if(e.st===403)ap403()}return false}
     finally{syP=null;if(syA){syA=false;syncSoon()}}})();
   return syP}
+
+/* ----- ate 2 aparelhos por conta -----
+   Quem conta e barra e o banco (PASSO-7), pelo numero da entrada que vem no cracha assinado. Aqui so tem a conversa e a tela.
+   Sem o PASSO-7 no Supabase, segue sem limite, como antes. CT.ap: '' pode, 'cheio' nao pode. CT.apl: a lista. CT.apt: trocas que restam */
+const APK='fin_ap';let apMem='';
+const apId=()=>{let v=ls.get(APK)||apMem;if(!v){v=apMem=sgId();ls.set(APK,v)}return v};
+function apNome(){const u=navigator.userAgent,t=navigator.maxTouchPoints>1,o=/iPad/.test(u)||(/Macintosh/.test(u)&&t)?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?(/Mobile/.test(u)?'Celular Android':'Tablet Android'):/Windows/.test(u)?'Computador Windows':/Macintosh/.test(u)?'Computador Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Computador Linux':'Aparelho',
+  b=/Edg/.test(u)?'Edge':/OPR|Opera/.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Firefox|FxiOS/.test(u)?'Firefox':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'';return o+(b?', '+b:'')}
+async function apVe(tira){let j;
+  try{j=await rpc('mcf_aparelho',{p_aparelho:apId(),p_nome:apNome(),...(tira?{p_tirar:tira}:{})})}catch(e){if(e.code!=='PGRST202')throw e;CT.ap='';CT.apl=null;ctSave();return}
+  if(j?.motivo==='saiu'){CT.at=CT.rt='';CT.ap='';CT.apl=null;ctSave();gate();gErr='Este aparelho saiu da sua conta. Para usar aqui, entre de novo.';gate(true);render();throw{st:401,t:gErr}}
+  CT.ap=j?.ok===false?'cheio':'';CT.apl=j?.aparelhos||null;CT.apt=+j?.trocas||0;ctSave()}
+const apUso=a=>{const t=Date.parse(a.visto)-(CT.skew||0);return Date.now()-t<3e5?'usado agora há pouco':'usado '+quando(t)};
+const apLinha=(a,b)=>`<div class="apr"><div><b>${esc(a.nome)}</b><small>${a.este?'Este aparelho':apUso(a)}</small></div>${b?`<button type="button" class="mini" data-act="apTira" data-ref="${esc(a.ref)}">Tirar</button>`:''}</div>`;
+function apHtml(er,b,mt){const L=CT.apl||[],n=CT.apt||0;
+  return`<h1>Sua conta já está em 2 aparelhos</h1><p class="gl">Cada conta funciona em até <b>2 aparelhos</b>. Para entrar neste, saia de um dos outros.</p>
+    <div class="gok apx">${L.map(a=>apLinha(a,n>0)).join('')}</div>
+    <p class="gl" style="font-size:15px;margin:0"><b>Está com o outro aparelho?</b> Abra o app nele, toque em <b>Sair</b>, no topo, e volte aqui.</p>${er}${b('ctTry',gBusy?'Conferindo…':'Já saí, tentar de novo')}
+    <p class="gn">${n>0?`<b>Não está com ele?</b> Toque em <b>Tirar</b>. O aparelho sai da conta e este entra no lugar. Dá para fazer isso mais ${n===1?'1 vez':n+' vezes'} neste mês.`:'Você já trocou de aparelho 3 vezes neste mês. Agora só saindo por um dos aparelhos da lista.'}</p>
+    <p class="gn">Outro navegador e aba anônima contam como outro aparelho. Nada foi apagado.</p>
+    <button type="button" class="glk" data-act="ctOut">Usar outro e-mail</button>${mt}`}
+/* fora: troca e entra neste. dentro (Ajustes): so tira o outro */
+function apTira(ref){const a=(CT.apl||[]).find(x=>x.ref===ref);if(!a||gBusy)return;const f=GT==='apar';
+  pergunta(`Tirar “${a.nome}” da sua conta? ${f?'Este aparelho entra no lugar dele. ':'Ele vai pedir para entrar de novo. '}O que já está guardado na conta continua.`,[f?'Tirar e entrar aqui':'Tirar',f?()=>gFaz(async()=>{await apVe(ref);if(CT.ap)throw{t:'Não deu para trocar agora. Saia por um dos aparelhos da lista.'};await conta();gate();render();sync();toast('✓ Pronto! Este aparelho entrou.')})
+    :async()=>{try{await apVe(ref);render();toast('✓ Aparelho tirado da conta')}catch(e){toast(e.t||'Sem internet agora. Tente de novo.')}}],['Cancelar',()=>{}])}
+const apAdj=()=>CT.apl?.length?`<div class="lb" style="margin-top:14px">Meus aparelhos (${CT.apl.length} de 2)</div>${CT.apl.map(a=>apLinha(a,!a.este)).join('')}<p class="hint" style="margin:6px 0 12px">A conta funciona em até 2 aparelhos. Para usar em outro, tire um daqui ou toque em Sair nele.</p>`:'';
+/* o banco recusou guardar: confere se este aparelho ainda pode. No maximo uma vez por minuto */
+let apT=0;const ap403=()=>{if(Date.now()-apT<6e4)return;apT=Date.now();apVe().then(()=>{gate();render();if(!CT.ap)syncSoon()}).catch(()=>{})};
+/* ----- protecao da tela: sem menu do botao direito, sem selecionar texto e sem arrastar imagem. Nos campos tudo funciona ----- */
+const noCampo=e=>!!e.target?.closest?.('input,textarea,select,[contenteditable]');
+for(const k of['contextmenu','dragstart'])document.addEventListener(k,e=>{if(!noCampo(e))e.preventDefault()});
 
 /* ----- entrar e sair ----- */
 function limpaTela(){draft={cat:'Supermercado'};ZB=null;IMP=null;lastTotal=null;Object.assign(UI,{tab:'resumo',ym:todayStr().slice(0,7),q:'',cat:'',qn:'',qtip:'',qf:0,year:'',more:false,bz:'mov'});scrollTo(0,0)}
@@ -405,6 +438,7 @@ function gHtml(){
     <div class="gok" style="margin-top:16px"><b>✓ Nada foi apagado.</b> ${temN()?`${temN()===1?'O seu lançamento continua guardado':`Os seus ${temN()} lançamentos continuam guardados`}${ctIn()&&!falta().length?' na sua conta':' neste aparelho'}. `:''}Assim que o pagamento for confirmado, você continua de onde parou.</div>
     ${b('backup','⬇ Baixar uma cópia dos meus dados','sec')}${b('export','⬇ Baixar em planilha','sec')}
     <button type="button" class="glk" data-act="ctOut">Sair desta conta</button>`;
+  if(GT==='apar')return apHtml(er,b,mt);
   if(GT==='wait')return`<h1>Falta só um passo</h1><p class="gl">Seu e-mail está certo, mas não consegui abrir a sua conta agora.</p>${er}${b('ctTry',gBusy?'Tentando…':'Tentar de novo')}${guardou()?guardou()+'</div>':''}<button type="button" class="glk" data-act="ctOut">Usar outro e-mail</button>${mt}`;
   if(GT==='cod')return`<h1>Veja seu e-mail</h1><p class="gl">Mandamos um código de números para <b>${esc(CT.pend?.email||'')}</b>.</p>
     <label>Digite o código<input id="g-c" class="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••"></label>${er}${b('ctOk',gBusy?'Entrando…':'Entrar →')}
@@ -416,7 +450,7 @@ function gHtml(){
     <p class="gn">Não tem senha. Mandamos um código para o seu e-mail e você digita aqui.</p>
     <p class="gn">Seus dados ficam guardados na sua conta, na internet. Os outros usuários do app não veem nada seu.</p>
     ${temN()?'<button type="button" class="glk" data-act="backup">⬇ Baixar uma cópia antes de entrar</button>':''}${mt}`}
-const gQual=()=>!ctOn()?'':!CT.uid||!CT.rt||S.syn?.u!==CT.uid?(CT.pend?.sent&&Date.now()-CT.pend.ts<36e5?'cod':'mail'):!CT.fim?'wait':nowS()>=CT.fim&&!libre()?'fim':'';
+const gQual=()=>!ctOn()?'':!CT.uid||!CT.rt||S.syn?.u!==CT.uid?(CT.pend?.sent&&Date.now()-CT.pend.ts<36e5?'cod':'mail'):CT.ap?'apar':!CT.fim?'wait':nowS()>=CT.fim&&!libre()?'fim':'';
 const APP=()=>$$('header.top,#view,.fab,.nav');
 function gate(f){
   const q=gQual(),el=$('#gate');if(q===GT&&!f)return;const v=GT==='mail'&&q===GT?$('#g-m')?.value:GT==='cod'&&q===GT?$('#g-c')?.value:null;
@@ -437,18 +471,20 @@ const ctOk=()=>{const c=($('#g-c')?.value||'').replace(/\D/g,'');if(c.length<6){
     if(!j?.access_token)throw{};if(CT.uid!==j.user.id)Object.assign(CT,{fim:0,lib:0,pago:0});const n=ligaConta(j.user.id);sess(j);CT.pend=null;ctSave();await abre(n)})};
 async function abre(n){
   try{await conta()}catch(e){if(e.st===401)throw e;gErr=erroC({code:'',msg:'',...e});gate();gErr=erroC({code:'',msg:'',...e});throw{t:gErr}}
+  if(CT.ap){gate();render();return}
   gate();render();const ok=await sync();render();
   toast(!ok?'Você entrou. Seus dados sobem quando a internet voltar.':n?'✓ Pronto! O que estava neste aparelho já está na sua conta.':temN()?'✓ Pronto! Seus dados chegaram neste aparelho.':'✓ Pronto! Você entrou.')}
-const ctTry=()=>gFaz(async()=>{await conta();if(gQual()==='fim')throw{t:'O pagamento ainda não apareceu. Se pagou agora, espere um pouco e toque de novo. Confira também se usou o mesmo e-mail.'};gate();render();sync()});
+const ctTry=()=>gFaz(async()=>{await conta();if(CT.ap)throw{t:'A conta ainda está em 2 aparelhos. Saia de um deles e tente de novo.'};if(gQual()==='fim')throw{t:'O pagamento ainda não apareceu. Se pagou agora, espere um pouco e toque de novo. Confira também se usou o mesmo e-mail.'};gate();render();sync()});
 const ctBack=()=>{if(CT.pend)CT.pend.sent=false;gErr='';ctSave();gate(true);$('#g-m')?.focus()};
 function ctOut(){
+  if(GT==='apar'){if(S.syn&&!S.syn.ok){delete S.syn;grava()}fora();return}
   if(GT==='wait'&&!S.syn?.ok){sync().then(()=>{if(falta().length&&S.syn){delete S.syn;grava()}fora()});return}
   openSheet(`<h2>Sair desta conta?</h2><p class="hint" style="margin-top:0">Os seus dados ficam guardados na conta <b>${esc(CT.email||'')}</b> e saem deste aparelho. Para ver de novo, é só entrar com o mesmo e-mail.</p><p class="ger" id="so-e" role="alert"></p><div class="acts"><button class="btn danger" id="so" data-act="ctOutOk">Sair</button></div>`)}
 async function ctOutOk(){const b=$('#so'),m=$('#so-e');b.disabled=true;b.textContent='Guardando…';m.textContent='';
   await sync();const ok=await sync(),x=ctIn()?Object.keys(S.syn.x).length:0;
   if(!ok||falta().length||x){if($('#so')){b.disabled=false;b.textContent='Tentar de novo';m.textContent=x&&ok?'Tem item que não coube na conta. Faça um backup em Ajustes antes de sair.':'Ainda tem coisa que não subiu para a sua conta. Conecte na internet e tente de novo, para não perder nada.'}return}
   S=novoS();grava();closeSheet();fora();toast('✓ Você saiu. Seus dados estão guardados na conta.')}
-function fora(){const t=CT.at;CT={on:CT.on,test:CT.test,dias:CT.dias};ctSave();if(t)sb('/auth/v1/logout?scope=local',{},t).catch(()=>{});sgD={t:'falta',x:''};limpaTela();UI.pf=0;ls.del(PFK);setSync('local');gate(true);render()}
+function fora(){const t=CT.at;CT={on:CT.on,test:CT.test,dias:CT.dias};ctSave();if(t)sb('/rest/v1/rpc/mcf_aparelho_sair',{},t).catch(()=>{}).then(()=>sb('/auth/v1/logout?scope=local',{},t)).catch(()=>{});sgD={t:'falta',x:''};limpaTela();UI.pf=0;ls.del(PFK);setSync('local');gate(true);render()}
 
 /* ----- dentro do app ----- */
 /* conta pelos dias do calendario: 'falta 1 dia' = acaba amanha */
@@ -456,7 +492,7 @@ function diasTxt(){const f=CT.fim-nowS(),x=new Date(CT.fim-(CT.skew||0)),d=Math.
 function trialBar(){if(!ctOn()||!ctIn()||!CT.fim||libre())return'';const x=diasTxt(),D=CT.dias||7;
   return`<section class="tb${x.d<=1?' w':''}" id="tb"><b>${x.t}</b><small>${x.d?'Vai até':'Acaba'} ${x.q}. Não cobra nada.</small><div class="tbp" aria-hidden="true">${Array.from({length:Math.min(D,31)},(_,i)=>`<i class="${i<Math.max(1,x.d)?'on':''}"></i>`).join('')}</div></section>`}
 function contaAdj(){if(!ctIn())return'';const x=CT.fim?diasTxt():null,r=Object.keys(S.syn.x).length;
-  return`<section class="card" id="cta"><h3>Minha conta</h3><p class="sub" style="overflow-wrap:anywhere">Você entrou como <b>${esc(CT.email||'')}</b>.${ctOn()&&x?'<br>'+(CT.pago>nowS()?`Plano ${CT.plano}: pago até ${new Date(CT.pago-(CT.skew||0)).toLocaleDateString('pt-BR')}.${CT.canc?' A assinatura foi cancelada: vale até esse dia e não cobra mais.':''}`:libre()?'Seu acesso está liberado.':`${x.t}. ${x.d?'Vai até':'Acaba'} ${x.q}.`):''}<br>${syncState==='cloud'?'✓ Tudo guardado na sua conta.':syncState==='wait'?'Guardando na sua conta…':'Está salvo neste aparelho e sobe para a conta quando a internet voltar.'}${r?`<br>⚠ ${r===1?'1 item não coube':r+' itens não couberam'} na conta e ${r===1?'está':'estão'} só neste aparelho. Faça um backup.`:''}</p><div class="acts"><button class="btn sec" data-act="ctOut">Sair desta conta</button></div></section>`}
+  return`<section class="card" id="cta"><h3>Minha conta</h3><p class="sub" style="overflow-wrap:anywhere">Você entrou como <b>${esc(CT.email||'')}</b>.${ctOn()&&x?'<br>'+(CT.pago>nowS()?`Plano ${CT.plano}: pago até ${new Date(CT.pago-(CT.skew||0)).toLocaleDateString('pt-BR')}.${CT.canc?' A assinatura foi cancelada: vale até esse dia e não cobra mais.':''}`:libre()?'Seu acesso está liberado.':`${x.t}. ${x.d?'Vai até':'Acaba'} ${x.q}.`):''}<br>${syncState==='cloud'?'✓ Tudo guardado na sua conta.':syncState==='wait'?'Guardando na sua conta…':'Está salvo neste aparelho e sobe para a conta quando a internet voltar.'}${r?`<br>⚠ ${r===1?'1 item não coube':r+' itens não couberam'} na conta e ${r===1?'está':'estão'} só neste aparelho. Faça um backup.`:''}</p>${apAdj()}<div class="acts"><button class="btn sec" data-act="ctOut">Sair desta conta</button></div></section>`}
 let ctT=0;
 async function ctBoot(){
   const p=new URLSearchParams(location.search).get('login');if(p==='teste'||p==='normal'){CT.test=p==='teste';ctSave();try{history.replaceState(null,'',location.pathname)}catch(e){}}
@@ -465,7 +501,7 @@ async function ctBoot(){
 /* na tela de assinar, confere sozinho se o pagamento chegou */
 let pgT=0;async function pgConfere(){if(GT!=='fim'||gBusy||document.visibilityState!=='visible'||Date.now()-pgT<5000)return;pgT=Date.now();try{await conta()}catch(e){return}if(GT==='fim'&&gQual()!=='fim'){gate();render();sync();toast('✓ Pagamento confirmado. Acesso liberado!')}}
 setInterval(pgConfere,20000);
-const ctVolta=()=>{if(document.visibilityState!=='visible')return;pgConfere();if(Date.now()-ctT>6e5)ctBoot();else{gate();if(ctIn())sync()}};
+const ctVolta=()=>{if(document.visibilityState!=='visible')return;pgConfere();if(Date.now()-ctT>(GT==='apar'?3e3:6e5))ctBoot();else{gate();if(ctIn())sync()}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(ctIn()&&falta().length)sync()}else ctVolta()});
 addEventListener('online',()=>{ctT=0;ctVolta()});
 setInterval(()=>{if(document.visibilityState!=='visible')return;if(ctOn()&&CT.fim){const n=nowS();if(n-(CT.seen||0)>6e5){CT.seen=n;ctSave()}const b=$('#tb');if(b){const h=trialBar();if(h)b.outerHTML=h}}gate();if(ctIn())sync()},60000);
@@ -1643,7 +1679,7 @@ const ACT={
     closeSheet();toast(`✓ ${p.desc} em ${p.n}x · primeira na fatura de ${ymLabel(p.first).toLowerCase()}`);render()},
   impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!sure2(a))return;impUndo()},
   sgAbre(){sgAbre()},sgTipo(a){sgTipo(a)},sgManda(){sgManda()},
-  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},tema(a){const v=a.dataset.v;document.documentElement.dataset.t=v;ls.set(TK,v);render()},ctOutOk(){ctOutOk()},
+  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},apTira(a){apTira(a.dataset.ref)},tema(a){const v=a.dataset.v;document.documentElement.dataset.t=v;ls.set(TK,v);render()},ctOutOk(){ctOutOk()},
   noPl(){formNoPl()},saveNoPl(){saveNoPl()},formWipe(){formWipe()},wipeBk(){wipeBk()},wipe(){wipe()},zbPick(){$('#zx').click()},zbSave(){zbSave()},zbExp(a){zbExp(a.dataset.k)},zbUndo(a){if(!sure2(a))return;zbUndo()},
   mundo(a){mundo(a.dataset.v)},perfil(a){perfil(a.dataset.v)},
   bz(a){UI.bz=a.dataset.v;render()},addBiz(a){formBiz(a.dataset.k)},editBiz(a){const x=S.biz.find(x=>x.id===a.dataset.id);if(x)formBiz(x.kind,x)},bizPay(a,e){e.stopPropagation();const x=S.biz.find(x=>x.id===a.dataset.id);if(x)bizPay(x)},
