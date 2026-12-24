@@ -167,6 +167,12 @@ main .smc .btn.smb{display:block;width:100%;min-height:54px;font-size:17px;font-
 .smv{margin:-4px 2px 12px;font-size:15px;line-height:1.5;color:var(--ink2)}label .smv{display:block;margin:6px 2px 0}.smv:empty,label .smv:empty{margin:0}.smv b{color:var(--ink)}.smv .er{color:var(--bad)}.smk{border:1.5px solid var(--gr);background:none;color:var(--ink);border-radius:12px;min-height:42px;padding:6px 14px;font:inherit;font-weight:650;margin-left:6px}
 .vop{margin:0 0 14px;padding-left:24px;font-size:16px;line-height:1.45}.vop li{margin-bottom:10px;padding-left:4px}
 .amt::placeholder,#f-amt::placeholder{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink2);opacity:.85}@media(max-width:380px){.qr input::placeholder{font-size:15px}.qr input{padding-left:12px!important;padding-right:8px!important}.r2 .amt{font-size:20px!important;padding-left:10px;padding-right:8px}}
+.fxv{display:inline-block;padding-right:.5em;white-space:nowrap}@media(max-width:340px){.pro .kp3 .fxv{font-size:12.5px}}
+main .smc .btn.fzo{display:block;width:100%;min-height:52px;margin-top:10px;font-size:16px;font-weight:700;border-radius:14px;background:#fff;color:#0b5a17;border:2px solid #0b5a17}
+.fzf b{font-size:26px}.fzf span:first-child{margin:0}.fzf u,.fzc u{text-decoration:none;font-weight:650}.fzv{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fzb{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:15px;color:var(--ink)}.fzb th,.fzb td{padding:11px 4px;border-bottom:1px solid var(--bd);text-align:right;vertical-align:middle}.fzb thead th{font-size:16px;font-weight:700}.fzb small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.fzb tbody th{text-align:left;font-weight:400;color:var(--ink2);font-size:14px;line-height:1.3;padding-left:0}.fzb td{font-weight:600}.fzb .j td{color:var(--bad)}
+.fzc{border:1.5px solid var(--gr);border-radius:14px;padding:14px;margin:12px 0;font-size:15px;line-height:1.5}.fzc h3{margin:0 0 8px;font-size:17px}.fzc>div{margin-bottom:10px}.fzc b,.fzc>div>span{display:block}.fzc small{color:var(--ink2);font-size:13.5px}.fza{font-size:14px;line-height:1.5}
+@media(max-width:360px){.fzb{font-size:13px}.fzb tbody th{font-size:12.5px}.fzb th,.fzb td{padding:10px 2px}}@media(max-width:340px){.fzb td{font-size:11.5px;letter-spacing:-.02em}.fzb tbody th{font-size:12px}.fzb .fzv{padding-right:0}}
 .tpb{flex:none;border:0;background:none;border-radius:10px;width:44px;height:46px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;line-height:1;font-weight:600;color:var(--ink2)}.tpb[hidden]{display:none}.tpb svg{width:21px;height:21px;color:var(--ink)}.tpb:hover{background:var(--soft)}
 @media(max-width:700px){.top .st{display:none}}@media(max-width:560px){.top .wrap{gap:6px}.brand img{margin-right:0}}@media(max-width:430px){.top .wrap:has(#btn-hoje:not([hidden])) .brand{display:none}.top .wrap:has(#btn-hoje:not([hidden])) .sync{margin-right:auto}}@media(max-width:380px){.top .brand{display:none}.top .sync{margin-right:auto}}@media(max-width:398px){.mnav button{width:30px}.mnav .ml{min-width:92px}.top .wrap:has(#btn-hoje:not([hidden])) .sync{display:none}.top .wrap:has(#btn-hoje:not([hidden])) #btn-tema{margin-left:auto}}@media(max-width:350px){.top .wrap{padding-left:10px;padding-right:10px;gap:4px}.mnav .ml{font-size:13px}.tpb{width:38px}.hoje{padding:5px 6px}}
 @media(min-width:900px){.top .wrap:has(.wd:not([hidden])) .st{display:none}}
@@ -289,7 +295,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='41'; /* igual ao numero em sw.js */
+const VER='43'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -849,7 +855,7 @@ function simVal(s){let t=String(s??'').toLowerCase().normalize('NFD').replace(/[
 /* le qualquer campo de dinheiro. Aceita saldo negativo */
 const valor=s=>{s=String(s??'').trim();const n=/^[-−]/.test(s),v=simVal(n?s.slice(1):s);return n?-v:v};
 /* "Entendi: R$ 350.000,00" embaixo do campo, enquanto a pessoa digita. Consumo (kWh, m³) nao e dinheiro; a simulacao tem o dela */
-addEventListener('input',e=>{const i=e.target;if(i.inputMode!=='decimal'||i.id==='f-cons'||/^sm-/.test(i.id)||!i.closest('label'))return;
+addEventListener('input',e=>{const i=e.target;if(i.inputMode!=='decimal'||i.id==='f-cons'||/^(sm|fz)-/.test(i.id)||!i.closest('label'))return;
   let h=i.nextElementSibling;if(!h?.classList.contains('smv')){h=document.createElement('span');h.className='smv';h.setAttribute('aria-live','polite');i.after(h)}
   const v=valor(i.value);h.innerHTML=!i.value.trim()?'':isFinite(v)?(i.id==='c-vf'&&v>0?'':`Entendi: <b>${money(v)}</b>`):'<b class="er">Não entendi esse valor.</b> Escreva assim: 180,00'});
 /* mostra o valor que o app entendeu, logo abaixo do campo */
@@ -876,9 +882,9 @@ function simFala(x){const n=simN(x.c,x.g),dv=x.k==='div',v=dv?'Pagando':'Guardan
   return r}
 const simIco=(k,z)=>`<span class="smi">${SONHO[k].e?`<span style="font-size:${z-3}px;line-height:1" aria-hidden="true">${SONHO[k].e}</span>`:`<img src="ic/${SONHO[k].i}.png" alt="" width="${z}" height="${z}">`}</span>`;
 function simCard(){const L=simL();
-  if(!L.length)return`<section class="card smc" id="sim"><div class="smt"><img src="ic/m-gastos.png" alt="" width="46" height="46"><div><h3>Simular minha meta</h3><p>Casa, moto, viagem, o que você quiser. Veja em que mês o seu sonho chega.</p></div></div><button class="btn smb" data-act="simAbre">Simular minha meta</button></section>`;
+  if(!L.length)return`<section class="card smc" id="sim"><div class="smt"><img src="ic/m-gastos.png" alt="" width="46" height="46"><div><h3>Simular minha meta</h3><p>Casa, moto, viagem, o que você quiser. Veja em que mês o seu sonho chega.</p></div></div><button class="btn smb" data-act="simAbre">Simular minha meta</button><button class="btn fzo" data-act="fzAbre">Simular financiamento</button></section>`;
   return`<section class="card smc" id="sim"><h3>Minha meta</h3>${L.map(x=>{const r=simFala(x);return`<div class="smr">${simIco(x.k,30)}<div><b>${esc(r.f)}</b><small>${esc(simQ(x))}: ${brl(x.c)}. ${esc(r.s)}</small><div class="smx"><button class="mini" data-act="simAbre" data-id="${esc(x.id)}">Mudar</button><button class="mini" data-act="simDel" data-id="${esc(x.id)}">Apagar</button></div></div></div>`}).join('')}
-    <button class="btn smb" data-act="simAbre">Simular outro sonho</button><p class="smn">É só uma simulação. Não entra nas suas contas.</p></section>`}
+    <button class="btn smb" data-act="simAbre">Simular outro sonho</button><button class="btn fzo" data-act="fzAbre">Simular financiamento</button><p class="smn">É só uma simulação. Não entra nas suas contas.</p></section>`}
 /* sugestao pelo mes de verdade. So LE os dados da casa: o que entra (o mesmo do cartao 'pode gastar hoje') menos o que ja saiu,
    as contas do mes e o dia a dia que ainda vem no ritmo da pessoa (a mesma projecao da nota do mes). Comeco do mes: usa o ritmo do mes passado */
 function simMesReal(){const t=todayStr(),ym=t.slice(0,7),d=+t.slice(8),N=daysIn(ym),T=totals(ym),pm=addM(ym,-1),en=T.rec+T.prev>0?r2(T.rec+T.prev):+S.cfg.income||0;
@@ -891,7 +897,7 @@ function simSug(){const P=simMesReal(),dv=SIM.k==='div',g=dv?'pagar':'guardar';
 let SIM=null;
 function simAbre(id){const L=simL(),x=id?L.find(y=>y.id===id):null;if(!x&&L.length>=10)return toast('Você já tem 10 simulações. Apague uma para fazer outra.');
   SIM=x?{...x}:{id:'',k:'',t:'',c:'',g:'',m:''};const T=[['casa','Casa'],['moto','Moto/Carro'],['viagem','Viagem'],['neg','Meu negócio'],['div','Sair das dívidas'],['res','Reserva']];
-  openSheet(`<h2>Simular minha meta</h2><div class="smp">Qual é o seu sonho?</div><div class="smg" id="sm-g">${T.map(([k,n])=>`<button type="button" class="smo" data-act="simK" data-v="${k}" aria-pressed="false">${simIco(k,30)}<span>${n}</span></button>`).join('')}</div>
+  openSheet(`<h2>Simular minha meta</h2>${x?'':fzTopo(0)}<div class="smp">Qual é o seu sonho?</div><div class="smg" id="sm-g">${T.map(([k,n])=>`<button type="button" class="smo" data-act="simK" data-v="${k}" aria-pressed="false">${simIco(k,30)}<span>${n}</span></button>`).join('')}</div>
     <div class="seg2" id="sm-mc" hidden style="margin-bottom:12px"><button type="button" data-act="simK" data-v="moto">Moto</button><button type="button" data-act="simK" data-v="carro">Carro</button></div>
     <label>Ou escreva o seu sonho<input id="sm-t" maxlength="40" autocomplete="off" placeholder="Ex.: festa de 15 anos da minha filha" value="${esc(SIM.t||'')}"></label>
     <label><span id="sm-q"></span><input id="sm-c" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3.000,00" value="${amtIn(SIM.c)}" aria-describedby="sm-cv"></label><div class="smv" id="sm-cv" aria-live="polite"></div>
@@ -913,6 +919,55 @@ function simOk(){const x=simLe();if(!x.k)return bad('sm-t','Escolha um sonho ou 
   const L=simL(),n={id:x.id||uid(),k:x.k,t:x.k==='seu'?x.t:'',c:x.c,g:x.g,m:x.m},i=L.findIndex(y=>y.id===n.id);i<0?L.unshift(n):L[i]=n;if(!simG(L))return toast('Não deu para salvar neste aparelho. Libere espaço e tente de novo.');
   closeSheet();if(UI.tab==='resumo')render();const r=simFala(n);toast('✓ '+r.f);$('#sim')?.scrollIntoView({block:'center'})}
 function simDel(id){const x=simL().find(y=>y.id===id);if(!x)return;pergunta(`Apagar a simulação ${x.k==='seu'?simQ(x):'“'+simQ(x)+'”'}? Só ela some. Seus gastos, ganhos, contas e cartões ficam como estão.`,['Apagar simulação',()=>{simG(simL().filter(y=>y.id!==id));render();toast('✓ Simulação apagada. Seus dados não mudaram.')}],['Cancelar',()=>{}])}
+/* ---------- Simular financiamento ----------
+   Mora na mesma gaveta de "Simular minha meta". So calcula na tela: nao grava nada, nao le nem mexe em S e nao usa internet.
+   Juros sempre compostos: ao ano vira ao mes por (1+a)^(1/12)-1, nunca a/12. Totais somados sem arredondar a parcela */
+const fzMes=(j,ano)=>ano?Math.pow(1+j/100,1/12)-1:j/100,fzAno=i=>Math.pow(1+i,12)-1;
+/* P: financiado, i: juros ao mes (0,015 = 1,5%), n: parcelas */
+function fzConta(P,i,n){const p=i>0?P*i/-Math.expm1(-n*Math.log1p(i)):P/n,a=P/n;
+  return{price:{p1:p,pn:p,jur:p*n-P,tot:p*n},sac:{p1:a+P*i,pn:a*(1+i),jur:P*i*(n+1)/2,tot:P+P*i*(n+1)/2}}}
+/* taxa e porcentagem: "1,5", "1.5", "1,485", "11,5%". Aqui tres casas sao casas mesmo, nao milhar */
+const fzTx=s=>{const t=String(s??'').replace(/%|\s/g,'').replace(/[.,]$/,'');return/^\d{1,4}([.,]\d{1,6})?$/.test(t)?+t.replace(',','.'):NaN},
+  fzPc=(v,d=2)=>v.toLocaleString('pt-BR',{maximumFractionDigits:d})+'%';
+let FZ=null;
+const fzNovo=()=>({u:simK(),b:'',e:'',p:'',o:'e',j:'',a:'m',n:'',g:null});
+function fzAbre(){if(FZ?.u!==simK())FZ=fzNovo();
+  if($('#sm-c')&&SIM&&!SIM.id){FZ.g={k:SIM.k,t:SIM.t||'',c:$('#sm-c').value,v:$('#sm-v').value};if(!FZ.b)FZ.b=FZ.g.c}
+  const f=(k,l,ph,x='')=>`<label>${l}<input id="fz-${k}" autocomplete="off" inputmode="${k==='n'?'numeric':'text'}" placeholder="${ph}" value="${esc(FZ[k])}" aria-describedby="fz-${k}v"${x}></label>`,h=k=>`<div class="smv" id="fz-${k}v" aria-live="polite"></div>`;
+  openSheet(`<h2>Simular financiamento</h2>${fzTopo(1)}
+    ${f('b','Quanto custa o bem? (R$)','Ex.: 60.000,00')}${h('b')}
+    <div class="r2">${f('e','Entrada (R$)','Ex.: 10.000,00')}${f('p','Entrada (%)','Ex.: 20')}</div>${h('e')}
+    <div class="lb">Os juros são ao mês ou ao ano?</div><div class="seg2" id="fz-a"><button type="button" data-act="fzUn" data-v="m">Ao mês</button><button type="button" data-act="fzUn" data-v="a">Ao ano</button></div>
+    <div class="r2">${f('j','Juros (%)','Ex.: 1,5')}${f('n','Quantas parcelas?','Ex.: 48',' maxlength="4"')}</div>${h('j')}${h('n')}
+    <div id="fz-r"></div><div class="acts"></div>`);
+  for(const k of['b','e','p','j','n'])$('#fz-'+k).addEventListener('input',e=>{FZ[k]=e.target.value;if(k==='e'||k==='p')FZ.o=k;fzPinta()});
+  for(const k of['b','e','p','j'])$('#fz-'+k).inputMode='decimal';fzPinta()}
+/* os dois jeitos de simular, no alto da gaveta */
+const fzTopo=f=>`<div class="seg2 fzt"><button type="button" class="${f?'':'on'}" data-act="fzVai" data-v="g" aria-pressed="${!f}">Guardar</button><button type="button" class="${f?'on':''}" data-act="fzVai" data-v="f" aria-pressed="${!!f}">Financiar</button></div>`;
+function fzVai(v){if(v==='f'){if(!$('#fz-b'))fzAbre();return}if($('#sm-c'))return;const g=FZ?.g;simAbre();if(g&&$('#sm-c')){SIM.k=g.k;SIM.t=g.t;$('#sm-t').value=g.t;$('#sm-c').value=g.c;$('#sm-v').value=g.v;simPinta()}}
+function fzMil(k){FZ[k]=FZ[k].trim()+' mil';$('#fz-'+k).value=FZ[k];if(k==='e')FZ.o='e';fzPinta()}
+function fzUn(v){FZ.a=v;fzPinta()}
+function fzLe(){const b=simVal(FZ.b),o=FZ.o,s=FZ[o].trim();let e=0,p=0;
+  if(s){if(o==='e'){e=simVal(s);p=b>0?e/b*100:NaN}else{p=fzTx(s);e=b>0?Math.round(b*p)/100:NaN}}
+  const j=fzTx(FZ.j),n=/^\s*\d{1,4}\s*$/.test(FZ.n)?+FZ.n:NaN;return{b,e,p,j,n,i:fzMes(j,FZ.a==='a')}}
+function fzPinta(){const x=fzLe(),er=t=>`<b class="er">${t}</b>`,mil=k=>/^\s*\d{1,3}\s*$/.test(FZ[k])&&+FZ[k]>0?` <button type="button" class="smk" data-act="fzMil" data-v="${k}">São ${+FZ[k]} mil?</button>`:'',H=(k,h)=>{const e=$('#fz-'+k+'v');if(e.innerHTML!==h)e.innerHTML=h},ruim='Não entendi esse valor.';
+  $$('#fz-a button').forEach(b=>{const o=b.dataset.v===FZ.a;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('#fz-j').placeholder=FZ.a==='a'?'Ex.: 11,5':'Ex.: 1,5';
+  /* R$ e % andam juntos: quem a pessoa digitou manda, o outro acompanha */
+  const ou=FZ.o==='e'?'p':'e',val=!FZ[FZ.o].trim()?'':ou==='p'?(isFinite(x.p)?x.p.toLocaleString('pt-BR',{maximumFractionDigits:2,useGrouping:false}):''):(isFinite(x.e)?amtIn(x.e):'');FZ[ou]=val;if($('#fz-'+ou).value!==val)$('#fz-'+ou).value=val;
+  const okB=x.b>0&&x.b<=1e9,okE=x.e>=0&&x.e<x.b,okJ=x.j>=0&&x.i<=1,okN=x.n>=1&&x.n<=600;
+  H('b',!FZ.b.trim()?'':okB?`Entendi: <b>${money(x.b)}</b>${mil('b')}`:er(x.b>1e9?'Esse valor é grande demais.':ruim)+' Escreva assim: 350.000 ou 350 mil.');
+  H('e',!FZ[FZ.o].trim()?(okB?'Sem entrada? Pode deixar vazio.':''):FZ.o==='p'&&!isFinite(x.p)?er('Não entendi a porcentagem.')+' Escreva assim: 20':FZ.o==='e'&&!isFinite(x.e)?er(ruim)+' Escreva assim: 10.000 ou 10 mil.':!okB?'':okE?`Entrada de <b>${money(x.e)}</b>, ${fzPc(x.p)} do valor.${FZ.o==='e'?mil('e'):''}`:er('A entrada cobre o valor todo.')+' Não precisa financiar.');
+  H('j',!FZ.j.trim()?'':!isFinite(x.j)?er('Não entendi os juros.')+' Escreva assim: 1,5':!okJ?er('Esses juros são altos demais.')+' Confira.':FZ.a==='a'?`${fzPc(x.j,4)} ao ano = <b>${fzPc(x.i*100,4)} ao mês</b>`:`${fzPc(x.j,4)} ao mês = <b>${fzPc(fzAno(x.i)*100)} ao ano</b>${x.j>8?'. <b class="er">É muito alto.</b> Não seria ao ano?':''}`);
+  H('n',!FZ.n.trim()?'':okN?`${x.n} ${x.n>1?'parcelas':'parcela'} = <b>${simT(x.n)}</b>`:er('Use de 1 a 600 parcelas.'));
+  const R=$('#fz-r');if(!okB||!okE||!okJ||!okN){R.innerHTML=`<div class="smf">${!FZ.b.trim()?'Diga quanto custa, a entrada, os juros e as parcelas. Eu mostro a Price e a SAC lado a lado.':!FZ.j.trim()?'Agora diga os juros. O banco ou a loja informa.':!FZ.n.trim()?'Falta só dizer em quantas parcelas.':'Confira o que está em vermelho.'}</div>`;return}
+  const P=Math.round((x.b-x.e)*100)/100,{price:A,sac:B}=fzConta(P,x.i,x.n),hj=todayStr().slice(0,7),fim=addM(hj,x.n),v=t=>`<span class="fzv">${money(t)}</span>`,L=[['1ª parcela',A.p1,B.p1],['Última parcela',A.pn,B.pn],['Juros no total',A.jur,B.jur],['Total pago, com a entrada',x.e+A.tot,x.e+B.tot]];
+  /* guardar o valor da parcela Price, partindo da entrada, ate juntar o preco a vista */
+  const g=Math.round(A.p1*100)/100,m=g>0?simN(P,g):0,dj=A.jur-B.jur;
+  R.innerHTML=`<div class="smf ok fzf"><span>Você vai financiar</span><b>${v(P)}</b><span>${x.n>1?`São ${x.n} parcelas. A primeira em ${simMes(addM(hj,1))} e a última em <u>${simMes(fim)}</u>.`:`Uma parcela só, em <u>${simMes(fim)}</u>.`}</span></div>
+    <table class="fzb"><thead><tr><td></td><th scope="col">Price<small>parcela fixa</small></th><th scope="col">SAC<small>parcela diminui</small></th></tr></thead><tbody>${L.map(([t,a,b],k)=>`<tr${k===2?' class="j"':''}><th scope="row">${t}</th><td>${v(a)}</td><td>${v(b)}</td></tr>`).join('')}</tbody></table>
+    ${dj>=.01?`<div class="gbx">Na SAC você paga <b>${v(dj)}</b> a menos de juros. Mas a 1ª parcela é ${v(B.p1-A.p1)} maior.</div>`:''}
+    <div class="fzc"><h3>Guardar ou financiar?</h3><div><b>Guardando</b><span>${v(g)} por mês, mais a entrada que você já tem: compra à vista em <u>${simMes(addM(hj,m))}</u> (${simT(m)}). Juros: ${v(0)}</span></div><div><b>Financiando</b><span>Pega agora e termina de pagar em <u>${simMes(fim)}</u> (${simT(x.n)}). Juros: ${v(A.jur)} na Price ou ${v(B.jur)} na SAC.</span></div><small>Guardar evita os juros, mas o preço pode subir até lá.</small></div>
+    <div class="gbx fza"><b>É só uma simulação.</b> Não inclui seguro, tarifas, IOF, TR nem IPCA. O CET, que é o custo total do banco, pode ser maior. Peça o CET antes de assinar. Nada aqui entra nas suas contas.</div>`}
 function vResumo(){
   const T=totals(UI.ym),P=totals(addM(UI.ym,-1)),b=+S.cfg.budget||0,inc=+S.cfg.income||0,low=ymLabel(UI.ym).toLowerCase();
   const nothing=!T.txs.length&&!T.bills.length;
@@ -961,8 +1016,9 @@ function vResumo(){
   const F=flow(UI.ym),hasCash=S.inc.length>0||(+S.cfg.opening)||S.places.length>0||S.tx.length>0;
   const lastR=UI.ym<tdm?N0:curM?dnow:0,realV=F.real.map((v,i)=>i<lastR?v:null);
   const nowIdx=curM?dnow-1:UI.ym<tdm?N0-1:-1,saldoHoje=nowIdx>=0?F.real[nowIdx]:null,minProj=Math.min(...F.proj.slice(curM?dnow-1:0));
-  const g6=hasCash?`<section class="card"><h3>Fluxo de caixa do mês</h3><p class="sub">Quanto dinheiro você tem, dia a dia</p><div class="kp3"><div><small>Saldo ${curM?'hoje':'real'}</small><b>${saldoHoje==null?'—':money(saldoHoje)}</b></div><div><small>Previsto no fim</small><b>${money(F.proj[N0-1])}</b></div></div>`+chartBox('c-flow',w=>areaFlow(w,{n:N0,now:nowIdx,real:realV,proj:F.proj,
-    tipAt:i=>`Dia ${i+1}\nSaldo real: ${realV[i]==null?'—':money(realV[i])}\nSaldo previsto: ${money(F.proj[i])}`+(F.inD[i+1]?`\nEntradas: ${money(F.inD[i+1])}`:'')+(F.outD[i+1]?`\nSaídas: ${money(F.outD[i+1])}`:'')}),200)+`<div class="delta" style="margin-top:6px">${nowIdx<N0-1?'Tracejado = previsto com o que falta pagar e receber. ':''}Menor saldo previsto${curM?' de hoje em diante':''}: <b>${money(minProj)}</b></div>`+tbl(['Dia','Saldo real','Saldo previsto'],F.proj.map((v,i)=>[String(i+1),realV[i]==null?'—':money(realV[i]),money(v)]))+(+S.cfg.opening||S.places.length?'':`<p class="hint" style="margin:8px 0 0">Dica: informe o <b>saldo inicial</b> em Ajustes para o saldo refletir o que você realmente tem em conta.</p>`)+'</section>':'';
+  const fxm=v=>money(v).replace(/^−\u00a0/,'−');
+  const g6=hasCash?`<section class="card"><h3>Fluxo de caixa do mês</h3><p class="sub">Quanto dinheiro você tem, dia a dia</p><div class="kp3"><div><small>Saldo ${curM?'hoje':'real'}</small><b class="fxv">${saldoHoje==null?'—':fxm(saldoHoje)}</b></div><div><small>Previsto no fim</small><b class="fxv">${fxm(F.proj[N0-1])}</b></div></div>`+chartBox('c-flow',w=>areaFlow(w,{n:N0,now:nowIdx,real:realV,proj:F.proj,
+    tipAt:i=>`Dia ${i+1}\nSaldo real: ${realV[i]==null?'—':money(realV[i])}\nSaldo previsto: ${money(F.proj[i])}`+(F.inD[i+1]?`\nEntradas: ${money(F.inD[i+1])}`:'')+(F.outD[i+1]?`\nSaídas: ${money(F.outD[i+1])}`:'')}),200)+`<div class="delta" style="margin-top:6px">${nowIdx<N0-1?'Tracejado = previsto com o que falta pagar e receber. ':''}Menor saldo previsto${curM?' de hoje em diante':''}: <b class="fxv">${fxm(minProj)}</b></div>`+tbl(['Dia','Saldo real','Saldo previsto'],F.proj.map((v,i)=>[String(i+1),realV[i]==null?'—':money(realV[i]),money(v)]))+(+S.cfg.opening||S.places.length?'':`<p class="hint" style="margin:8px 0 0">Dica: informe o saldo inicial em Ajustes para o saldo refletir o que você realmente tem em conta.</p>`)+'</section>':'';
   const CR=closeRows(UI.ym),catTop=topCats(T);
   const fc=`<section class="card"><h3>Fechamento de ${esc(ymLabel(UI.ym).toLowerCase())}</h3><p class="sub">Resumo do mês para guardar ou mandar para alguém</p><table class="fc">${CR.rows.map(r=>`<tr class="${r[2]?'tot':''}"><td>${esc(r[0])}</td><td style="${r[2]==='s'?`color:${r[1]<0?'var(--bad)':'var(--ok)'}`:''}">${money(r[1])}</td></tr>`).join('')}</table>${CR.info.map(r=>`<div class="gbx" style="margin:10px 0 0"><b>${r[0]}: ${money(r[1])}</b><br>${r[2][0].toUpperCase()+r[2].slice(1)}</div>`).join('')}${catTop.length?`<div class="lb" style="margin-top:10px">Onde mais gastou</div>`+catTop.map(c=>`<div class="delta" style="margin:4px 0;display:flex;align-items:center;gap:8px;color:var(--ink)">${cico(catOf(c[0]),16)} ${esc(c[0])} — <b>${money(c[1])}</b></div>`).join(''):''}<div class="acts" style="margin-top:12px"><button class="btn" data-act="copyClose">📋 Copiar resumo</button></div></section>`;
   const g5=`<section class="card"><h3>Entrou x saiu</h3><p class="sub">Últimos 6 meses · toque na barra para ver o valor</p>`+(MT.some(m=>m.rec>0||m.total>0)?legend([{n:'Entrou',c:'--gr'},{n:'Saiu',c:'--s1'}])+chartBox('c-io',w=>barsIO(w,ms,MT),200)+tbl(['Mês','Recebido','Gastos','Saldo'],ms.map((m,i)=>[ymLabel(m),money(MT[i].rec),money(MT[i].total),money(MT[i].rec-MT[i].total)])):`<div class="empty" style="padding:10px"><p>Lance o que você recebe (salário, extras…) para comparar com o que gasta.</p><button class="btn" data-act="addInc">Adicionar recebimento</button></div>`)+'</section>';
@@ -1808,7 +1864,7 @@ const ACT={
     closeSheet();toast(`✓ ${p.desc} em ${p.n}x · primeira na fatura de ${ymLabel(p.first).toLowerCase()}`);render()},
   impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!sure2(a))return;impUndo()},
   sgAbre(){sgAbre()},sgTipo(a){sgTipo(a)},sgManda(){sgManda()},
-  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},simAbre(a){simAbre(a.dataset.id)},simK(a){simEsc(a.dataset.v)},simOk(){simOk()},simUsa(a){simUsa(a.dataset.v)},simMil(){simMil()},simDel(a){simDel(a.dataset.id)},apTira(a){apTira(a.dataset.ref)},tema(a){const v=a.dataset.v;document.documentElement.dataset.t=v;ls.set(TK,v);render()},ctOutOk(){ctOutOk()},
+  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},simAbre(a){simAbre(a.dataset.id)},simK(a){simEsc(a.dataset.v)},simOk(){simOk()},simUsa(a){simUsa(a.dataset.v)},simMil(){simMil()},fzAbre(){fzAbre()},fzVai(a){fzVai(a.dataset.v)},fzMil(a){fzMil(a.dataset.v)},fzUn(a){fzUn(a.dataset.v)},simDel(a){simDel(a.dataset.id)},apTira(a){apTira(a.dataset.ref)},tema(a){const v=a.dataset.v;document.documentElement.dataset.t=v;ls.set(TK,v);render()},ctOutOk(){ctOutOk()},
   noPl(){formNoPl()},saveNoPl(){saveNoPl()},formWipe(){formWipe()},wipeBk(){wipeBk()},wipe(){wipe()},zbPick(){$('#zx').click()},zbSave(){zbSave()},zbExp(a){zbExp(a.dataset.k)},zbUndo(a){if(!sure2(a))return;zbUndo()},
   mundo(a){mundo(a.dataset.v)},perfil(a){perfil(a.dataset.v)},
   bz(a){UI.bz=a.dataset.v;render()},addBiz(a){formBiz(a.dataset.k)},editBiz(a){const x=S.biz.find(x=>x.id===a.dataset.id);if(x)formBiz(x.kind,x)},bizPay(a,e){e.stopPropagation();const x=S.biz.find(x=>x.id===a.dataset.id);if(x)bizPay(x)},
