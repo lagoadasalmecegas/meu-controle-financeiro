@@ -173,6 +173,7 @@ main .smc .btn.fzo{display:block;width:100%;min-height:52px;margin-top:10px;font
 .fzb{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:15px;color:var(--ink)}.fzb th,.fzb td{padding:11px 4px;border-bottom:1px solid var(--bd);text-align:right;vertical-align:middle}.fzb thead th{font-size:16px;font-weight:700}.fzb small{display:block;font-size:12px;font-weight:400;color:var(--ink2)}.fzb tbody th{text-align:left;font-weight:400;color:var(--ink2);font-size:14px;line-height:1.3;padding-left:0}.fzb td{font-weight:600}.fzb .j td{color:var(--bad)}
 .fzc{border:1.5px solid var(--gr);border-radius:14px;padding:14px;margin:12px 0;font-size:15px;line-height:1.5}.fzc h3{margin:0 0 8px;font-size:17px}.fzc>div{margin-bottom:10px}.fzc b,.fzc>div>span{display:block}.fzc small{color:var(--ink2);font-size:13.5px}.fza{font-size:14px;line-height:1.5}
 @media(max-width:360px){.fzb{font-size:13px}.fzb tbody th{font-size:12.5px}.fzb th,.fzb td{padding:10px 2px}}@media(max-width:340px){.fzb td{font-size:11.5px;letter-spacing:-.02em}.fzb tbody th{font-size:12px}.fzb .fzv{padding-right:0}}
+.gfa{list-style:none;margin:6px 0 0;padding:0;text-align:left;font-size:16px;font-weight:600;line-height:1.35}.gfa li{display:flex;gap:10px;align-items:center;padding:4px 0}.gfa span{flex:none;width:24px;text-align:center}@media(max-width:799px){.ga:has(.gfa){padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:62px}.ga:has(.gfa) img{width:56px;height:56px;border-radius:15px}.ga:has(.gfa) .gb0{font-size:22px;margin:10px 0 4px}}@media(min-width:800px){.gfa{font-size:19px}}
 .tpb{flex:none;border:0;background:none;border-radius:10px;width:44px;height:46px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;line-height:1;font-weight:600;color:var(--ink2)}.tpb[hidden]{display:none}.tpb svg{width:21px;height:21px;color:var(--ink)}.tpb:hover{background:var(--soft)}
 @media(max-width:700px){.top .st{display:none}}@media(max-width:560px){.top .wrap{gap:6px}.brand img{margin-right:0}}@media(max-width:430px){.top .wrap:has(#btn-hoje:not([hidden])) .brand{display:none}.top .wrap:has(#btn-hoje:not([hidden])) .sync{margin-right:auto}}@media(max-width:380px){.top .brand{display:none}.top .sync{margin-right:auto}}@media(max-width:398px){.mnav button{width:30px}.mnav .ml{min-width:92px}.top .wrap:has(#btn-hoje:not([hidden])) .sync{display:none}.top .wrap:has(#btn-hoje:not([hidden])) #btn-tema{margin-left:auto}}@media(max-width:350px){.top .wrap{padding-left:10px;padding-right:10px;gap:4px}.mnav .ml{font-size:13px}.tpb{width:38px}.hoje{padding:5px 6px}}
 @media(min-width:900px){.top .wrap:has(.wd:not([hidden])) .st{display:none}}
@@ -295,7 +296,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='44'; /* igual ao numero em sw.js */
+const VER='45'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -445,10 +446,13 @@ const erroC=e=>{const c=e.code+' '+e.msg;return e.st===0?'Sem internet agora. Co
 let GT='',gBusy=false,gErr='';
 const quando=t=>{const d=new Date(t),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),h=pad(d.getHours())+':'+pad(d.getMinutes()),x=dayDiff(todayStr(),k);return(x===0?'hoje':x===1?'amanhã':wday(k)+', '+fmtD(k))+', às '+h};
 const guardou=()=>{const n=temN();return n?`<div class="gok"><b>✓ ${n===1?'O seu lançamento está guardado':`Os seus ${n} lançamentos estão guardados`} neste aparelho.</b> `:''};
+/* textos da apresentacao. TESTE e so o numero ESCRITO na tela de entrada; quem conta os dias de verdade e o Supabase (mcf_config.dias_teste) */
+const TESTE=10,PRECO={mes:'R$ 10',ano:'R$ 70',taxa:'R$ 0,99'};
 function gHtml(){
-  const D=CT.dias||7,er=`<p class="ger" id="g-e" role="alert">${esc(gErr)}</p>`,b=(a,t,c='')=>`<button type="button" class="btn ${c}" data-act="${a}" ${gBusy?'disabled':''}>${t}</button>`,mt=CT.test&&!CT.on?'<p class="gn">Modo de teste do dono: só este aparelho está vendo esta tela.</p>':'';
-  if(GT==='fim')return`<h1>${CT.pago?'Seu acesso acabou':`Seu teste grátis de ${D} dias acabou`}</h1><p class="gl">Para continuar usando, escolha um plano:</p>
+  const D=TESTE,er=`<p class="ger" id="g-e" role="alert">${esc(gErr)}</p>`,b=(a,t,c='')=>`<button type="button" class="btn ${c}" data-act="${a}" ${gBusy?'disabled':''}>${t}</button>`,mt=CT.test&&!CT.on?'<p class="gn">Modo de teste do dono: só este aparelho está vendo esta tela.</p>':'';
+  if(GT==='fim')return`<h1>${CT.pago?'Seu acesso acabou':'Seu teste grátis acabou'}</h1><p class="gl">Continue do jeito fácil: fale ou escreva o gasto e o app faz as contas. Sem planilha.</p><p class="gl" style="margin-bottom:0">Para continuar, escolha um plano:</p>
     <a class="btn" href="${PAGAR.mensal}" target="_blank" rel="noopener">Assinar o plano mensal →</a><a class="btn" href="${PAGAR.anual}" target="_blank" rel="noopener">Assinar o plano anual →</a>
+    <p class="gn gpr">Mensal: ${PRECO.mes} por mês. Anual: ${PRECO.ano} por ano. Na hora de pagar, a Cakto soma ${PRECO.taxa} de taxa. Cancele quando quiser.</p>
     <p class="gl" style="margin:14px 0 0;font-size:15px">⚠ Na hora de pagar, use este mesmo e-mail:<br><b>${esc(CT.email||'')}</b><br>É por ele que o app libera o seu acesso.</p>
     ${er}${b('ctTry',gBusy?'Conferindo…':'Já paguei, conferir','sec')}
     <div class="gok" style="margin-top:16px"><b>✓ Nada foi apagado.</b> ${temN()?`${temN()===1?'O seu lançamento continua guardado':`Os seus ${temN()} lançamentos continuam guardados`}${ctIn()&&!falta().length?' na sua conta':' neste aparelho'}. `:''}Assim que o pagamento for confirmado, você continua de onde parou.</div>
@@ -460,10 +464,11 @@ function gHtml(){
     <label>Digite o código<input id="g-c" class="gc" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="••••••"></label>${er}${b('ctOk',gBusy?'Entrando…':'Entrar →')}
     <p class="gn">Não chegou? Espere um minutinho e olhe também a caixa de <b>spam</b> ou lixo eletrônico.</p><div class="g2"><button type="button" class="glk" id="g-r" data-act="ctSend" data-v="1">Mandar outro código</button><button type="button" class="glk" data-act="ctBack">Trocar o e-mail</button></div>${mt}`;
   const o=S.syn?.u&&CT.email;
-  return`<h1>${o?'Entre de novo':'Entre com seu e-mail'}</h1><p class="gl">${o?'Por segurança, o app pede para confirmar que é você.':`São <b>${D} dias grátis</b>. Não pede cartão e não cobra nada.`}</p>
+  return`<h1>${o?'Entre de novo':`Teste grátis por ${D} dias`}</h1><p class="gl">${o?'Por segurança, o app pede para confirmar que é você.':'Não pede cartão e não cobra nada.'}</p>
     ${guardou()?guardou()+(o?'O que já tinha subido continua na sua conta.':`Quando você entrar, ${temN()===1?'ele vai':'eles vão'} para a sua conta. Nada se perde.`)+'</div>':''}
-    <label>Seu e-mail<input id="g-m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nome@email.com" value="${esc(CT.pend?.email||CT.email||'')}"></label>${er}${b('ctSend',gBusy?'Enviando…':'Receber código →')}
-    <p class="gn">Não tem senha. Mandamos um código para o seu e-mail e você digita aqui.</p>
+    <label>Seu e-mail<input id="g-m" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="200" placeholder="nome@email.com" value="${esc(CT.pend?.email||CT.email||'')}"></label>${er}${b('ctSend',gBusy?'Enviando…':o?'Receber código →':`Começar meu teste de ${D} dias →`)}
+    <p class="gn">Não tem senha. Mandamos um código para o seu e-mail e você digita aqui.${o?'':' <b>Já tem conta?</b> Use o mesmo e-mail e continue de onde parou.'}</p>
+    ${o?'':`<p class="gn gpr">Depois do teste, só ${PRECO.mes}/mês, mais ${PRECO.taxa} de taxa. Cancele quando quiser.</p>`}
     <p class="gn">Seus dados ficam guardados na sua conta, na internet. Os outros usuários do app não veem nada seu. <a class="glk" style="display:inline;padding:0" href="privacidade.html">Política de privacidade</a></p>
     ${temN()?'<button type="button" class="glk" data-act="backup">⬇ Baixar uma cópia antes de entrar</button>':''}${mt}`}
 const gQual=()=>!ctOn()?'':!CT.uid||!CT.rt||S.syn?.u!==CT.uid?(CT.pend?.sent&&Date.now()-CT.pend.ts<36e5?'cod':'mail'):CT.ap?'apar':!CT.fim?'wait':nowS()>=CT.fim&&!libre()?'fim':'';
@@ -472,7 +477,7 @@ function gate(f){
   const q=gQual(),el=$('#gate');if(q===GT&&!f)return;const v=GT==='mail'&&q===GT?$('#g-m')?.value:GT==='cod'&&q===GT?$('#g-c')?.value:null;
   if(q!==GT){gErr='';if(q==='fim'||q==='mail'&&GT==='')scrollTo(0,0)}GT=q;
   document.body.classList.toggle('gl',!!q);el.hidden=!q;APP().forEach(x=>x.inert=!!q);
-  el.innerHTML=q?`<div class="gs"><div class="ga"><img src="icon-192.png" alt="" width="104" height="104"><div class="gb0">${GT==='fim'?'Meu Controle Financeiro':CT.email?'Bem-vindo de volta':'Bem-vindo'}</div>${GT==='fim'?'':'<p>Entre para anotar seus gastos e ver quanto dá para gastar hoje.</p>'}<div class="gbr" aria-hidden="true">${[14,22,18,30,26,40,34,52,46,64,58,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="gi"><div class="gf">${gHtml().replace(/\be-mail\b(?![@.\w-]+)/g,'e\u2011mail')}</div></div></div>`:'';
+  el.innerHTML=q?`<div class="gs"><div class="ga"><img src="icon-192.png" alt="" width="104" height="104"><div class="gb0">${GT==='fim'?'Meu Controle Financeiro':CT.email?'Bem-vindo de volta':GT==='mail'?'Seus gastos em ordem, sem complicação':'Bem-vindo'}</div>${GT==='fim'?'':GT==='mail'&&!CT.email?'<ul class="gfa"><li><span aria-hidden="true">🎤</span>Fale o gasto e pronto</li><li><span aria-hidden="true">✍️</span>Ou anote rápido: “mercado 180”</li><li><span aria-hidden="true">✅</span>Sem planilha: o app faz as contas</li></ul>':'<p>Entre para anotar seus gastos e ver quanto dá para gastar hoje.</p>'}<div class="gbr" aria-hidden="true">${[14,22,18,30,26,40,34,52,46,64,58,80].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="gi"><div class="gf">${gHtml().replace(/\be-mail\b(?![@.\w-]+)/g,'e\u2011mail')}</div></div></div>`:'';
   if(v!=null){const i=$(q==='mail'?'#g-m':'#g-c');if(i)i.value=v}gTick();if(!q)drawCharts()}
 function gTick(){const r=$('#g-r');if(!r)return;const s=Math.ceil((60000-(Date.now()-(CT.pend?.ts||0)))/1000);r.disabled=s>0||gBusy;r.textContent=s>0?`Mandar outro código (${s}s)`:'Mandar outro código'}
 setInterval(gTick,1000);
