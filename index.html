@@ -164,6 +164,9 @@ main .smc .btn.smb{display:block;width:100%;min-height:54px;font-size:17px;font-
 .smi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:linear-gradient(160deg,#27d12c,#0b8d15)}.smp{font-size:16px;font-weight:650;margin-bottom:10px}.smg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.smo{border:2px solid var(--bd);background:var(--sf);color:var(--ink);border-radius:14px;padding:10px 4px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:13px;line-height:1.2;font-weight:600;min-width:0}.smo .smi{background:linear-gradient(160deg,#3a3a40,#1b1b1e)}.smo.on{border-color:var(--gr);background:var(--soft)}.smo.on .smi{background:linear-gradient(160deg,#27d12c,#0b8d15)}
 .sms{border:1.5px solid var(--gr);border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.45;color:var(--ink2)}.sms b{display:block;font-size:17px;line-height:1.3;color:var(--ink)}.sms span{display:block;margin-top:4px}.sms:not(:has(b)) span{margin:0}.sms .btn{display:block;width:100%;min-height:50px;font-size:16px;margin:10px 0 6px}
 .smf{border-radius:14px;padding:14px;background:var(--soft);color:var(--ink2);font-size:15px;line-height:1.45;margin-bottom:12px}.smf.ok{background:linear-gradient(135deg,#ffe27a,#f5b400);color:#241a00}.smf b{display:block;font-size:19px;line-height:1.3;overflow-wrap:anywhere}.smf span{display:block;margin-top:6px}.smf small{display:block;margin-top:10px;font-size:13px;color:#3a2b00}
+.smv{margin:-4px 2px 12px;font-size:15px;line-height:1.5;color:var(--ink2)}label .smv{display:block;margin:6px 2px 0}.smv:empty,label .smv:empty{margin:0}.smv b{color:var(--ink)}.smv .er{color:var(--bad)}.smk{border:1.5px solid var(--gr);background:none;color:var(--ink);border-radius:12px;min-height:42px;padding:6px 14px;font:inherit;font-weight:650;margin-left:6px}
+.vop{margin:0 0 14px;padding-left:24px;font-size:16px;line-height:1.45}.vop li{margin-bottom:10px;padding-left:4px}
+.amt::placeholder,#f-amt::placeholder{font-size:16px;font-weight:400;letter-spacing:0;color:var(--ink2);opacity:.85}@media(max-width:380px){.qr input::placeholder{font-size:15px}.qr input{padding-left:12px!important;padding-right:8px!important}.r2 .amt{font-size:20px!important;padding-left:10px;padding-right:8px}}
 .tpb{flex:none;border:0;background:none;border-radius:10px;width:44px;height:46px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;line-height:1;font-weight:600;color:var(--ink2)}.tpb[hidden]{display:none}.tpb svg{width:21px;height:21px;color:var(--ink)}.tpb:hover{background:var(--soft)}
 @media(max-width:700px){.top .st{display:none}}@media(max-width:560px){.top .wrap{gap:6px}.brand img{margin-right:0}}@media(max-width:430px){.top .wrap:has(#btn-hoje:not([hidden])) .brand{display:none}.top .wrap:has(#btn-hoje:not([hidden])) .sync{margin-right:auto}}@media(max-width:380px){.top .brand{display:none}.top .sync{margin-right:auto}}@media(max-width:398px){.mnav button{width:30px}.mnav .ml{min-width:92px}.top .wrap:has(#btn-hoje:not([hidden])) .sync{display:none}.top .wrap:has(#btn-hoje:not([hidden])) #btn-tema{margin-left:auto}}@media(max-width:350px){.top .wrap{padding-left:10px;padding-right:10px;gap:4px}.mnav .ml{font-size:13px}.tpb{width:38px}.hoje{padding:5px 6px}}
 @media(min-width:900px){.top .wrap:has(.wd:not([hidden])) .st{display:none}}
@@ -286,7 +289,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='39'; /* igual ao numero em sw.js */
+const VER='41'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 let UI={ym:todayStr().slice(0,7),tab:'resumo',cat:'',q:'',ut:'',gv:'gastos'};
@@ -684,7 +687,7 @@ function formParc(cardId){
   if(!S.cards.length){formCard();toast('Primeiro cadastre o cartão');return}
   openSheet(`<h2>Compra parcelada no cartão</h2>
   <label>O que comprou?<input id="r-desc" placeholder="Ex.: geladeira" maxlength="60" autocomplete="off"></label>
-  <div class="r2"><label>Valor total (R$)<input class="inp" id="f-amt" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><label>Em quantas vezes?<input id="r-n" type="number" min="1" max="60" inputmode="numeric" placeholder="Ex.: 10"></label></div>
+  <div class="r2"><label>Valor total (R$)<input class="inp" id="f-amt" inputmode="decimal" placeholder="Ex.: 1.200,00" autocomplete="off"></label><label>Em quantas vezes?<input id="r-n" type="number" min="1" max="60" inputmode="numeric" placeholder="Ex.: 10"></label></div>
   <label>Qual cartão?<select id="r-card">${S.cards.map(c=>`<option value="${esc(c.id)}" ${c.id===cardId?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
   <div class="r2"><label>Dia da compra<input type="date" id="f-date" value="${todayStr()}"></label><label>1ª parcela cai em<select id="r-first"></select></label></div>
   <div class="gbx" id="r-prev">Preencha o valor e as parcelas para ver como fica.</div>
@@ -695,7 +698,7 @@ function formParc(cardId){
       e.innerHTML=`<b>${money(p.total)} no total</b><br>${p.n}x de ${money(v1)}${v0!==v1?` (${L.filter(x=>x.v===v0).length===1?'a primeira':'as '+L.filter(x=>x.v===v0).length+' primeiras'} de ${money(v0)}, para dar o total certo)`:''}<br>De ${esc(ymLabel(p.first).toLowerCase())} até ${esc(ymLabel(addM(p.first,p.n-1)).toLowerCase())}.${past?`<br>${past===1?'1 parcela é de fatura que já passou e não vai':past+' parcelas são de faturas que já passaram e não vão'} ser lançada${past>1?'s':''} de novo.`:''}`};
   $('#r-card').addEventListener('change',fill);$('#f-date').addEventListener('change',fill);$('#r-first').addEventListener('change',prev);$('#f-amt').addEventListener('input',prev);$('#r-n').addEventListener('input',prev);fill();
   setTimeout(()=>$('#r-desc')?.focus({preventScroll:true}),60)}
-function readParc(){const total=parseAmt($('#f-amt').value),n=parseInt($('#r-n').value),first=$('#r-first').value;return total>0&&n>=1&&n<=60&&total*100>=n&&first?{cardId:$('#r-card').value,total,n,first,date:$('#f-date').value,desc:$('#r-desc').value.trim()}:null}
+function readParc(){const total=valor($('#f-amt').value),n=parseInt($('#r-n').value),first=$('#r-first').value;return total>0&&n>=1&&n<=60&&total*100>=n&&first?{cardId:$('#r-card').value,total,n,first,date:$('#f-date').value,desc:$('#r-desc').value.trim()}:null}
 function showParc(p){const c=S.cards.find(x=>x.id===p.cardId);
   openSheet(`<h2>${esc(p.desc)}</h2><p class="hint" style="margin-top:0">${money(p.total)} em ${p.n}x no ${esc(c?.name||'cartão')}, comprado em ${fmtD(p.date)}/${p.date.slice(0,4)}.</p>
   <table class="fc">${Array.from({length:p.n},(_,i)=>{const ym=addM(p.first,i),b=S.bills.find(b=>b.pa&&b.pa[p.id]!=null&&b.due.startsWith(ym));return`<tr><td>${i+1}ª · ${esc(ymLabel(ym).toLowerCase())}${b?.paid?' <span class="pill ok">✓ Paga</span>':!b?' <span class="pill">fora do app</span>':''}</td><td>${money(parcVal(p,i))}</td></tr>`}).join('')}</table>
@@ -776,7 +779,7 @@ function formMove(it){
   it=it?{...it,from:live(it.from),to:live(it.to)}:{from:L[0].id,to:L[1].id,amount:'',date:defDate()};
   const sel=(id,label,v)=>`<label>${label}<select id="${id}">${L.map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.name)} (tem ${money(B[p.id])})</option>`).join('')}</select></label>`;
   openSheet(`<h2>${e?'Dinheiro movido':'Mover dinheiro'}</h2>
-  <label>Quanto? (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
+  <label>Quanto? (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="Ex.: 100,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
   ${sel('m-from','De onde sai?',it.from)}${sel('m-to','Para onde vai?',it.to)}
   <label>Data<input type="date" id="f-date" value="${esc(it.date)}"></label>
   <p class="hint">Não conta como gasto nem como recebimento. Só muda o dinheiro de lugar.</p>
@@ -796,7 +799,7 @@ function formPlace(it){
   const e=!!it,g=r2(placeBal(todayStr())['']+(+it?.mv||0)),show=g>0||+it?.mv>0;it=it||{name:'',ini:''};
   openSheet(`<h2>${e?'Editar lugar':'Novo lugar'}</h2>
   <label>Nome do lugar<input id="p-name" maxlength="30" placeholder="Ex.: Nubank, Caixa, Dinheiro na mão" autocomplete="off" value="${esc(it.name)}"></label>
-  <label>Saldo inicial (R$) <small>quanto tem lá agora, ao cadastrar</small><input class="inp" id="p-ini" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${e?amtIn(it.ini):''}"></label>
+  <label>Saldo inicial (R$) <small>quanto tem lá agora, ao cadastrar</small><input class="inp" id="p-ini" inputmode="decimal" placeholder="Ex.: 500,00" autocomplete="off" value="${e?amtIn(it.ini):''}"></label>
   ${show?`<label class="chk"><input type="checkbox" id="p-mv" ${!e||+it.mv>0?'checked':''}> <span>É o mesmo dinheiro que já está no app <small>(${money(g)} sem lugar)</small></span></label><p class="hint">Marcado: é o mesmo dinheiro, só muda de lugar e não conta duas vezes. Desmarcado: é outro dinheiro e soma no total.</p>`:''}
   ${S.places.length>(e?1:0)?`<label class="chk"><input type="checkbox" id="p-main" ${e&&mainPl()===it.id?'checked disabled':''}> <span>Usar este lugar quando eu não escolher</span></label>`:''}
   <p class="hint">Só o nome. Não coloque senha nem número de conta.</p>
@@ -805,7 +808,7 @@ function formPlace(it){
   setTimeout(()=>{if(!e)$('#p-name')?.focus({preventScroll:true})},60)}
 const mvSum=()=>r2(S.places.reduce((t,p)=>t+(+p.mv||0),0));
 function openAdj(){
-  const o=+S.cfg.opening||0,P=S.places.length,mv=mvSum(),ex=r2(openT()-o),inp=(l,sm)=>`<label>${l} <small>${sm}</small><input id="s-o" inputmode="decimal" placeholder="Ex.: 1200,00" value="${amtIn(o||'')}"></label>`;
+  const o=+S.cfg.opening||0,P=S.places.length,mv=mvSum(),ex=r2(openT()-o),inp=(l,sm)=>`<label>${l} <small>${sm}</small><input id="s-o" inputmode="decimal" placeholder="Ex.: 1.200,00" value="${amtIn(o||'')}"></label>`;
   if(!P)return inp('Saldo inicial (R$)','todo o dinheiro que você tinha ao começar a usar o app')+'<p class="hint">Quer separar por banco ou carteira? Use “Onde está meu dinheiro”, mais abaixo. É um ou outro: não coloque o mesmo dinheiro nos dois.</p>';
   if(!o)return'<div class="lb">Saldo inicial</div><div class="gbx">Você separa o dinheiro por lugar, então o saldo inicial fica em cada lugar, em “Onde está meu dinheiro”. Aqui não precisa colocar nada.</div>';
   return inp('Saldo inicial sem lugar (R$)','dinheiro que não está em nenhum lugar cadastrado')+`<div class="gbx">${mv>=o?'✓ Esse dinheiro já foi separado nos seus lugares e <b>não conta duas vezes</b>. Não precisa apagar.':mv>0?`✓ ${money(mv)} já ${mv===1?'foi separado':'foram separados'} nos seus lugares e <b>${mv===1?'não conta':'não contam'} duas vezes</b>.`:'⚠ É o mesmo dinheiro que você colocou nos lugares? <b>Então apague este valor</b>, senão conta duas vezes. Se for outro dinheiro, pode deixar.'}<br>${ex>0?`O app está contando ${money(o)} daqui + ${money(ex)} dos lugares = <b>${money(openT())}</b>.`:`O app está contando <b>${money(openT())}</b> de saldo inicial.`}</div>`}
@@ -836,6 +839,22 @@ function closeText(ym){
 /* ---------- Simular minha meta ----------
    Mora numa gaveta so dela no aparelho (fin_sim), FORA do S: nenhuma conta do app le, nao sobe para a internet e nao vai no backup.
    Nada aqui chama save(), remove(), persist() nem mexe em S. Um item: {id,k,t,c,g,m} = sonho, texto livre, custo, guarda por mes, mes em que simulou */
+/* valor da simulacao. Tres numeros depois do ultimo ponto ou virgula = milhar; um ou dois = centavos. Aceita mil e milhao. Vale para todos os campos de valor (valor()) */
+function simNum(t,mi){if(/^\d+$/.test(t))return+t;const g=/^\d{1,3}([.,]\d{3})+$/;if(g.test(t)&&!/^0/.test(t)&&!(mi&&/^\d+[.,]\d{3}$/.test(t)))return+t.replace(/[.,]/g,'');
+  const m=t.match(/^(.+)[.,](\d{1,3})$/);if(!m||(m[2].length===3&&!mi&&!/^0/.test(t)))return NaN;const i=m[1];return/^\d+$/.test(i)||g.test(i)?+(i.replace(/[.,]/g,'')+'.'+m[2]):NaN}
+function simVal(s){let t=String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/r\$|reais|real/g,' ').replace(/\s+/g,' ').trim().replace(/[.,]$/,'');if(!t)return NaN;
+  const U=[/^([\d.,]+) ?(?:milhoes|milhao|mi)\b/,/^([\d.,]+) ?(?:mil|k)\b/,/^([\d.,]+)/],F=[1e6,1e3,1];let v=0,n=0;
+  for(let i=0;i<3;i++){const m=t.match(U[i]);if(!m)continue;const x=simNum(m[1],i<2);if(!isFinite(x))return NaN;v+=x*F[i];n++;t=t.slice(m[0].length).replace(/^ ?(?:e|de)?\b ?/,'').trim()}
+  return n&&!t?Math.round(v*100)/100:NaN}
+/* le qualquer campo de dinheiro. Aceita saldo negativo */
+const valor=s=>{s=String(s??'').trim();const n=/^[-−]/.test(s),v=simVal(n?s.slice(1):s);return n?-v:v};
+/* "Entendi: R$ 350.000,00" embaixo do campo, enquanto a pessoa digita. Consumo (kWh, m³) nao e dinheiro; a simulacao tem o dela */
+addEventListener('input',e=>{const i=e.target;if(i.inputMode!=='decimal'||i.id==='f-cons'||/^sm-/.test(i.id)||!i.closest('label'))return;
+  let h=i.nextElementSibling;if(!h?.classList.contains('smv')){h=document.createElement('span');h.className='smv';h.setAttribute('aria-live','polite');i.after(h)}
+  const v=valor(i.value);h.innerHTML=!i.value.trim()?'':isFinite(v)?(i.id==='c-vf'&&v>0?'':`Entendi: <b>${money(v)}</b>`):'<b class="er">Não entendi esse valor.</b> Escreva assim: 180,00'});
+/* mostra o valor que o app entendeu, logo abaixo do campo */
+function simVe(id,o){const s=$('#'+id).value.trim(),v=simVal(s),e=$('#'+o);if(!s){e.innerHTML='';return}
+  e.innerHTML=v>0?`Entendi: <b>${money(v)}</b>${id==='sm-c'&&/^\d{1,3}$/.test(s)?` <button type="button" class="smk" data-act="simMil">São ${esc(s)} mil?</button>`:''}`:'<b class="er">Não entendi esse valor.</b> Escreva assim: 350.000 ou 350 mil.'}
 const simK=()=>'fin_sim'+(S.syn?.u?'_'+S.syn.u:'');
 function simL(){const k=simK();if(k!=='fin_sim'&&!ls.get(k)){const a=ls.get('fin_sim');if(a&&ls.set(k,a))ls.del('fin_sim')}
   try{const L=JSON.parse(ls.get(k)||'[]');return Array.isArray(L)?L.filter(x=>x&&SONHO[x.k]&&x.c>0&&x.g>0&&/^\d{4}-\d\d$/.test(x.m)):[]}catch(e){return[]}}
@@ -849,7 +868,7 @@ const simMes=m=>ymLabel(m).toLowerCase().replace(' ',' de '),simN=(c,g)=>Math.ce
   simQ=x=>x.k==='seu'?`“${x.t}”`:SONHO[x.k].n;
 /* a conversa: f = frase principal, s = detalhe, d = dica */
 function simFala(x){const n=simN(x.c,x.g),dv=x.k==='div',v=dv?'Pagando':'Guardando',f=x.k==='seu'?`seu sonho “${x.t}” chega`:SONHO[x.k].f,q=brl(x.g);
-  if(n>1200)return{f:`${v} ${q} por mês, passa de 100 anos.`,s:'Mas dá para chegar mais perto:',d:`para realizar em 10 anos, ${dv?'pague':'guarde'} ${brl(Math.ceil(x.c/120))} por mês.`};
+  if(n>1200)return{n,f:n>12000?`${v} ${q} por mês, passa de 1.000 anos.`:`${v} ${q} por mês, são ${n.toLocaleString('pt-BR')} meses: ${simT(n)}.`,s:'Nesse ritmo fica muito longe.',d:`Para realizar em 10 anos, ${dv?'pague':'guarde'} ${brl(Math.ceil(x.c/120))} por mês.`};
   const fim=addM(x.m,n),hj=todayStr().slice(0,7),r={fim,n,f:`${v} ${q} por mês, ${f} em ${simMes(fim)}.`,s:n===1?'É só 1 mês!':`São ${simT(n)}, começando em ${simMes(addM(x.m,1))}.`,d:''};
   if(fim<=hj)r.s='Esse mês já chegou! Conseguiu? Se não deu, toque em Mudar e simule de novo.';
   else if(n>360)r.d=`Parece longe? Para chegar em 10 anos, ${dv?'pague':'guarde'} ${brl(Math.ceil(x.c/120))} por mês.`;
@@ -868,26 +887,27 @@ function simSug(){const P=simMesReal(),dv=SIM.k==='div',g=dv?'pagar':'guardar';
   if(P.q)return`<span>${P.q==='entra'?`Quando você anotar o que recebe no mês, eu sugiro aqui quanto dá para ${g}.`:`Quando você anotar seus gastos do mês, eu sugiro aqui quanto dá para ${g}.`}</span>`;
   const pq=`${P.est?'Sua renda prevista é':'Entram'} ${brl(P.en)} e, no seu ritmo, devem sair ${brl(P.sai)} até o fim do mês.`;
   if(P.v<1)return`<b>Pelo seu mês, ainda não sobra para ${g}.</b><span>${pq} Você pode simular com o valor que quiser.</span>`;
-  const on=parseAmt($('#sm-v').value)===P.v;return`<b>Pelo seu mês, você consegue ${g} até ${brl(P.v)}.</b><span>${pq}</span><button type="button" class="btn sec" data-act="simUsa" data-v="${P.v}">${on?'✓ Usando':'Usar'} ${brl(P.v)}</button><span>Ou digite outro valor aqui embaixo.</span>`}
+  const on=simVal($('#sm-v').value)===P.v;return`<b>Pelo seu mês, você consegue ${g} até ${brl(P.v)}.</b><span>${pq}</span><button type="button" class="btn sec" data-act="simUsa" data-v="${P.v}">${on?'✓ Usando':'Usar'} ${brl(P.v)}</button><span>Ou digite outro valor aqui embaixo.</span>`}
 let SIM=null;
 function simAbre(id){const L=simL(),x=id?L.find(y=>y.id===id):null;if(!x&&L.length>=10)return toast('Você já tem 10 simulações. Apague uma para fazer outra.');
   SIM=x?{...x}:{id:'',k:'',t:'',c:'',g:'',m:''};const T=[['casa','Casa'],['moto','Moto/Carro'],['viagem','Viagem'],['neg','Meu negócio'],['div','Sair das dívidas'],['res','Reserva']];
   openSheet(`<h2>Simular minha meta</h2><div class="smp">Qual é o seu sonho?</div><div class="smg" id="sm-g">${T.map(([k,n])=>`<button type="button" class="smo" data-act="simK" data-v="${k}" aria-pressed="false">${simIco(k,30)}<span>${n}</span></button>`).join('')}</div>
     <div class="seg2" id="sm-mc" hidden style="margin-bottom:12px"><button type="button" data-act="simK" data-v="moto">Moto</button><button type="button" data-act="simK" data-v="carro">Carro</button></div>
     <label>Ou escreva o seu sonho<input id="sm-t" maxlength="40" autocomplete="off" placeholder="Ex.: festa de 15 anos da minha filha" value="${esc(SIM.t||'')}"></label>
-    <label><span id="sm-q"></span><input id="sm-c" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3.000,00" value="${amtIn(SIM.c)}"></label>
+    <label><span id="sm-q"></span><input id="sm-c" inputmode="decimal" autocomplete="off" placeholder="Ex.: 3.000,00" value="${amtIn(SIM.c)}" aria-describedby="sm-cv"></label><div class="smv" id="sm-cv" aria-live="polite"></div>
     <div class="sms" id="sm-s"></div>
-    <label><span id="sm-p"></span><input id="sm-v" inputmode="decimal" autocomplete="off" placeholder="Ex.: 300,00" value="${amtIn(SIM.g)}"></label>
+    <label><span id="sm-p"></span><input id="sm-v" inputmode="decimal" autocomplete="off" placeholder="Ex.: 300,00" value="${amtIn(SIM.g)}" aria-describedby="sm-vv"></label><div class="smv" id="sm-vv" aria-live="polite"></div>
     <div class="smf" id="sm-f" role="status" aria-live="polite"></div>
     <div class="acts fix"><button type="button" class="btn" data-act="simOk">Salvar simulação</button></div>`);
   $('#sm-t').addEventListener('input',e=>{const t=e.target.value.trim();SIM.t=t;SIM.k=t?'seu':SIM.k==='seu'?'':SIM.k;simPinta()});for(const k of['sm-c','sm-v'])$('#'+k).addEventListener('input',simPinta);simPinta()}
 function simEsc(v){SIM.k=v;SIM.t='';$('#sm-t').value='';simPinta()}
-const simLe=()=>({...SIM,c:parseAmt($('#sm-c').value),g:parseAmt($('#sm-v').value),m:todayStr().slice(0,7)});
-function simPinta(){const x=simLe(),k=x.k,mc=k==='moto'||k==='carro';$$('#sm-g .smo').forEach(b=>{const o=b.dataset.v===k||(mc&&b.dataset.v==='moto');b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
+const simLe=()=>({...SIM,c:simVal($('#sm-c').value),g:simVal($('#sm-v').value),m:todayStr().slice(0,7)});
+function simPinta(){simVe('sm-c','sm-cv');simVe('sm-v','sm-vv');const x=simLe(),k=x.k,mc=k==='moto'||k==='carro';$$('#sm-g .smo').forEach(b=>{const o=b.dataset.v===k||(mc&&b.dataset.v==='moto');b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});
   $('#sm-mc').hidden=!mc;if(mc)$('#sm-g [data-v=moto] .smi').outerHTML=simIco(k,30);$$('#sm-mc button').forEach(b=>b.classList.toggle('on',b.dataset.v===k));$('#sm-q').textContent=(k?SONHO[k].q:'Quanto custa?')+' (R$)';$('#sm-p').textContent=(k==='div'?'Quanto você consegue pagar por mês?':'Quanto você consegue guardar por mês?')+' (R$)';
   const sg=simSug();if($('#sm-s').innerHTML!==sg)$('#sm-s').innerHTML=sg;
   const e=$('#sm-f');if(!k||!(x.c>0)||!(x.g>0)){e.className='smf';e.textContent=!k?'Escolha o sonho, diga quanto custa e quanto dá para guardar. Eu te falo o mês em que ele chega.':!(x.c>0)?(k==='div'?'Agora diga quanto você deve.':'Boa escolha! Agora diga o valor.'):'Falta só dizer quanto por mês.';return}
   const r=simFala(x);e.className='smf ok';e.innerHTML=`<b>${esc(r.f)}</b><span>${esc(r.s)}</span>${r.d?`<span>${esc(r.d)}</span>`:''}<small>${k==='div'?'Conta sem juros. Se a sua dívida tem juros, demora mais. Pergunte quanto fica para quitar.':'Conta simples, sem juros e sem aumento de preço.'} É só simulação: não mexe nos seus gastos, ganhos, contas nem cartões.</small>`}
+function simMil(){const e=$('#sm-c');e.value=e.value.trim()+' mil';simPinta()}
 function simUsa(v){$('#sm-v').value=amtIn(v);simPinta()}
 function simOk(){const x=simLe();if(!x.k)return bad('sm-t','Escolha um sonho ou escreva o seu');if(!(x.c>0))return bad('sm-c',x.k==='div'?'Diga quanto você deve':'Diga quanto custa');if(!(x.g>0))return bad('sm-v','Diga quanto por mês');if(x.c>1e9||x.g>1e9)return bad(x.c>1e9?'sm-c':'sm-v','Esse valor é grande demais. Confira');
   const L=simL(),n={id:x.id||uid(),k:x.k,t:x.k==='seu'?x.t:'',c:x.c,g:x.g,m:x.m},i=L.findIndex(y=>y.id===n.id);i<0?L.unshift(n):L[i]=n;if(!simG(L))return toast('Não deu para salvar neste aparelho. Libere espaço e tente de novo.');
@@ -1035,7 +1055,7 @@ function vEmpresa(){
 function formBiz(k,it){
   const e=!!it,i=(it?.kind||k)==='in';it=it||{kind:k,desc:'',amount:'',date:defDate(),due:'',paid:true};const L=S.people.filter(p=>p.kind===(i?'cli':'for'));
   openSheet(`<h2>${e?'Editar':i?'Vendi':'Gastei no negócio'}</h2>
-  <label>Valor (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
+  <label>Valor (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="Ex.: 250,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
   <label>${i?'O que vendeu?':'Com o que gastou?'}<input id="f-desc" maxlength="60" placeholder="${i?'Ex.: bolo de aniversário':'Ex.: farinha e ovos'}" autocomplete="off" value="${esc(it.desc)}"></label>
   <label>${i?'Cliente':'Fornecedor'} <small>(${i?'só precisa se ficar devendo':'só precisa se ficar devendo'})</small><input id="z-who" list="z-l" maxlength="40" placeholder="Digite o nome" autocomplete="off" value="${esc(bizName(it))}"></label><datalist id="z-l">${L.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist>
   <label class="chk"><input type="checkbox" id="z-paid" ${it.paid?'checked':''}> <span>${i?'Já recebi':'Já paguei'} <small>(desmarque se ${i?'ficou devendo':'ficou para pagar depois'})</small></span></label>
@@ -1050,7 +1070,7 @@ function formPerson(k,p){const e=!!p,o=e?S.biz.filter(x=>x.who===p.id&&!x.paid):
   ${o.length?`<div class="lb">${k==='cli'?'Está devendo':'Você deve'} ${money(sum(o))}</div>${o.map(bizRow).join('')}<div style="height:12px"></div>`:''}
   <div class="acts">${e?`<button class="btn danger" data-act="del" data-k="person" data-id="${esc(p.id)}">Apagar</button>`:''}<button class="btn" data-act="savePerson" data-k="${k}" data-id="${e?esc(p.id):''}">Salvar</button></div>`)}
 function bizPay(x){const i=x.kind==='in';openSheet(`<h2>${i?'Quanto recebeu?':'Quanto pagou?'}</h2><p class="hint" style="margin-top:0">${esc([bizName(x),x.desc].filter(Boolean).join(' · '))} · em aberto ${money(x.amount)}</p>
-  <label>Valor (R$)<input class="amt" id="f-amt" inputmode="decimal" autocomplete="off" value="${amtIn(x.amount)}"></label><p class="hint">Se foi só uma parte, mude o valor. O resto continua em aberto.</p>
+  <label>Valor (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="Ex.: 250,00" autocomplete="off" value="${amtIn(x.amount)}"></label><p class="hint">Se foi só uma parte, mude o valor. O resto continua em aberto.</p>
   <label>Data<input type="date" id="f-date" value="${todayStr()}"></label>
   <div class="acts"><button class="btn" data-act="saveBizPay" data-id="${esc(x.id)}">Confirmar</button></div>`)}
 function bizWho(name,k){name=name.replace(/\s+/g,' ').trim();if(!name)return'';const n=normC(name),p=S.people.find(p=>p.kind===k&&normC(p.name)===n);if(p)return p.id;const id=uid();save('people',{id,ts:Date.now(),name,tel:'',kind:k});return id}
@@ -1089,7 +1109,7 @@ function toConta(o){const q=UI.qf,t=tipoDe(o.desc)||(/internet/i.test(o.cat)?'In
   const e=$('#f-type');e.value=t;e.dispatchEvent(new Event('change'));if(o.amount>0)$('#f-amt').value=amtIn(o.amount);if(o.date)$('#f-due').value=o.date;
   if(o.desc&&normC(o.desc)!==normC(t)&&normC(o.desc)!==normC(utl(t)))$('#f-name').value=o.desc;
   $('#sheet h2').insertAdjacentHTML('afterend','<div class="gbx avc">Confira o tipo da conta e o <b>dia que vence</b>. Se já pagou, marque <b>Já está paga</b>.</div>')}
-const doForm=()=>({amount:parseAmt($('#f-amt').value),desc:$('#f-desc').value.trim(),cat:$('#f-cat .on')?.dataset.v||'',date:$('#f-date').value});
+const doForm=()=>({amount:valor($('#f-amt').value),desc:$('#f-desc').value.trim(),cat:$('#f-cat .on')?.dataset.v||'',date:$('#f-date').value});
 const explica=(b,t)=>`<p class="exp"><b>${b}</b> ${t}</p>`;
 /* ---------- Casa | Negocio e a pergunta da primeira entrada. So tela: nenhuma conta mora aqui.
    Negocio = a tela 'empresa'; as outras abas sao da casa. */
@@ -1257,7 +1277,7 @@ function qkNums(t){
   return out.join(' ').replace(/\b(\d+(?:[.,]\d+)?) mil\b(?: e (\d{1,3})\b(?! ?centavos)|(?: (\d{1,3})\b))?/gi,(m,a,b,c)=>String(Math.round(parseFloat(a.replace(',','.'))*1000)+(+(b||c)||0)))}
 const QM='(?:reais|real|contos?|pilas?|paus?|conto de reis)';
 function qkAmt(t){
-  const val=s=>parseAmt(s),hit=(m,v)=>({v,at:m.index,len:m[0].length});let m;
+  const val=s=>{const v=valor(s);return isFinite(v)?v:parseAmt(s)},hit=(m,v)=>({v,at:m.index,len:m[0].length});let m;
   if(m=t.match(new RegExp('(?:r\\$ ?)?(\\d[\\d.]*) ?'+QM+' e (\\d{1,2})(?: ?centavos)?(?!\\d)','i')))return hit(m,r2(val(m[1])+(+m[2])/100));
   if(m=t.match(/(\d[\d.]*) e (\d{1,2}) ?centavos/i))return hit(m,r2(val(m[1])+(+m[2])/100));
   if(m=t.match(/(\d{1,2}) ?centavos/i))return hit(m,+m[1]/100);
@@ -1282,12 +1302,14 @@ const QW=[['u:Energia',/\b(LUZ|ENERGIA)\b/],['u:Água',/\bCONTA (DE |D )?AGUA\b|
 ['t:Transporte / app',/\b(UBER|TAXI|ONIBUS|PASSAGEM|MOTO ?TAXI|99|ESTACIONAMENTO|PEDAGIO|OFICINA|PNEU|MECANICO)\b/],['t:Saúde / consultas',/\b(MEDICO|DENTISTA|CONSULTA|EXAME)\b/],['t:Beleza / cuidados',/\b(CABELO|UNHAS?|BARBA|BARBEIRO|SALAO|MANICURE)\b/],['t:Vestuário',/\b(ROUPAS?|CAMISAS?|CALCA|SAPATOS?|TENIS|SANDALIA|CHINELO|VESTIDO)\b/],['t:Presentes / doações',/\b(PRESENTES?|DIZIMO|OFERTA|DOACAO)\b/],['t:Lazer',/\b(CINEMA|PRAIA|SHOW|PASSEIO|FESTA|JOGO)\b/],['t:Viagem',/\b(VIAGEM|HOTEL|POUSADA)\b/],['t:Moradia / casa',/\b(CONSTRUCAO|PEDREIRO|MOVEIS|CIMENTO|TINTA|CONSERTO|DIARISTA|FAXINA)\b/]];
 const QI=[['Vendas',/\b(CLIENTES?|VENDI|VENDAS?)\b/],['Extra / bico',/\b(BICO|EXTRA|DIARIA|FREELA\w*|SERVICO)\b/]];
 function qkRead(txt){
-  let t=qkNums(String(txt).replace(/\s+/g,' ').trim());if(!t)return null;
+  let t=qkNums(String(txt).replace(/(\d)mil\b/gi,'$1 mil').replace(/\s+/g,' ').trim());if(!t)return null;
   const U0=upC(t);let par=0,m;
   if(m=t.match(/\b(?:em|de) (\d{1,2}) ?(?:x|vezes|parcelas)\b|\b(\d{1,2}) ?x\b(?! ?\d)/i)){par=+(m[1]||m[2]);t=t.replace(m[0],' ')}
   const D=qkDate(t);if(D.m)t=t.slice(0,D.m.index)+' '+t.slice(D.m.index+D.m[0].length);
   t=t.replace(/\b99 ?(pop|app|t[aá]xi|moto)\b/ig,'Uber');
-  const A=qkAmt(t);if(!A)return{need:'Falta o valor. Exemplo: mercado 180'};if(A.many)return{need:'Achei mais de um valor. Anote um de cada vez.'};if(!(A.v>0))return{need:'Falta o valor. Exemplo: mercado 180'};
+  let A=qkAmt(t);/* 350,000: so quando nao ha outro valor na frase ("carne 1,500 45" segue sendo 45) */
+  if(!A){t=t.replace(/(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?![\d.,]*\d)/g,x=>x.replace(/,/g,''));A=qkAmt(t)}
+  if(!A)return{need:'Falta o valor. Exemplo: mercado 180,00'};if(A.many)return{need:'Achei mais de um valor. Anote um de cada vez.'};if(!(A.v>0))return{need:'Falta o valor. Exemplo: mercado 180,00'};
   const rest=(t.slice(0,A.at)+' '+t.slice(A.at+A.len)).replace(/\s+/g,' ').trim(),U=upC(rest),x={amount:A.v,date:D.d};
   const inV=/\b(RECEBI|RECEBER|GANHEI|ENTROU|CAIU|VENDI|ME PAG(OU|ARAM)|ME DE(U|RAM)|DEVOLVERAM|REEMBOLSO|ESTORNO|DEPOSITARAM)\b/.test(U),outV=/\b(PAGUEI|PAGAR|GASTEI|COMPREI|COMPRAR|ABASTECI|PAGO|DEI|EMPRESTEI)\b/.test(U),inN=/\b(SALARIO|BOLSA FAMILIA|APOSENTADORIA|INSS|AUXILIO|PENSAO|FGTS|VENDAS?|COMISSAO|BICO)\b/.test(U);
   x.inc=inV||(inN&&!outV);
@@ -1370,29 +1392,68 @@ const draftSel=(q,v)=>{const L=$$(q);if(L.some(b=>b.dataset.v===v))L.forEach(b=>
 function qkParc(){const x=qkRead(UI.qn||'');formParc(x.cardId);if(!$('#r-desc'))return;$('#r-desc').value=x.desc||'';$('#f-amt').value=amtIn(x.amount);$('#r-n').value=x.n||1;$('#f-date').value=x.date;$('#f-date').dispatchEvent(new Event('change'));UI.qf=1}
 function qkMove(){const x=qkRead(UI.qn||''),m=qkMv(x);if(S.places.length<2&&!placeBal(todayStr())['']){formPlace();toast('Para mover, cadastre mais um lugar');return}formMove();$('#f-amt').value=amtIn(x.amount);if(m.from)$('#m-from').value=m.from;if(m.to!=='+')$('#m-to').value=m.to;$('#f-date').value=x.date;UI.qf=1}
 function qkBiz(){const x=qkRead(UI.qn||'');formBiz(x.inc?'in':'out');$('#f-amt').value=amtIn(x.amount);$('#f-desc').value=x.desc||'';$('#f-date').value=x.date;UI.qf=1}
-/* ---------- voz: so no aparelho ----------
-   processLocally=true obriga o navegador a transcrever no proprio celular. Se nao houver esse modo, NAO usa o do servidor:
-   mostra como falar pelo microfone do teclado */
-let VO=null;
-const TIPK='Toque no microfone 🎤 do teclado do seu celular e fale. O que você disser aparece aqui.';
+/* ---------- voz ----------
+   1) Se o navegador transcreve dentro do aparelho (processLocally), usa esse modo: a voz nao sai dali.
+   2) Senao, usa a voz do proprio navegador (Google no Chrome, Apple no iPhone), so depois de avisar e a pessoa aceitar (fin_voz).
+   Nos dois casos o app recebe apenas o texto: nunca recebe, guarda ou envia audio. O audio de getUserMedia serve so para o navegador pedir a permissao e e desligado na hora */
+let VO=null,voB=false;const VZK='fin_voz';
 function voSay(t){UI.qtip=t;const e=$('#qtip');if(e){e.textContent=t;e.hidden=!t}}
-function voKey(){voSay(TIPK);const e=$('#qn');e?.focus()}
+const voMic=()=>$('#qmic')?.classList.toggle('on',!!VO);
+function voKey(t){voSay(t);$('#qn')?.focus()}
+const voUA=()=>{const u=navigator.userAgent,ios=/iP(hone|ad|od)/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);return{ios,and:/Android/.test(u),app:navigator.standalone===true||matchMedia('(display-mode:standalone)').matches}};
+const voTec=()=>{const d=voUA();return d.ios||d.and?' Digite aqui, ou toque no microfone 🎤 do teclado do celular e fale.':' É só digitar aqui.'};
+const voSem=()=>voKey('Este navegador não consegue ouvir a sua voz.'+voTec());
+async function voPerm(){try{return(await navigator.permissions.query({name:'microphone'})).state}catch(e){return''}}
+/* bloqueado: o passo a passo de cada aparelho */
+function voNeg(){const d=voUA(),h=`<b>${esc(location.host)}</b>`,
+  P=d.ios?['Abra os <b>Ajustes</b> do iPhone.','Procure o navegador que você usa (<b>Safari</b> ou <b>Chrome</b>). Nos iPhones mais novos, ele fica dentro de <b>Apps</b>.','Toque em <b>Microfone</b> e escolha <b>Permitir</b>.','Volte aqui e toque no microfone de novo.']
+   :d.and?['Abra o <b>Chrome</b> e toque nos <b>três pontinhos</b>, no alto.','Toque em <b>Configurações</b>, depois em <b>Configurações do site</b> e em <b>Microfone</b>.',`Na lista de bloqueados, toque em ${h} e escolha <b>Permitir</b>.`,'Volte aqui e toque no microfone de novo.']
+   :['Clique no ícone que fica <b>ao lado do endereço</b> do site, no alto.','Em <b>Microfone</b>, escolha <b>Permitir</b>.','Atualize a página e toque no microfone de novo.'];
+  voSay('O microfone está bloqueado neste aparelho.'+voTec());
+  openSheet(`<h2>O microfone está bloqueado</h2><p class="hint" style="margin-top:0;font-size:15px">Para anotar falando, é preciso liberar. É rápido:</p><ol class="vop">${P.map(x=>`<li>${x}</li>`).join('')}</ol>${d.and?'<p class="hint">Ainda não funcionou? Nas <b>Configurações do celular</b>, abra <b>Apps</b>, <b>Chrome</b>, <b>Permissões</b>, <b>Microfone</b> e escolha <b>Permitir</b>. Usa outro navegador? Procure o mesmo caminho nele.</p>':''}<p class="hint">Se preferir, é só digitar. O resultado é o mesmo.</p><div class="acts"><button type="button" class="btn" data-act="voDig">Prefiro digitar</button></div>`)}
 async function voice(){
-  if(VO){VO.stop();return}
-  const R=window.SpeechRecognition||window.webkitSpeechRecognition,o={langs:['pt-BR'],processLocally:true};
-  if(!R||!R.available||!('processLocally' in R.prototype)){voKey();return}
-  $('#qn')?.focus();let st='unavailable';try{st=await R.available(o)}catch(e){}
-  if(st==='downloadable'&&R.install){voSay('Preparando a voz em português neste aparelho. É só na primeira vez…');let ok=false;try{ok=await R.install(o)}catch(e){}if(!ok){voKey();return}st='available'}
-  if(st==='downloading'){voSay('A voz ainda está sendo preparada. Enquanto isso, use o microfone 🎤 do teclado.');return}
-  if(st!=='available'){voKey();return}
-  const r=new R();r.lang='pt-BR';r.processLocally=true;r.interimResults=true;r.continuous=false;if(r.processLocally!==true){voKey();return}
-  VO=r;const mic=()=>$('#qmic')?.classList.toggle('on',!!VO);
-  r.onresult=e=>{UI.qn=[...e.results].map(x=>x[0].transcript).join(' ').trim();const i=$('#qn');if(i)i.value=UI.qn;qkShow()};
-  r.onerror=e=>{VO=null;mic();if(e.error==='not-allowed')voSay('O microfone está bloqueado. Libere nas permissões do navegador ou use o 🎤 do teclado.');else if(e.error==='no-speech')voSay('Não ouvi nada. Toque e fale de novo.');else if(e.error!=='aborted')voKey()};
-  r.onend=()=>{VO=null;mic();if(UI.qn){voSay('');$('#qn')?.blur()}};
-  try{$('#qn')?.blur();r.start();voSay('Ouvindo… fale, por exemplo: “mercado cento e oitenta”');mic()}catch(e){VO=null;voKey()}}
+  if(VO){VO.stop();return}if(voB)return;
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){voSem();return}
+  if(voUA().ios&&voUA().app){voKey('No iPhone, o app instalado na tela inicial não consegue ouvir a sua voz. Toque no microfone 🎤 do teclado e fale, ou digite.');return}
+  /* dentro do aparelho, quando existe */
+  if(R.available&&'processLocally' in R.prototype){const o={langs:['pt-BR'],processLocally:true};let st='';voB=true;
+    try{st=await R.available(o)}catch(e){}
+    if(st==='downloadable'&&R.install){voSay('Preparando a voz em português neste aparelho. É só na primeira vez…');let k=false;try{k=await R.install(o)}catch(e){}st=k?'available':''}
+    voB=false;if(st==='available'){voAbre(R,true);return}voSay('')}
+  if(ls.get(VZK)==='1'){voAbre(R,false);return}
+  pergunta('Para anotar falando, o navegador vai pedir para usar o seu microfone. Toque em Permitir. Quem transforma a sua fala em texto é o próprio navegador (Google ou Apple). O app não recebe nem guarda o seu áudio.',
+    ['Continuar',()=>{ls.set(VZK,'1');voAbre(R,false)}],['Prefiro digitar',()=>$('#qn')?.focus()])}
+/* pede a permissao de um jeito que o celular mostra, e so entao ouve. No iPhone a escuta tem de comecar no mesmo toque: o proprio Safari pede */
+async function voAbre(R,loc){
+  if(voUA().ios){voOuve(R,loc);return}
+  voB=true;try{
+    const st=await voPerm();if(st==='denied'){voNeg();return}
+    if(st!=='granted'&&navigator.mediaDevices?.getUserMedia){voSay('Toque em Permitir no aviso do navegador, para liberar o microfone.');
+      try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop())}
+      catch(e){if(e.name==='NotFoundError'||e.name==='OverconstrainedError')voKey('Não achei microfone neste aparelho.'+voTec());
+        else if(e.name==='NotReadableError')voKey('O microfone está sendo usado por outro app. Feche o outro e toque de novo.');
+        else if(e.name!=='NotAllowedError'&&e.name!=='SecurityError')voOuve(R,loc);
+        else if(await voPerm()==='prompt')voSay('O microfone ainda não foi liberado. Toque nele de novo e escolha Permitir, ou é só digitar.');
+        else voNeg();return}}
+  }finally{voB=false}
+  voOuve(R,loc)}
+function voOuve(R,loc){let er=false,ab=false,t0=0;const r=new R();r.lang='pt-BR';if(loc)r.processLocally=true;r.interimResults=true;r.continuous=false;if(loc&&r.processLocally!==true){voSem();return}
+  VO=r;const fim=()=>{clearTimeout(t0);if(VO===r)VO=null;voMic()};
+  r.onstart=()=>{ab=true;clearTimeout(t0);if(VO===r)voSay('Pode falar. Por exemplo: “mercado cento e oitenta”')};
+  r.onresult=e=>{if(VO!==r&&er)return;UI.qn=[...e.results].map(x=>x[0].transcript).join(' ').trim();const i=$('#qn');if(i)i.value=UI.qn;qkShow()};
+  r.onerror=e=>{er=true;fim();const k=e.error;
+    if(k==='not-allowed'){voPerm().then(s=>s==='granted'?voSay('O navegador não abriu o microfone. Toque nele mais uma vez, ou é só digitar.'):voNeg())}
+    else if(k==='no-speech')voSay('Não ouvi nada. Toque no microfone e fale de novo.');
+    else if(k==='network')voKey('Sem internet, o navegador não consegue ouvir.'+voTec());
+    else if(k==='audio-capture')voKey('Não achei microfone neste aparelho.'+voTec());
+    else if(k==='service-not-allowed'&&voUA().ios)voKey('A voz está desligada no iPhone. Ligue em Ajustes, Geral, Teclado, Ativar Ditado. Ou digite aqui.');
+    else if(k==='aborted')voSay('');else voSem()};
+  r.onend=()=>{const x=!er;fim();if(x){if(UI.qn){voSay('');$('#qn')?.blur()}else voSay('Não ouvi nada. Toque no microfone e fale de novo.')}};
+  /* abriu e ficou mudo: nao deixa a pessoa esperando */
+  t0=setTimeout(()=>{if(!ab&&VO===r){er=true;fim();try{r.abort()}catch(e){}voKey('O microfone não abriu.'+voTec())}},voUA().ios?25000:9000);
+  try{$('#qn')?.blur();voSay('Abrindo o microfone…');r.start();voMic()}catch(e){er=true;fim();voSem()}}
 const qkShow=()=>{const e=$('#qout');if(e)e.innerHTML=qkOut()};
-const quickCard=()=>`<section class="card qk"><label for="qn" class="ql">Anotar rápido</label><div class="qr"><input id="qn" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="none" maxlength="120" placeholder="Ex.: mercado 180" value="${esc(UI.qn||'')}"><button id="qmic" class="${VO?'on':''}" data-act="voice" aria-label="Falar o gasto"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div><div id="qtip" class="qh" ${UI.qtip?'':'hidden'}>${esc(UI.qtip||'')}</div><div id="qout" aria-live="polite">${qkOut()}</div></section>`;
+const quickCard=()=>`<section class="card qk"><label for="qn" class="ql">Anotar rápido</label><div class="qr"><input id="qn" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="none" maxlength="120" placeholder="Ex.: mercado 180,00" value="${esc(UI.qn||'')}"><button id="qmic" class="${VO?'on':''}" data-act="voice" aria-label="Falar o gasto"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button></div><div id="qtip" class="qh" ${UI.qtip?'':'hidden'}>${esc(UI.qtip||'')}</div><div id="qout" aria-live="polite">${qkOut()}</div></section>`;
 /* ---------- quanto posso gastar hoje ----------
    sobra do mes = o que entrou (e o que falta entrar) menos tudo que saiu e as contas do mes. Se a meta for mais apertada, vale a meta.
    divide pelos dias que faltam, contando hoje; o que ja gastou hoje desconta so do dia de hoje */
@@ -1403,7 +1464,7 @@ function dayPlan(){
   return{left,days,spent,meta,day,now:r2(day-spent),prev:T.rec+T.prev>0?T.prev:0,est:!(T.rec+T.prev>0)&&!!en&&!meta,late:T.unpaid}}
 function todayCard(){
   if(UI.ym!==todayStr().slice(0,7))return'';const P=dayPlan();
-  if(!P)return`<section class="card td"><div class="tl">Quanto você pode gastar hoje?</div><p class="ts">Anote o que você recebe e o app calcula. Exemplo: “recebi 2000 salário”.</p></section>`;
+  if(!P)return`<section class="card td"><div class="tl">Quanto você pode gastar hoje?</div><p class="ts">Anote o que você recebe e o app calcula. Exemplo: “recebi 2.000,00 salário”.</p></section>`;
   const T=totals(todayStr().slice(0,7)),inc=+S.cfg.income||0,has=T.rec+T.prev>0,sob=r2(P.left+P.spent),bill=r2(T.card+T.util),row=(a,b,c)=>`<div class="${c||''}"><dt>${a}</dt><dd>${b}</dd></div>`,mi=v=>'− '+money(v),rows=[];let base;
   if(P.meta){rows.push(row('Sua meta do mês',money(+S.cfg.budget)));
     base=has||inc?`Conta feita pela <b>sua meta</b>, porque ela é mais apertada que o dinheiro que sobra.`:`Conta feita pela <b>sua meta</b>, porque você ainda não lançou o que recebe.`}
@@ -1580,15 +1641,15 @@ function goalAdj(){const G=S.cfg.goals||{},K=Object.keys(G);return`<section clas
 function formGoal(k){
   const G=S.cfg.goals||{};
   openSheet(`<h2>${k?'Meta de '+esc(k):'Meta por categoria'}</h2>
-  <label>Quanto quer gastar por mês? (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${k?amtIn(G[k]):''}"></label>
+  <label>Quanto quer gastar por mês? (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="Ex.: 600,00" autocomplete="off" value="${k?amtIn(G[k]):''}"></label>
   ${k?'':`<div class="lb">Em qual categoria?</div><div class="cgrid" id="f-cat">${pickList().filter(c=>!G[c[0]]).map(c=>`<button type="button" class="ct" data-act="pickcat" data-v="${esc(c[0])}">${cico(c,26)}<span>${esc(short(c[0]))}</span></button>`).join('')}</div>`}
   <p class="hint">Conta só os gastos lançados no app nessa categoria. Compra no cartão entra pela fatura, então não soma aqui.</p>
   <div class="acts fix">${k?`<button class="btn danger" data-act="del" data-k="goal" data-id="${esc(k)}">Tirar meta</button>`:''}<button class="btn" data-act="saveGoal" data-id="${k?esc(k):''}">Salvar</button></div>`);
   setTimeout(()=>{if(!k)$('#f-amt')?.focus({preventScroll:true})},60)}
 function vAjustes(){
   return contaAdj()+`<section class="card"><h3>Meta e renda do mês</h3><p class="sub">A meta mostra quanto ainda dá para gastar. A renda prevista só é usada quando você ainda não lançou nenhum recebimento no mês.</p>
-  <label>Meta de gastos por mês (R$)<input id="s-b" inputmode="decimal" placeholder="Ex.: 4500,00" value="${amtIn(S.cfg.budget||'')}"></label>
-  <label>Renda prevista por mês (R$) <small>opcional</small><input id="s-i" inputmode="decimal" placeholder="Ex.: 6000,00" value="${amtIn(S.cfg.income||'')}"></label>
+  <label>Meta de gastos por mês (R$)<input id="s-b" inputmode="decimal" placeholder="Ex.: 4.500,00" value="${amtIn(S.cfg.budget||'')}"></label>
+  <label>Renda prevista por mês (R$) <small>opcional</small><input id="s-i" inputmode="decimal" placeholder="Ex.: 6.000,00" value="${amtIn(S.cfg.income||'')}"></label>
   ${openAdj()}</section>
   ${goalAdj()}
 ${ucatAdj()}  ${placeAdj()}
@@ -1654,7 +1715,7 @@ function formTx(it){
   const e=!!it;it=it||{date:defDate(),cat:draft.cat,method:draft.method||'Pix',amount:'',desc:''};
   const descs=[...new Set(S.tx.map(t=>t.desc).filter(Boolean))].slice(-60);
   openSheet(`${seg('tx',e)}<h2>${e?'Editar gasto':'Novo gasto'}</h2>
-  <label>Valor (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
+  <label>Valor (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="Ex.: 180,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
   <label>Com o que gastou?<input id="f-desc" list="dl" placeholder="Ex.: compras do mês, uber, remédio…" autocomplete="off" value="${esc(it.desc)}"></label><datalist id="dl">${descs.map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
   <div class="lb">Categoria</div>${catGrid('pickcat',it.cat,'id="f-cat"')}
   <div id="nc" hidden><label>Nome da nova categoria<input id="f-nc" maxlength="30" placeholder="Ex.: Ração do cachorro" autocomplete="off"></label><button type="button" class="btn sec" style="width:100%;margin:-4px 0 14px" data-act="saveCat">Criar categoria</button></div>
@@ -1673,7 +1734,7 @@ function formBill(kind,it,pre){
   ${isCard?`<label>Cartão<select id="f-card">${S.cards.map(c=>`<option value="${c.id}" ${c.id===sel?'selected':''}>${esc(c.name)} (vence dia ${c.dueDay})</option>`).join('')}<option value="__o" ${sel==='__o'?'selected':''}>➕ Outro cartão / pessoa (digitar)</option></select></label>`:`<label>Tipo de conta<select id="f-type">${Object.keys(UTILS).map(t=>`<option value="${t}" ${t===it.type?'selected':''}>${UTILS[t][0]} ${t==='Outra'?'Outra (digitar o nome)':utl(t)}</option>`).join('')}</select></label>`}
   ${isCard&&!e&&S.cards.length?'<button type="button" class="btn sec" style="width:100%;margin:-2px 0 14px" data-act="addParc">Foi compra parcelada? Lance por aqui</button>':''}
   <label id="l-name" ${showName?'':'hidden'}><span id="t-name">${isCard?'Quem / qual cartão?':nameLbl(it.type)}</span> <small>(ex.: ${isCard?'fatura do vizinho':'conta do vizinho'})</small><input id="f-name" placeholder="Digite o nome" autocomplete="off" value="${esc(it.name||'')}"></label>
-  <div class="r2"><label>Valor (R$)<input class="inp amt" style="font-size:22px" id="f-amt" inputmode="decimal" placeholder="0,00" value="${e?amtIn(it.amount):''}"></label><label>Vencimento<input type="date" id="f-due" value="${it.due}"></label></div>
+  <div class="r2"><label>Valor (R$)<input class="inp amt" style="font-size:22px" id="f-amt" inputmode="decimal" placeholder="Ex.: ${isCard?'350,00':'120,00'}" value="${e?amtIn(it.amount):''}"></label><label>Vencimento<input type="date" id="f-due" value="${it.due}"></label></div>
   ${isCard&&!e?'<div id="f-pi"></div>':isCard&&parcIn(it).length?`<div class="gbx">Nesta fatura: ${parcIn(it).map(q=>`${esc(q.p.desc)} ${q.i+1}/${q.p.n} (${money(q.v)})`).join(' · ')}. Se mudar o valor, digite o total da fatura, já com as parcelas.</div>`:''}
   ${isCard?'':`<label id="l-cons" ${UTILS[it.type][1]?'':'hidden'}>Consumo em <span id="unit">${UTILS[it.type][1]}</span> <small>(opcional — aparece no gráfico)</small><input id="f-cons" inputmode="decimal" value="${numIn(it.cons)}"></label>`}
   <label class="chk"><input type="checkbox" id="f-paid" ${it.paid?'checked':''}> Já está paga</label>
@@ -1690,7 +1751,7 @@ function formInc(it){
   const e=!!it;it=it||{date:defDate(),type:draftInc,desc:'',amount:''};
   const descs=[...new Set(S.inc.map(t=>t.desc).filter(Boolean))].slice(-40);
   openSheet(`${seg('inc',e)}<h2>${e?'Editar recebimento':'Novo recebimento'}</h2>
-  <label>Valor recebido (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="0,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
+  <label>Valor recebido (R$)<input class="amt" id="f-amt" inputmode="decimal" placeholder="Ex.: 2.000,00" autocomplete="off" value="${e?amtIn(it.amount):''}"></label>
   <label>De onde veio?<input id="f-desc" list="dli" placeholder="Ex.: salário, pix da cliente…" autocomplete="off" value="${esc(it.desc)}"></label><datalist id="dli">${descs.map(d=>`<option value="${esc(d)}">`).join('')}</datalist>
   <div class="lb">Tipo</div><div class="chips" id="f-inc">${INC.map(t=>`<button type="button" class="chip ${t===it.type?'on':''}" data-act="pickinc" data-v="${esc(t)}">${esc(t)}</button>`).join('')}</div>
   <label class="chk"><input type="checkbox" id="f-got" ${it.got!==false?'checked':''}> Já recebi <small>(desmarque se ainda vai receber)</small></label>
@@ -1701,7 +1762,7 @@ function formInc(it){
 }
 /* ---------- cartao novo ja com a fatura do mes (opcional). Cria a mesma fatura que o formulario Adicionar fatura cria ---------- */
 const mesNome=m=>ymLabel(m).split(' ')[0].toLowerCase();
-function cardHint(){const e=$('#c-vfh');if(!e)return;const m=todayStr().slice(0,7),d=parseInt($('#c-due').value),v=parseAmt($('#c-vf').value),du=d>=1&&d<=31?clampDay(m,d):'';
+function cardHint(){const e=$('#c-vfh');if(!e)return;const m=todayStr().slice(0,7),d=parseInt($('#c-due').value),v=valor($('#c-vf').value),du=d>=1&&d<=31?clampDay(m,d):'';
   e.innerHTML=v>0?`Já entra como a <b>fatura de ${mesNome(m)}</b>, ${money(v)}${du?`, com vencimento em <b>${fmtD(du)}</b>`:''}. Não precisa lançar de novo.${du&&du<todayStr()?' Esse dia já passou: se já pagou, depois toque em <b>Pagar</b>.':''}`:`Se preencher, já entra como a <b>fatura de ${mesNome(m)}</b>, em Falta pagar. Se deixar vazio, cadastra só o cartão.`}
 /* mesma fatura digitada duas vezes: pergunta antes */
 const fatIgual=(f,amount,ms)=>S.bills.find(b=>b.kind==='card'&&!b.auto&&f(b)&&ms.includes(b.due.slice(0,7))&&Math.abs(b.amount-amount)<.005);
@@ -1735,29 +1796,29 @@ const ACT={
   pickcat(a){$$('#f-cat .ct').forEach(c=>c.classList.toggle('on',c===a));const v=a?.dataset.v;if(AVC[v]&&ASKED.av!==v&&$('#sheet [data-act=saveTx][data-id=""]'))askConta(doForm,()=>{ASKED.av=v})},
   askOk(a){askOk(+a.dataset.i)},qkConta(){const x=qkRead(UI.qn||'');if(!x)return;toConta(x);UI.qf=1},qkMesma(){const x=qkRead(UI.qn||''),b=x&&jaTem(x.type,x.amount,[x.date.slice(0,7)]);qkDone();qkShow();if(b)mesma(b)},
   pickinc(a){$$('#f-inc .chip').forEach(c=>c.classList.toggle('on',c===a))},
-  voice(){voice()},qkSave(){qkSave()},qkDeb(){qkSave(1)},qkCancel(){qkCancel()},qkEdit(){qkEdit()},qkParc(){qkParc()},qkMove(){qkMove()},qkBiz(){qkBiz()},
+  voice(){voice()},voDig(){closeSheet();$('#qn')?.focus()},qkSave(){qkSave()},qkDeb(){qkSave(1)},qkCancel(){qkCancel()},qkEdit(){qkEdit()},qkParc(){qkParc()},qkMove(){qkMove()},qkBiz(){qkBiz()},
   year(a){UI.year=a.dataset.v||'';render()},
   async yearCsv(){const R=yearRows(UI.year).filter(r=>r.has),n=v=>'"'+String(v).replace('.',',')+'"';let dl=null;try{dl=(await window.claude?.use?.('downloads'))||_dlShim}catch(e){dl=_dlShim}
     try{await dl.save({filename:'meu-ano-'+UI.year+'.csv',data:'\ufeff'+['"Mês";"Entrou";"Saiu";"Sobrou"',...R.map(r=>['"'+ymLabel(r.ym)+'"',n(r.rec),n(r.out),n(r.left)].join(';'))].join('\r\n')})}catch(e){if(e?.code!=='declined')toast('Não foi possível baixar')}},
   addParc(a){formParc(a?.dataset?.card||$('#f-card')?.value)},showParc(a){const p=S.parc.find(x=>x.id===a.dataset.id);if(p)showParc(p)},
   saveParc(){
-    if(!$('#r-desc').value.trim())return bad('r-desc','Diga o que comprou');if(!(parseAmt($('#f-amt').value)>0))return bad('f-amt','Informe o valor total');
+    if(!$('#r-desc').value.trim())return bad('r-desc','Diga o que comprou');if(!(valor($('#f-amt').value)>0))return bad('f-amt','Informe o valor total');
     const n=parseInt($('#r-n').value);if(!(n>=1&&n<=60))return bad('r-n','De 1 a 60 vezes');if(!$('#f-date').value)return bad('f-date','Informe o dia da compra');
     const q=readParc();if(!q)return bad('f-amt','Confira o valor');const p={id:uid(),ts:Date.now(),...q};save('parc',p);applyParc(p);
     closeSheet();toast(`✓ ${p.desc} em ${p.n}x · primeira na fatura de ${ymLabel(p.first).toLowerCase()}`);render()},
   impPick(){$('#ex').click()},impSave(){impSave()},impUndo(a){if(!sure2(a))return;impUndo()},
   sgAbre(){sgAbre()},sgTipo(a){sgTipo(a)},sgManda(){sgManda()},
-  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},simAbre(a){simAbre(a.dataset.id)},simK(a){simEsc(a.dataset.v)},simOk(){simOk()},simUsa(a){simUsa(a.dataset.v)},simDel(a){simDel(a.dataset.id)},apTira(a){apTira(a.dataset.ref)},tema(a){const v=a.dataset.v;document.documentElement.dataset.t=v;ls.set(TK,v);render()},ctOutOk(){ctOutOk()},
+  ctSend(a){ctSend(a)},ctOk(){ctOk()},ctTry(){ctTry()},ctBack(){ctBack()},ctOut(){ctOut()},simAbre(a){simAbre(a.dataset.id)},simK(a){simEsc(a.dataset.v)},simOk(){simOk()},simUsa(a){simUsa(a.dataset.v)},simMil(){simMil()},simDel(a){simDel(a.dataset.id)},apTira(a){apTira(a.dataset.ref)},tema(a){const v=a.dataset.v;document.documentElement.dataset.t=v;ls.set(TK,v);render()},ctOutOk(){ctOutOk()},
   noPl(){formNoPl()},saveNoPl(){saveNoPl()},formWipe(){formWipe()},wipeBk(){wipeBk()},wipe(){wipe()},zbPick(){$('#zx').click()},zbSave(){zbSave()},zbExp(a){zbExp(a.dataset.k)},zbUndo(a){if(!sure2(a))return;zbUndo()},
   mundo(a){mundo(a.dataset.v)},perfil(a){perfil(a.dataset.v)},
   bz(a){UI.bz=a.dataset.v;render()},addBiz(a){formBiz(a.dataset.k)},editBiz(a){const x=S.biz.find(x=>x.id===a.dataset.id);if(x)formBiz(x.kind,x)},bizPay(a,e){e.stopPropagation();const x=S.biz.find(x=>x.id===a.dataset.id);if(x)bizPay(x)},
   saveBiz(a){
-    const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');const k=a.dataset.k,paid=$('#z-paid').checked,nm=$('#z-who').value.trim(),date=$('#f-date').value;
+    const amount=valor($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');const k=a.dataset.k,paid=$('#z-paid').checked,nm=$('#z-who').value.trim(),date=$('#f-date').value;
     if(!paid&&!nm)return bad('z-who',k==='in'?'Diga quem ficou devendo':'Diga para quem você deve');if(!date)return bad('f-date','Informe a data');
     const old=a.dataset.id?S.biz.find(x=>x.id===a.dataset.id):null,who=bizWho(nm,k==='in'?'cli':'for');
     save('biz',{id:old?.id||uid(),ts:old?.ts||Date.now(),kind:k,who,desc:$('#f-desc').value.trim()||(k==='in'?'Venda':'Gasto do negócio'),amount,date:old&&paid?old.date:date,due:paid?old?.due||'':$('#z-due').value,paid,paidAt:paid?date:'',...keepF(old)});
     if(paid)UI.ym=date.slice(0,7);UI.bz=paid?'mov':k==='in'?'me':'eu';closeSheet();toast(paid?`✓ ${k==='in'?'Entrou':'Saiu'} ${money(amount)}`:`✓ Anotado: ${nm} ${k==='in'?'te deve':'tem a receber'} ${money(amount)}`);render()},
-  saveBizPay(a){const x=S.biz.find(x=>x.id===a.dataset.id),v=parseAmt($('#f-amt').value),d=$('#f-date').value;if(!x)return;if(!(v>0))return bad('f-amt','Informe o valor');if(v>x.amount+.004)return bad('f-amt','É mais do que está em aberto ('+money(x.amount)+')');if(!d)return bad('f-date','Informe a data');
+  saveBizPay(a){const x=S.biz.find(x=>x.id===a.dataset.id),v=valor($('#f-amt').value),d=$('#f-date').value;if(!x)return;if(!(v>0))return bad('f-amt','Informe o valor');if(v>x.amount+.004)return bad('f-amt','É mais do que está em aberto ('+money(x.amount)+')');if(!d)return bad('f-date','Informe a data');
     const rest=r2(x.amount-v);if(rest>0){save('biz',{...x,amount:rest});save('biz',{...x,id:uid(),ts:Date.now(),amount:v,paid:true,paidAt:d})}else save('biz',{...x,paid:true,paidAt:d});
     closeSheet();toast(`✓ ${x.kind==='in'?'Recebido':'Pago'} ${money(v)}`+(rest>0?` · ainda falta ${money(rest)}`:''));render()},
   addPerson(a){formPerson(a.dataset.k)},editPerson(a){const p=S.people.find(x=>x.id===a.dataset.id);if(p)formPerson(p.kind,p)},
@@ -1774,7 +1835,7 @@ const ACT={
     openSheet(`<h2>${esc(u.name)}</h2><p class="hint" style="margin-top:0">${n?`${n} gasto${n>1?'s':''} nesta categoria. Se apagar, ${n>1?'eles continuam':'ele continua'} no app com esse nome.`:'Nenhum gasto nesta categoria.'} Ela só deixa de aparecer para escolher${S.cfg.goals?.[u.name]?', e a meta dela sai':''}.</p><div class="acts"><button class="btn danger" data-act="del" data-k="ucat" data-id="${esc(u.id)}">Apagar categoria</button></div>`)},
   addMove(){if(S.places.length<2&&!placeBal(todayStr())['']){formPlace();toast('Para mover, cadastre mais um lugar');return}formMove()},editMove(a){const m=S.moves.find(x=>x.id===a.dataset.id);if(m)formMove(m)},
   saveMove(a){
-    const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
+    const amount=valor($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
     const from=$('#m-from').value,to=$('#m-to').value;if(from===to)return bad('m-to','Escolha dois lugares diferentes');
     const date=$('#f-date').value;if(!date)return bad('f-date','Informe a data');
     const old=a.dataset.id?S.moves.find(x=>x.id===a.dataset.id):null,nm=id=>S.places.find(p=>p.id===id)?.name||'',m={id:old?.id||uid(),ts:old?.ts||Date.now(),date,from,to,amount,fromN:nm(from),toN:nm(to)};
@@ -1782,7 +1843,7 @@ const ACT={
     closeSheet();toast('✓ '+mvText(m)+(neg?' · atenção: '+mvName(m,'from')+' ficou negativo':''));render()},
   addGoal(){formGoal()},editGoal(a){formGoal(a.dataset.id)},
   saveGoal(a){
-    const v=parseAmt($('#f-amt').value);if(!(v>0))return bad('f-amt','Informe o valor');
+    const v=valor($('#f-amt').value);if(!(v>0))return bad('f-amt','Informe o valor');
     const k=a.dataset.id||$('#f-cat .on')?.dataset.v;if(!k)return bad('f-cat','Escolha a categoria');
     S.cfg.goals={...S.cfg.goals,[k]:v};saveCfg();closeSheet();toast('✓ Meta de '+short(k)+': '+money(v)+' por mês');render()},
   places(){UI.pl=!UI.pl;render()},addPlace(){formPlace()},editPlace(a){const p=S.places.find(x=>x.id===a.dataset.id);if(p)formPlace(p)},
@@ -1791,7 +1852,7 @@ const ACT={
     if(!name)return bad('p-name','Dê um nome ao lugar');
     if(/\d(?:[\s.\-\/]*\d){4,}/.test(name))return bad('p-name','Use só o nome, sem número de conta');
     if([...S.places.filter(x=>x!==old).map(x=>x.name),NOPL].some(n=>n.toLowerCase()===name.toLowerCase()))return bad('p-name','Já existe um lugar com esse nome');
-    const raw=$('#p-ini').value.trim(),ini=raw?parseAmt(raw):0;if(!isFinite(ini))return bad('p-ini','Confira o valor');
+    const raw=$('#p-ini').value.trim(),ini=raw?valor(raw):0;if(!isFinite(ini))return bad('p-ini','Confira o valor');
     const want=!!$('#p-mv')?.checked,same=old&&ini===+old.ini&&want===(+old.mv>0),g=placeBal(todayStr())['']+(+old?.mv||0);
     const mk=$('#p-main'),mn=!S.places.length||mk?.checked||(old&&mainPl()===old.id),nid=old?.id||uid();if(mn)S.places.filter(p=>p.main&&p.id!==nid).forEach(p=>save('places',{...p,main:false}));
     save('places',{id:nid,...(mn?{main:true}:{}),name,ini,mv:same?+old.mv||0:want?r2(Math.max(0,Math.min(ini,g))):0});
@@ -1809,7 +1870,7 @@ const ACT={
     if(k==='tx')remove('tx',id);else if(k==='inc')remove('inc',id);else if(k==='bill')remove('bills',id);else if(k==='place')remove('places',id);else if(k==='move')remove('moves',id);else if(k==='parc')dropParc(id);else if(k==='biz')remove('biz',id);else if(k==='person'){const n=S.people.find(p=>p.id===id)?.name;S.biz.filter(x=>x.who===id).forEach(x=>save('biz',{...x,whoN:n}));remove('people',id)}else if(k==='ucat'){const n=S.ucats.find(u=>u.id===id)?.name;remove('ucats',id);if(draft.cat===n)draft={...draft,cat:'Supermercado'};if(S.cfg.goals?.[n]){const G={...S.cfg.goals};delete G[n];S.cfg.goals=G;saveCfg()}}else if(k==='goal'){const G={...S.cfg.goals};delete G[id];S.cfg.goals=G;saveCfg()}else{S.bills.filter(b=>b.cardId===id).forEach(b=>remove('bills',b.id));S.parc.filter(p=>p.cardId===id).forEach(p=>remove('parc',p.id));remove('cards',id)}
     closeSheet();toast('✓ Excluído');render()},
   saveTx(a){
-    const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
+    const amount=valor($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
     const date=$('#f-date').value;if(!date)return bad('f-date','Informe a data');
     if(!$('#nc').hidden&&$('#f-nc').value.trim()&&ACT.saveCat()===false)return;
     const cat=$('#f-cat .on')?.dataset.v||'Outros',method=$('#f-met').value;
@@ -1823,7 +1884,7 @@ const ACT={
     fimToque();if(a.dataset.more){formTx();$('#f-date').value=date}else closeSheet();render();
   },
   saveInc(a){
-    const amount=parseAmt($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
+    const amount=valor($('#f-amt').value);if(!(amount>0))return bad('f-amt','Informe o valor');
     const date=$('#f-date').value;if(!date)return bad('f-date','Informe a data');
     const type=$('#f-inc .on')?.dataset.v||'Outros';draftInc=type;
     const old=a.dataset.id?S.inc.find(x=>x.id===a.dataset.id):null,desc=$('#f-desc').value.trim()||type,rep=old?0:Math.max(0,Math.min(11,parseInt($('#f-rep')?.value)||0)),day=+date.slice(8);
@@ -1834,7 +1895,7 @@ const ACT={
     if(a.dataset.more){formInc();$('#f-date').value=date}else closeSheet();render();
   },
   saveBill(a){
-    const kind=a.dataset.kind,isCard=kind==='card',amount=parseAmt($('#f-amt').value);
+    const kind=a.dataset.kind,isCard=kind==='card',amount=valor($('#f-amt').value);
     if(!(amount>0))return bad('f-amt','Informe o valor');const due=$('#f-due').value;if(!due)return bad('f-due','Informe o vencimento');
     const old=a.dataset.id?S.bills.find(x=>x.id===a.dataset.id):null,paid=$('#f-paid').checked;
     const base={kind:isCard?'card':'util',due,amount,paid,paidAt:paid?(old?.paidAt||todayStr()):'',...plVal(old)};
@@ -1852,8 +1913,9 @@ const ACT={
   saveCard(a){
     const name=$('#c-name').value.trim();if(!name)return bad('c-name','Dê um nome ao cartão');
     const dueDay=parseInt($('#c-due').value);if(!(dueDay>=1&&dueDay<=31))return bad('c-due','Dia de vencimento de 1 a 31');
-    const cd=parseInt($('#c-close').value),lim=parseAmt($('#c-lim').value),old=a.dataset.id?S.cards.find(x=>x.id===a.dataset.id):null;
-    const fr=old?'':$('#c-vf').value.trim(),fv=fr?parseAmt(fr):0,fm=todayStr().slice(0,7);if(fr&&!(fv>=0))return bad('c-vf','Confira o valor da fatura ou deixe vazio');
+    if($('#c-lim').value.trim()&&!isFinite(valor($('#c-lim').value)))return bad('c-lim','Confira o limite ou deixe vazio');
+    const cd=parseInt($('#c-close').value),lim=valor($('#c-lim').value),old=a.dataset.id?S.cards.find(x=>x.id===a.dataset.id):null;
+    const fr=old?'':$('#c-vf').value.trim(),fv=fr?valor(fr):0,fm=todayStr().slice(0,7);if(fr&&!(fv>=0))return bad('c-vf','Confira o valor da fatura ou deixe vazio');
     const g=fv>0&&ASKED.ok!=='fat'?fatIgual(b=>!b.cardId,fv,[fm]):null;
     if(g&&ASKED.lig!==g.id)return pergunta(txtFat(g),['É a mesma, não anotar',()=>{ASKED.lig=g.id;ACT.saveCard(a)}],['É outra, anotar',()=>{ASKED.ok='fat';ACT.saveCard(a)}]);
     const cid=old?.id||uid(),used=new Set(S.cards.map(c=>c.col)),col=old?.col||['--s1','--s2','--s3','--s4','--s5','--s6','--s7'].find(c=>!used.has(c))||'--sn';
@@ -1912,7 +1974,7 @@ document.addEventListener('change',async e=>{
     if(d.cfg?.goals){const G={...S.cfg.goals};for(const k in d.cfg.goals)if((isCat(k)||S.ucats.some(u=>u.name===k))&&!G[k]&&+d.cfg.goals[k]>0)G[k]=+d.cfg.goals[k];S.cfg.goals=G}
     if(d.cfg?.biz)S.cfg.biz=true;
     ls.set(PFK,'1');persist();render();toast('✓ Backup restaurado: '+n+(n===1?' item adicionado':' itens adicionados'))}catch(err){toast('Arquivo de backup inválido')}return}
-  if(e.target.id==='s-b'||e.target.id==='s-i'||e.target.id==='s-o'){const v=parseAmt(e.target.value);if(e.target.id==='s-o'&&(isFinite(v)?v:0)<Math.min(+S.cfg.opening||0,mvSum())){toast('Esse dinheiro já está dividido nos lugares. Para mudar, edite o lugar.');e.target.value=amtIn(S.cfg.opening);return}const k={'s-b':'budget','s-i':'income','s-o':'opening'}[e.target.id];S.cfg[k]=k==='opening'?(isFinite(v)?v:0):(v>0?v:0);saveCfg();toast('✓ Salvo');render()}
+  if(e.target.id==='s-b'||e.target.id==='s-i'||e.target.id==='s-o'){const v=valor(e.target.value);if(e.target.value.trim()&&!isFinite(v)){const o=S.cfg[{'s-b':'budget','s-i':'income','s-o':'opening'}[e.target.id]];e.target.value=amtIn(o||'');e.target.dispatchEvent(new Event('input',{bubbles:true}));toast('Não entendi esse valor. Ficou como estava.');return}if(e.target.id==='s-o'&&(isFinite(v)?v:0)<Math.min(+S.cfg.opening||0,mvSum())){toast('Esse dinheiro já está dividido nos lugares. Para mudar, edite o lugar.');e.target.value=amtIn(S.cfg.opening);return}const k={'s-b':'budget','s-i':'income','s-o':'opening'}[e.target.id];S.cfg[k]=k==='opening'?(isFinite(v)?v:0):(v>0?v:0);saveCfg();toast('✓ Salvo');render()}
 });
 
 /* ---------- início ---------- */
