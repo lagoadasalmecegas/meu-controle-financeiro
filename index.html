@@ -266,6 +266,12 @@ textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px so
 /* nada sai da tela em aparelho estreito ou com valor alto */
 .grid2>*,.tile{min-width:0}.grid2{grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}.hero .big{white-space:normal!important}.hero .big[style*='34px']{font-size:min(34px,calc((100vw - 84px)/(var(--n,9)*.54)))!important}.hero .big[style*='30px']{font-size:min(30px,calc((100vw - 84px)/(var(--n,9)*.54)))!important}.hbr>*{min-width:0}
 @media(max-width:400px){.pro .bal b,.pro .kp3 b{font-size:clamp(13px,4.2vw,18px)}.tile .t2,.pro .tile .t2{font-size:min(19px,4.8vw,calc((50vw - 50px)/(var(--n,9)*.56)))}.tile{padding-left:12px;padding-right:10px}.yt{font-size:12px}.pro main .row{gap:8px}.pro main .row .ico{width:30px}.pro .hero .big.lg{font-size:10.2vw}}
+/* computador: tela toda */
+@media(min-width:1000px){.wrap,main,.nav .in{max-width:none}.wrap{padding:0 28px}main{padding:18px 28px}.nav .in{padding:0 100px 0 28px}.fab{right:28px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:6px}.pcc{min-width:0}
+main .pcc .tiles{grid-template-columns:1fr 1fr!important}main .pcc .tiles .t2{font-size:19px}.pcc .td .tv0,.pcc .hero .big{font-size:min(54px,calc((50vw - 100px)/(var(--n,9)*.56)))!important}.pcc .hero .big[style*='px']{font-size:min(34px,calc((50vw - 100px)/(var(--n,9)*.56)))!important}
+.sheet{max-width:760px;padding-left:24px;padding-right:24px}.sheet .cgrid{grid-template-columns:repeat(6,1fr)}#exb main{padding:16px}}
+@media(min-width:1700px){main>.grid2,.pro main>.grid2{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
 
 <main id="view"></main>
@@ -377,7 +383,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='61'; /* igual ao numero em sw.js */
+const VER='62'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 /* ---------- a data escolhida ----------
@@ -2109,6 +2115,20 @@ let lastTotal=null,pendR=false;
 const TK='fin_tema',tema=()=>document.documentElement.dataset.t||'',escuro=()=>tema()?tema()==='e':document.body.classList.contains('pro')||matchMedia('(prefers-color-scheme:dark)').matches;
 const TI={c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M5.500 18.500l1.700-1.700M16.800 7.200l1.700-1.700"/></svg>Claro',e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4 8.200 8.200 0 1 0 20 14.200z"/></svg>Escuro'};
 function pintaTopo(){const v=escuro()?'c':'e',b=$('#btn-tema');if(b.dataset.v!==v){b.dataset.v=v;b.innerHTML=TI[v];b.setAttribute('aria-label',v==='c'?'Mudar para o modo claro':'Mudar para o modo escuro')}$('#btn-sair').hidden=!ctIn()}
+/* ---------- computador (tela a partir de 1000 de largura): os blocos da aba vao para duas colunas e usam a tela toda ----------
+   Em tela menor nao faz nada: celular e tablet em pe continuam exatamente como eram */
+const PCQ=matchMedia('(min-width:1000px)');
+function pcCols(){
+  if(!PCQ.matches||askP())return;const v=$('#view'),K=[...v.children],t=UI.tab,A=[],B=[],fim=[];let lado='A',i=0;
+  const R={gastos:e=>!!e.querySelector('#q'),contas:e=>e.matches('.sot,.kp'),cartoes:e=>e.matches('.cc'),empresa:e=>e.matches('.chips')}[t];
+  for(const e of K){if(e.id==='tb')continue;
+    if(t==='resumo'){if(fim.length||e.matches('.grid2,.mb'))fim.push(e);else(e.matches('.qk,.td,.alert')?A:B).push(e)}
+    else if(t==='ajustes'){if(e.matches('.card'))(i++%2?B:A).push(e);else fim.push(e)}
+    else if(R){if(R(e))lado='B';(lado==='B'?B:A).push(e)}}
+  if(!A.length||!B.length)return;
+  const c=l=>{const d=document.createElement('div');d.className='pcc';d.append(...l);return d},g=document.createElement('div');g.className='pc';
+  (K.find(e=>e.id==='tb')||{after:x=>v.prepend(x)}).after(g);g.append(c(A),c(B))}
+(f=>PCQ.addEventListener?PCQ.addEventListener('change',f):PCQ.addListener(f))(()=>render());
 function render(){
   const a=document.activeElement;if(a&&a.matches?.('#view input,#view select,#view textarea')&&a.id!=='q'){pendR=true;return}
   pendR=false;CH={};const P=askP();document.body.classList.toggle('pro',tema()?tema()==='e':P||UI.tab==='resumo');pintaTopo();document.body.classList.toggle('ask',P);
@@ -2116,7 +2136,7 @@ function render(){
   {const h=UI.dia===todayStr(),t=ymLabel(UI.ym)+` <small>${h?'hoje, ':''}dia ${+UI.dia.slice(8)}</small>`,m=$('#mlabel');if(m._t!==t){m._t=t;m.innerHTML=t}$('#btn-hoje').hidden=h}$('#topo').classList.toggle('hh',!$('#btn-hoje').hidden);
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===UI.tab));
   const keepQ=a&&a.id==='q'?[a.selectionStart,true]:null;
-  $('#view').innerHTML=solta(P?vPerg():trialBar()+(UI.tab==='resumo'?quickCard()+todayCard()+alertsHtml():'')+VIEWS[UI.tab]());drawCharts();
+  $('#view').innerHTML=solta(P?vPerg():trialBar()+(UI.tab==='resumo'?quickCard()+todayCard()+alertsHtml():'')+VIEWS[UI.tab]());pcCols();drawCharts();
   if(keepQ){const q=$('#q');if(q){q.focus();q.setSelectionRange(keepQ[0],keepQ[0])}}
   if(UI.tab==='resumo'){const t=totals(UI.ym).total;if(lastTotal!=null&&t!==lastTotal)$('#bigtotal')?.classList.add('pulse');lastTotal=t}
   calMostra();
