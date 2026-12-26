@@ -320,6 +320,15 @@ main .yt th,main .yt td,main .tv th,main .tv td{font-size:15.5px!important;paddi
 @media(min-width:1000px){.pca{flex-direction:row!important;align-items:center;justify-content:space-between;gap:28px}.pca .exp{font-size:17px!important;margin:0}.pca .bar{flex:0 0 300px}.pca .bar .btn{width:100%}
 .pcf .tqd{display:none}.pcf .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}.pcf .chip.ctp{width:100%;min-height:54px;border-radius:14px;line-height:1.25;white-space:normal;overflow-wrap:normal}
 .pcl .empty{padding:44px 20px}.pcl .empty p{font-size:17px!important}.pcl>.card,.pc>.pcf,.pc>.pca{padding:20px 22px!important}.fab.dis{background:transparent!important;box-shadow:inset 0 0 0 2px var(--bd)!important}.fab.dis::after{color:var(--ink)!important}}
+/* quanto eu tenho em cada banco */
+.plv .sub{margin-bottom:0}.plv .pli{font-size:15px;line-height:1.45;margin:6px 0 0}.pll button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:50px;padding:10px 0;border:0;border-bottom:1px solid var(--gl);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.pll button b::after{content:"›";color:var(--ink2);font-weight:400;margin-left:10px}
+.pls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.pls button{min-height:44px;padding:8px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}.pls button.on{background:var(--gr);border-color:var(--gr);color:#06240a;font-weight:700}
+@media(min-width:1000px){.pc>.plv{padding:20px 22px!important}.plv.plz{display:flex;align-items:center;justify-content:space-between;gap:28px}.plz .acts{flex:0 0 470px;margin:0!important}.plv .pli{font-size:16px}
+.plv .pll{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;border-top:0}.plv .pll>*{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:12px 16px;border:0;border-radius:14px;background:var(--soft);min-height:78px}.plv .pll b{font-size:21px}.plv .pll .pt{box-shadow:inset 0 0 0 2px var(--gr)}.plv>.acts{max-width:620px}}
+/* cadastrou um banco: mostra a lista e pergunta se tem outro */
+.plok .pll{margin:4px 0 18px}.plok .pll div{align-items:center;min-height:50px;font-size:17px}.plok .plq{font-size:18px;font-weight:700;margin:0 0 12px}.plok .plb{display:flex;flex-direction:column;gap:10px}.plok .plb .btn{width:100%;min-height:54px}
+@media(min-width:560px){.plok .plb{flex-direction:row}.plok .plb .btn{flex:1}}
+@media(min-width:1000px){.plv .pll .pt{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-height:64px}.plv .pll .pt b{font-size:26px}}
 </style>
 
 <main id="view"></main>
@@ -431,7 +440,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='64'; /* igual ao numero em sw.js */
+const VER='66'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 /* ---------- a data escolhida ----------
@@ -956,25 +965,30 @@ function formMove(it){
 function placeCut(ym){const t=todayStr();return ym<t.slice(0,7)?ym+'-'+pad(daysIn(ym)):t}
 function placeRows(cut){const B=placeBal(cut),a=S.places.map(p=>({id:p.id,name:p.name,v:B[p.id]}));if(B['']||!a.length)a.push({id:'',name:NOPL,v:B['']});return a}
 function placeCard(){
-  if(!S.places.length)return'';
+  if(!S.places.length)return vazio()||+S.cfg.opening||ls.get('mcf-pln')||UI.ym!==todayStr().slice(0,7)?'':`<section class="card plv plz"><div><h3>Onde está meu dinheiro</h3><p class="pli">Diga quanto você tem hoje em cada banco (Nubank, PicPay, Caixa…) e na carteira. O app tira o que você gasta e soma o que entra.</p></div><div class="acts" style="margin-top:12px"><button class="btn sec" data-act="plNao">Agora não</button><button class="btn" data-act="addPlace">Colocar saldo</button></div></section>`;
   const cut=placeCut(UI.ym),cy=cut.slice(0,7),a=placeRows(cut),tot=r2(a.reduce((t,x)=>t+x.v,0)),E=cashEvents().filter(e=>e.r&&e.d<=cut),ini=r2(openT()+E.filter(e=>e.d<cy).reduce((t,e)=>t+e.v,0)),M=E.filter(e=>e.d>=cy),en=r2(M.reduce((t,e)=>t+Math.max(0,e.v),0)),sa=r2(M.reduce((t,e)=>t+Math.max(0,-e.v),0)),past=cut!==todayStr(),c=v=>v<0?' style="color:var(--bad)"':'';
   const g=a.find(x=>!x.id),nn=g?noPl().length:0;
-  return`<section class="card"><h3>Onde está meu dinheiro</h3><p class="sub">${past?'No fim de '+esc(ymLabel(cy).toLowerCase()):'Hoje'}</p><div class="pll">${a.map(x=>`<div><span>${esc(x.name)}</span><b${c(x.v)}>${money(x.v)}</b></div>`).join('')}<div class="pt"><span>Total${a.length>1?', somando tudo':''}</span><b${c(tot)}>${money(tot)}</b></div></div>${g?`<div class="gbx" style="margin:12px 0 0">${g.v<0?`⚠ <b>${money(-g.v)}</b> saíram sem você dizer de qual lugar.`:`<b>${money(g.v)}</b> estão sem lugar escolhido.`} O total está certo, falta só organizar.${nn?`<button class="btn" style="width:100%;margin-top:10px" data-act="noPl">Dizer de qual lugar é</button>`:''}</div>`:''}<div class="delta" style="margin-top:10px">Tinha no começo do mês ${money(ini)} + entrou ${money(en)} − saiu ${money(sa)} = <b>${money(tot)}</b></div><div class="acts" style="margin-top:12px"><button class="btn sec" data-act="addMove">⇄ Mover dinheiro</button><button class="btn sec" data-act="tab" data-t="ajustes">Cadastrar ou editar lugares</button></div></section>`}
+  return`<section class="card plv"><h3>Onde está meu dinheiro</h3><p class="sub">${past?'No fim de '+esc(ymLabel(cy).toLowerCase()):'Hoje · toque em um lugar para corrigir o valor'}</p><div class="pll">${a.map(x=>x.id&&!past?`<button type="button" data-act="editPlace" data-id="${esc(x.id)}"><span>${esc(x.name)}</span><b${c(x.v)}>${money(x.v)}</b></button>`:`<div><span>${esc(x.name)}</span><b${c(x.v)}>${money(x.v)}</b></div>`).join('')}<div class="pt"><span>Total${a.length>1?', somando tudo':''}</span><b${c(tot)}>${money(tot)}</b></div></div>${g?`<div class="gbx" style="margin:12px 0 0">${g.v<0?`⚠ <b>${money(-g.v)}</b> saíram sem você dizer de qual lugar.`:`<b>${money(g.v)}</b> estão sem lugar escolhido.`} O total está certo, falta só organizar.${nn?`<button class="btn" style="width:100%;margin-top:10px" data-act="noPl">Dizer de qual lugar é</button>`:''}</div>`:''}<div class="delta" style="margin-top:10px">Tinha no começo do mês ${money(ini)} + entrou ${money(en)} − saiu ${money(sa)} = <b>${money(tot)}</b></div><div class="acts" style="margin-top:12px"><button class="btn sec" data-act="addMove">⇄ Mover dinheiro</button><button class="btn sec" data-act="addPlace">+ Outro banco ou carteira</button></div></section>`}
 function placeSel(id,label,x){if(!S.places.length)return'';const cur=placeOf(x||{})?.id||(!x?.id&&!(x&&x.due!==undefined&&!x.paid)?mainPl():''),none=x&&x.due!==undefined&&!x.paid?'Escolher quando pagar':'Não sei agora';return`<label>${label}<select id="${id}">${S.places.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="" ${cur?'':'selected'}>${none}</option></select></label>`}
 const plVal=old=>{const e=$('#f-pl'),v=e?e.value:old?.pl;return v?{pl:v}:{}};
 function askPlace(act,x,title,name){openSheet(`<h2>${title}</h2><p class="hint" style="margin-top:0">${esc(name)} · ${money(x.amount)}</p>${[...S.places,{id:'',name:'Não sei agora'}].map(p=>`<button class="row" data-act="${act}" data-id="${esc(x.id)}" data-pl="${esc(p.id)}"><div class="rt"><b>${esc(p.name)}</b></div><div class="rv">›</div></button>`).join('')}`)}
 function formPlace(it){
   const e=!!it,g=r2(placeBal(todayStr())['']+(+it?.mv||0)),ne=e?+it.mv<0:!S.places.length&&g<0,show=!ne&&(g>0||+it?.mv>0),gx=ne&&e?+it.mv:g;it=it||{name:'',ini:''};
-  openSheet(`<h2>${e?'Editar lugar':'Novo lugar'}</h2>
-  <label>Nome do lugar<input id="p-name" maxlength="30" placeholder="Ex.: Nubank, Caixa, Dinheiro na mão" autocomplete="off" value="${esc(it.name)}"></label>
-  <label>Saldo inicial (R$) <small>quanto tem lá agora, ao cadastrar</small><input class="inp" id="p-ini" inputmode="decimal" placeholder="Ex.: 500,00" autocomplete="off" value="${e?amtIn(it.ini):''}"></label>
-  ${show?`<label class="chk"><input type="checkbox" id="p-mv" ${!e||+it.mv>0?'checked':''}> <span>É o mesmo dinheiro que já está no app <small>(${money(g)} sem lugar)</small></span></label><p class="hint">Marcado: é o mesmo dinheiro, só muda de lugar e não conta duas vezes. Desmarcado: é outro dinheiro e soma no total.</p>`:''}
+  openSheet(`<h2>${e?'Corrigir '+esc(it.name):S.places.length?'Mais um banco ou carteira':'Quanto você tem e onde?'}</h2>
+  ${e?'':`<div class="lb">Toque no banco ou escreva o nome</div><div class="pls">${PLS.filter(n=>!S.places.some(p=>normC(p.name)===normC(n))).map(n=>`<button type="button" data-act="plN" data-v="${n}" aria-pressed="false">${n}</button>`).join('')}</div>`}
+  <label>${e?'Nome':'Nome do banco ou lugar'}<input id="p-name" maxlength="30" placeholder="Ex.: Nubank, Caixa, Dinheiro na mão" autocomplete="off" value="${esc(it.name)}"></label>
+  <label>Quanto tem lá agora? (R$) <small>${e?'o app calcula este valor; se no banco está diferente, corrija':'o valor que aparece hoje no banco'}</small><input class="inp" id="p-ini" inputmode="decimal" placeholder="Ex.: 500,00" autocomplete="off" value="${e?amtIn(placeBal(todayStr())[it.id]):''}"></label>
+  ${e?'<details class="tv"><summary>Mais opções</summary>':''}${show?`<label class="chk"><input type="checkbox" id="p-mv" ${!e||+it.mv>0?'checked':''}> <span>Esse valor já conta o que anotei no app <small>(${money(g)} sem lugar)</small></span></label><p class="hint">Na dúvida, deixe marcado: assim o app não conta o mesmo dinheiro duas vezes. Desmarque só se for outro dinheiro.</p>`:''}
   ${ne?`<label class="chk"><input type="checkbox" id="p-mv" checked> <span>Esse é o valor que eu tenho agora, já sem os gastos que anotei <small>(${money(-gx)})</small></span></label><p class="hint">Marcado: o total fica igual ao que você tem. Desmarcado: o app desconta esses gastos do saldo inicial.</p>`:''}
   ${S.places.length>(e?1:0)?`<label class="chk"><input type="checkbox" id="p-main" ${e&&mainPl()===it.id?'checked disabled':''}> <span>Usar este lugar quando eu não escolher</span></label>`:''}
   <p class="hint">Só o nome. Não coloque senha nem número de conta.</p>
-  ${e?'<p class="hint" >Ao excluir, os lançamentos continuam no app e ficam como “dinheiro sem lugar”, para você escolher outro. O saldo inicial dele deixa de contar, menos a parte que já estava no app.</p>':''}
+  ${e?'<p class="hint" >Ao excluir, os lançamentos continuam no app e ficam como “dinheiro sem lugar”, para você escolher outro. O saldo inicial dele deixa de contar, menos a parte que já estava no app.</p></details>':''}
   <div class="acts">${e?`<button class="btn danger" data-act="del" data-k="place" data-id="${esc(it.id)}">Excluir</button>`:''}<button class="btn" data-act="savePlace" data-id="${e?esc(it.id):''}">Salvar</button></div>`);
-  setTimeout(()=>{if(!e)$('#p-name')?.focus({preventScroll:true})},60)}
+  }
+/* depois de cadastrar: o que ja tem, com o valor de cada um, e a pergunta se tem outro */
+function placeOk(name){const a=placeRows(todayStr()),n=S.places.length,tot=r2(a.reduce((t,x)=>t+x.v,0)),c=v=>v<0?' style="color:var(--bad)"':'';
+  openSheet(`<div class="plok"><h2>✓ ${esc(name)} salvo</h2><div class="pll">${a.map(x=>`<div><span>${esc(x.name)}</span><b${c(x.v)}>${money(x.v)}</b></div>`).join('')}${a.length>1?`<div class="pt"><span>Total, somando tudo</span><b${c(tot)}>${money(tot)}</b></div>`:''}</div><p class="plq">Você tem dinheiro em ${n>1?'mais algum':'outro'} banco${S.places.some(ehMao)?'':' ou na carteira'}?</p><div class="plb"><button class="btn" data-act="addPlace">+ Sim, cadastrar outro</button><button class="btn sec" data-act="close">Não, ${n>1?'são só esses':'é só esse'}</button></div></div>`)}
+const PLS=['Nubank','PicPay','Mercado Pago','Caixa','Banco do Brasil','Itaú','Bradesco','Santander','Inter','Dinheiro na mão'];
 const mvSum=()=>r2(S.places.reduce((t,p)=>t+(+p.mv||0),0));
 function openAdj(){
   const o=+S.cfg.opening||0,P=S.places.length,mv=mvSum(),ex=r2(openT()-o),inp=(l,sm)=>`<label>${l} <small>${sm}</small><input id="s-o" inputmode="decimal" placeholder="Ex.: 1.200,00" value="${amtIn(o||'')}"></label>`;
@@ -1243,7 +1257,7 @@ function vResumo(){
    <button class="tile" data-act="tab" data-t="cartoes"><div class="t1"><i style="background:var(--s1)"></i>Faturas de cartão, no mês</div><div class="t2">${money(T.card)}</div><div class="t3">${T.faturas.length} fatura${T.faturas.length===1?'':'s'}</div></button>
    <button class="tile" data-act="tab" data-t="contas"><div class="t1"><i style="background:var(--s2)"></i>Contas (luz, água…), no mês</div><div class="t2">${money(T.util)}</div><div class="t3">${T.contas.length} conta${T.contas.length===1?'':'s'}</div></button>
    <button class="tile" data-act="tab" data-t="resumo"><div class="t1"><i style="background:var(--s4)"></i>Falta pagar, no mês</div><div class="t2">${money(T.unpaid)}</div><div class="t3">${T.nUnpaid} pendente${T.nUnpaid===1?'':'s'}${T.nUnpaid?', já no total':''}</div></button></div>`;
-  h+=simCard()+placeCard()+bizCard();
+  h+=placeCard()+simCard()+bizCard();
   // vencimentos
   const start=UI.ym+'-01',pend=S.bills.filter(x=>!x.paid&&(x.due.startsWith(UI.ym)||x.due<start)).sort((a,b)=>a.due.localeCompare(b.due)),pAll=pend.length,pv=pend.filter(x=>dayDiff(todayStr(),x.due)>3),vr=x=>{const i=dueInfo(x);return`<div class="row" style="cursor:default"><div class="ico">${billIco(x)}</div><div class="rt"><b>${esc(billName(x))}</b><small><span class="pill ${i.k}">${i.t}</span></small></div><div class="rv">${money(x.amount)}</div><button class="mini" data-act="paid" data-id="${x.id}">Pagar</button></div>`};
   if(pv.length||!pAll)h+=`<section class="card"><h3>Próximos vencimentos</h3><p class="sub">Toque em “Pagar” quando quitar.</p>`+(pv.length?pv.slice(0,3).map(vr).join('')+(pv.length>3?`<details class="tv"><summary>Ver mais ${pv.length-3}</summary>${pv.slice(3).map(vr).join('')}</details>`:''):`<div class="empty" style="padding:10px">${T.bills.length?'✓ Tudo pago neste mês.':'Nenhuma fatura ou conta lançada neste mês.'}</div>`)+'</section>';
@@ -1278,7 +1292,7 @@ function vResumo(){
   const nowIdx=curM?dnow-1:UI.ym<tdm?N0-1:-1,saldoHoje=nowIdx>=0?F.real[nowIdx]:null,minProj=Math.min(...F.proj.slice(curM?dnow-1:0));
   const fxm=v=>money(v).replace(/^−\u00a0/,'−');
   const g6=hasCash?`<section class="card"><h3>Fluxo de caixa do mês</h3><p class="sub">Quanto dinheiro você tem, dia a dia</p><div class="kp3"><div><small>Saldo ${curM?'hoje':'real'}</small><b class="fxv">${saldoHoje==null?'—':fxm(saldoHoje)}</b></div><div><small>Previsto no fim</small><b class="fxv">${fxm(F.proj[N0-1])}</b></div></div>`+chartBox('c-flow',w=>areaFlow(w,{n:N0,now:nowIdx,real:realV,proj:F.proj,
-    tipAt:i=>`Dia ${i+1}\nSaldo real: ${realV[i]==null?'—':money(realV[i])}\nSaldo previsto: ${money(F.proj[i])}`+(F.inD[i+1]?`\nEntradas: ${money(F.inD[i+1])}`:'')+(F.outD[i+1]?`\nSaídas: ${money(F.outD[i+1])}`:'')}),200)+`<div class="delta" style="margin-top:6px">${nowIdx<N0-1?'Tracejado = previsto com o que falta pagar e receber. ':''}Menor saldo previsto${curM?' de hoje em diante':''}: <b class="fxv">${fxm(minProj)}</b></div>`+tbl(['Dia','Saldo real','Saldo previsto'],F.proj.map((v,i)=>[String(i+1),realV[i]==null?'—':money(realV[i]),money(v)]))+(+S.cfg.opening||S.places.length?'':`<p class="hint" style="margin:8px 0 0">Dica: informe o saldo inicial em Ajustes para o saldo refletir o que você realmente tem em conta.</p>`)+'</section>':'';
+    tipAt:i=>`Dia ${i+1}\nSaldo real: ${realV[i]==null?'—':money(realV[i])}\nSaldo previsto: ${money(F.proj[i])}`+(F.inD[i+1]?`\nEntradas: ${money(F.inD[i+1])}`:'')+(F.outD[i+1]?`\nSaídas: ${money(F.outD[i+1])}`:'')}),200)+`<div class="delta" style="margin-top:6px">${nowIdx<N0-1?'Tracejado = previsto com o que falta pagar e receber. ':''}Menor saldo previsto${curM?' de hoje em diante':''}: <b class="fxv">${fxm(minProj)}</b></div>`+tbl(['Dia','Saldo real','Saldo previsto'],F.proj.map((v,i)=>[String(i+1),realV[i]==null?'—':money(realV[i]),money(v)]))+(+S.cfg.opening||S.places.length||!ls.get('mcf-pln')?'':`<p class="hint" style="margin:8px 0 0">Este saldo conta só o que você anotou. Para usar o que você tem de verdade, <a href="#" data-act="addPlace">coloque o saldo dos seus bancos</a>.</p>`)+'</section>':'';
   const CR=closeRows(UI.ym),catTop=topCats(T);
   const fc=`<section class="card"><h3>Fechamento de ${esc(ymLabel(UI.ym).toLowerCase())}</h3><p class="sub">Resumo do mês para guardar ou mandar para alguém</p><table class="fc">${CR.rows.map(r=>`<tr class="${r[2]?'tot':''}"><td>${esc(r[0])}</td><td style="${r[2]==='s'?`color:${r[1]<0?'var(--bad)':'var(--ok)'}`:''}">${money(r[1])}</td></tr>`).join('')}</table>${CR.info.map(r=>`<div class="gbx" style="margin:10px 0 0"><b>${r[0]}: ${money(r[1])}</b><br>${r[2][0].toUpperCase()+r[2].slice(1)}</div>`).join('')}${catTop.length?`<div class="lb" style="margin-top:10px">Onde mais gastou</div>`+catTop.map(c=>`<div class="delta" style="margin:4px 0;display:flex;align-items:center;gap:8px;color:var(--ink)">${cico(catOf(c[0]),16)} ${esc(c[0])} — <b>${money(c[1])}</b></div>`).join(''):''}<div class="acts" style="margin-top:12px"><button class="btn" data-act="copyClose">📋 Copiar resumo</button></div></section>`;
   const g5=`<section class="card"><h3>Entrou x saiu</h3><p class="sub">Últimos 6 meses · toque na barra para ver o valor</p>`+(MT.some(m=>m.rec>0||m.total>0)?legend([{n:'Entrou',c:'--gr'},{n:'Saiu',c:'--s1'}])+chartBox('c-io',w=>barsIO(w,ms,MT),200)+tbl(['Mês','Recebido','Gastos','Saldo'],ms.map((m,i)=>[ymLabel(m),money(MT[i].rec),money(MT[i].total),money(MT[i].rec-MT[i].total)])):`<div class="empty" style="padding:10px"><p>Lance o que você recebe (salário, extras…) para comparar com o que gasta.</p><button class="btn" data-act="addInc">Adicionar recebimento</button></div>`)+'</section>';
@@ -2176,7 +2190,7 @@ function pcCols(){
     cx=(c,l)=>{l=l.filter(Boolean);if(l.length<2&&!c)return l[0];const d=document.createElement('div');d.className='pcc '+c;d.append(...l);return d},
     um=e=>{if(e&&!L.some(x=>x[0]===e))L.push([e,1])},meio=e=>{if(e&&!L.some(x=>x[0]===e))L.push([e,0])},h3=(l,s)=>l.find(e=>(e.querySelector('h3')?.textContent||'').startsWith(s));
   if(t==='resumo'){const g=K.findIndex(e=>e.matches('.grid2')),C=g<0?[]:[...K[g].children],M=K.slice(0,g<0?K.length:g).filter(e=>!e.matches('.qk,.td,.hero,.tiles,.alert')),td=q('.td');
-    um(q('.qk'));if(td){meio(td);meio(cx('',[q('.hero'),q('.tiles')]))}else{um(q('.hero'));um(q('.tiles'))}um(q('.alert'));
+    um(q('.qk'));if(td){meio(td);meio(cx('',[q('.hero'),q('.tiles')]))}else{um(q('.hero'));um(q('.tiles'))}um(q('.alert'));um(q('.plv'));
     const J=[...C,...M];['Para onde foi','Próximos venc','Entrou x saiu','Fluxo de caixa','Saúde fin','Simular'].forEach(s=>meio(h3(J,s)));J.forEach(meio);
     if(g>=0){let m=[];const fecha=()=>{if(m.length)um(cx('pcm',m));m=[]};K.slice(g+1).forEach(e=>{if(e.matches('.mb')){m.push(e);return}fecha();e.matches('.grid2')?[...e.children].forEach(meio):um(e)});fecha()}}
   else if(t==='gastos'){const i=K.findIndex(e=>e.querySelector('#q')||e.id==='q');if(i<0)return;const s=q('.seg2'),x=K.find(e=>e.matches('.exp:not(.tqd)'));
@@ -2434,17 +2448,17 @@ const ACT={
     const v=valor($('#f-amt').value);if(!(v>0))return bad('f-amt','Informe o valor');
     const k=a.dataset.id||$('#f-cat .on')?.dataset.v;if(!k)return bad('f-cat','Escolha a categoria');
     S.cfg.goals={...S.cfg.goals,[k]:v};saveCfg();closeSheet();toast('✓ Meta de '+short(k)+': '+money(v)+' por mês');render()},
-  places(){UI.pl=!UI.pl;render()},addPlace(){formPlace()},editPlace(a){const p=S.places.find(x=>x.id===a.dataset.id);if(p)formPlace(p)},
+  places(){UI.pl=!UI.pl;render()},plNao(){ls.set('mcf-pln','1');toast('Tudo bem. Quando quiser, está em Ajustes, “Onde está meu dinheiro”.');render()},plN(a){$('#p-name').value=a.dataset.v;$$('.pls button').forEach(b=>{const o=b===a;b.classList.toggle('on',o);b.setAttribute('aria-pressed',o)});$('#p-ini').focus({preventScroll:true})},addPlace(){formPlace()},editPlace(a){const p=S.places.find(x=>x.id===a.dataset.id);if(p)formPlace(p)},
   savePlace(a){
     const name=$('#p-name').value.trim(),old=a.dataset.id?S.places.find(x=>x.id===a.dataset.id):null;
     if(!name)return bad('p-name','Dê um nome ao lugar');
     if(/\d(?:[\s.\-\/]*\d){4,}/.test(name))return bad('p-name','Use só o nome, sem número de conta');
     if([...S.places.filter(x=>x!==old).map(x=>x.name),NOPL].some(n=>n.toLowerCase()===name.toLowerCase()))return bad('p-name','Já existe um lugar com esse nome');
-    const raw=$('#p-ini').value.trim(),ini=raw?valor(raw):0;if(!isFinite(ini))return bad('p-ini','Confira o valor');
-    const want=!!$('#p-mv')?.checked,ne=old?+old.mv<0:!S.places.length&&placeBal(todayStr())['']<0,same=old&&ini===+old.ini&&want===(+old.mv>0),g=placeBal(todayStr())['']+(+old?.mv||0);
+    const raw=$('#p-ini').value.trim(),ag=raw?valor(raw):0;if(!isFinite(ag))return bad('p-ini','Confira o valor');if(!raw)return bad('p-ini','Diga quanto tem lá. Se não tem nada, coloque 0');const ini=old?r2((+old.ini||0)+ag-placeBal(todayStr())[old.id]):ag;
+    const want=!!$('#p-mv')?.checked,ne=old?+old.mv<0:!S.places.length&&placeBal(todayStr())['']<0,same=old&&(want===(+old.mv>0)||!$('#p-mv')),g=placeBal(todayStr())['']+(+old?.mv||0);
     const mk=$('#p-main'),mn=!S.places.length||mk?.checked||(old&&mainPl()===old.id),nid=old?.id||uid();if(mn)S.places.filter(p=>p.main&&p.id!==nid).forEach(p=>save('places',{...p,main:false}));
     save('places',{id:nid,...(mn?{main:true}:{}),name,ini,mv:ne?(want?(old?+old.mv:r2(g)):0):same?+old.mv||0:want?r2(Math.max(0,Math.min(ini,g))):0});
-    closeSheet();toast('✓ Lugar salvo');render()},
+    closeSheet();render();if(old)toast(`✓ ${name}: ${money(ag)}`);else{travaT=Date.now();placeOk(name)}},
   more(){UI.more=!UI.more;render()},
   fopen(){UI.fopen=!UI.fopen;render()},
   cat(a){toque('cat',a.dataset.v)},ut(a){toque('ut',a.dataset.v)},cdPaga(a,e){closeSheet();ACT.paid(a,e)},cdNova(a){UI.ut=a.dataset.v;render();formBill('util');UI.tq=1},cdSo(a){UI.ut=a.dataset.v;closeSheet();render();document.querySelector('.sot')?.scrollIntoView({block:'center'})},
