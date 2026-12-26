@@ -316,6 +316,10 @@ main .yt th,main .yt td,main .tv th,main .tv td{font-size:15.5px!important;paddi
 .ak{max-width:520px;padding:28px}.ak p{font-size:19px}
 #exb main{margin:0;padding:16px;zoom:1}
 }
+/* computador: tela de Contas com um botao so */
+@media(min-width:1000px){.pca{flex-direction:row!important;align-items:center;justify-content:space-between;gap:28px}.pca .exp{font-size:17px!important;margin:0}.pca .bar{flex:0 0 300px}.pca .bar .btn{width:100%}
+.pcf .tqd{display:none}.pcf .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px}.pcf .chip.ctp{width:100%;min-height:54px;border-radius:14px;line-height:1.25;white-space:normal;overflow-wrap:normal}
+.pcl .empty{padding:44px 20px}.pcl .empty p{font-size:17px!important}.pcl>.card,.pc>.pcf,.pc>.pca{padding:20px 22px!important}.fab.dis{background:transparent!important;box-shadow:inset 0 0 0 2px var(--bd)!important}.fab.dis::after{color:var(--ink)!important}}
 </style>
 
 <main id="view"></main>
@@ -427,7 +431,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='63'; /* igual ao numero em sw.js */
+const VER='64'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 /* ---------- a data escolhida ----------
@@ -2111,9 +2115,10 @@ function vContas(){
   const cur=all6[5],prev=all6[4],avg=all6.slice(0,5).filter(v=>v>0);
   h+=`<div class="kp"><div><small>${UI.ut?esc(utl(UI.ut)):'Contas'} de ${mesNome(UI.ym)}</small><b>${money(cur)}</b></div><div><small>${UI.ut?esc(utl(UI.ut)):'Contas'} de ${mesNome(addM(UI.ym,-1))}</small><b>${money(prev)}</b></div><div><small>Média (5 meses antes)</small><b>${avg.length?money(avg.reduce((s,v)=>s+v,0)/avg.length):'—'}</b></div></div>`;
   h+=`<section class="card" style="padding:6px 12px">`;
-  h+=a.length?a.map(x=>{const i=dueInfo(x),u=UTILS[x.type]?.[1];return`<div class="row" data-act="editBill" data-id="${x.id}" style="cursor:pointer"><div class="ico">${billIco(x)}</div><div class="rt"><b>${esc(billName(x))}</b><small><span class="pill ${i.k}">${i.t}</span>${x.cons&&u?` ${numIn(x.cons)} ${u}`:''}</small></div><div class="rv">${money(x.amount)}</div>${x.paid?'':`<button class="mini" data-act="paid" data-id="${x.id}">Pagar</button>`}</div>`}).join(''):`<div class="empty"><div class="em">${ic('calendario',52)}</div><p>Nenhuma conta ${UI.ut?'de '+utl(UI.ut).toLowerCase()+' ':''}neste mês.</p><button class="btn" data-act="addUtil">Adicionar conta</button></div>`;
+  h+=a.length?a.map(x=>{const i=dueInfo(x),u=UTILS[x.type]?.[1];return`<div class="row" data-act="editBill" data-id="${x.id}" style="cursor:pointer"><div class="ico">${billIco(x)}</div><div class="rt"><b>${esc(billName(x))}</b><small><span class="pill ${i.k}">${i.t}</span>${x.cons&&u?` ${numIn(x.cons)} ${u}`:''}</small></div><div class="rv">${money(x.amount)}</div>${x.paid?'':`<button class="mini" data-act="paid" data-id="${x.id}">Pagar</button>`}</div>`}).join(''):`<div class="empty"><div class="em">${ic('calendario',52)}</div><p>Nenhuma conta ${UI.ut?'de '+utl(UI.ut).toLowerCase()+' ':''}neste mês.<br>Para anotar, toque em “Adicionar conta”.</p></div>`;
   h+='</section>';
   const sh=UI.ut?[UI.ut]:(topUtil(UI.ym,12).length?topUtil(UI.ym,12):['Energia','Água']);
+  if(!utilSeries(UI.ym,12,sh).data.some(d=>d.rows.some(Boolean)))return h;
   return h+utilCard(UI.ym,12,sh,UI.ut?'Evolução · '+utl(UI.ut):'Contas fixas · 12 meses','c-ut12');
 }
 function ucatAdj(){return S.ucats.length?`  <section class="card"><h3>Categorias que você criou</h3><p class="sub">Toque em uma para apagar. Os gastos antigos não somem.</p>${S.ucats.map(u=>`<button class="row" data-act="editCat" data-id="${esc(u.id)}">${cico(catOf(u.name),24)}<div class="rt"><b>${esc(u.name)}</b></div><div class="rv">›</div></button>`).join('')}</section>\n`:''}
@@ -2166,7 +2171,7 @@ const PCQ=matchMedia('(min-width:1000px)');let pcZ=1;
 function pcEsc(){pcZ=PCQ.matches?Math.max(1,Math.min(1.6,Math.round(innerWidth/15.2)/100)):1;document.documentElement.style.setProperty('--k',pcZ)}
 const PCT={resumo:'Resumo',gastos:'Gastos',cartoes:'Cartões',contas:'Contas',ajustes:'Ajustes',empresa:'Meu negócio'};
 function pcCols(){
-  pcEsc();$('#topo').dataset.p=PCT[UI.tab]||'';if(!PCQ.matches||askP())return;
+  pcEsc();$('#topo').dataset.p=PCT[UI.tab]||'';$('.fab').classList.toggle('dis',UI.tab==='contas');if(!PCQ.matches||askP())return;
   const v=$('#view'),K=[...v.children].filter(e=>e.id!=='tb'),t=UI.tab,L=[],q=s=>K.find(e=>e.matches(s)),
     cx=(c,l)=>{l=l.filter(Boolean);if(l.length<2&&!c)return l[0];const d=document.createElement('div');d.className='pcc '+c;d.append(...l);return d},
     um=e=>{if(e&&!L.some(x=>x[0]===e))L.push([e,1])},meio=e=>{if(e&&!L.some(x=>x[0]===e))L.push([e,0])},h3=(l,s)=>l.find(e=>(e.querySelector('h3')?.textContent||'').startsWith(s));
@@ -2177,7 +2182,8 @@ function pcCols(){
   else if(t==='gastos'){const i=K.findIndex(e=>e.querySelector('#q')||e.id==='q');if(i<0)return;const s=q('.seg2'),x=K.find(e=>e.matches('.exp:not(.tqd)'));
     um(cx('pct',[s,x]));meio(cx('card pcp',K.slice(0,i).filter(e=>e!==s&&e!==x)));meio(cx('pcl',K.slice(i)))}
   else if(t==='contas'){const k=q('.kp'),i=K.indexOf(k),s=q('.sot'),R=K.slice(i+1);if(i<0)return;
-    um(k);meio(cx('card pcp',K.slice(0,i).filter(e=>e!==s)));meio(cx('pcl',[s,...R.slice(0,-1)]));um(R[R.length-1])}
+    const ti=(e,x)=>{const h=document.createElement('h3');h.className='pch';h.textContent=x;e.prepend(h);return e},ev=R.find(e=>e.querySelector('h3')),li=R.find(e=>e!==ev),b=q('.bar'),x=K.find(e=>e.matches('.exp:not(.tqd)'));
+    um(cx('card pca',[x,b]));um(k);meio(ti(cx('card pcp pcf',K.slice(0,i).filter(e=>e!==s&&e!==b&&e!==x)),'Ver por tipo de conta'));if(li)ti(li,'Contas de '+mesNome(UI.ym));meio(cx('pcl',[s,li]));um(ev)}
   else if(t==='cartoes')K.forEach(e=>e.matches('.cc')||(e.matches('.card')&&!(e.querySelector('h3')?.textContent||'').startsWith('Faturas de'))?meio(e):um(e));
   else if(t==='ajustes')K.forEach(e=>e.matches('.card')?meio(e):um(e));
   else if(t==='empresa'){const b=K.filter(e=>e.matches('.bar'));um(b[0]);meio(q('.hero'));meio(cx('',[q('.tiles'),b[1]]));K.forEach(e=>{if(!b.includes(e)&&!e.matches('.hero,.tiles'))um(e)})}
