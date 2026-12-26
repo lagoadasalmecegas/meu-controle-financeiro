@@ -266,12 +266,56 @@ textarea{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1px so
 /* nada sai da tela em aparelho estreito ou com valor alto */
 .grid2>*,.tile{min-width:0}.grid2{grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}.hero .big{white-space:normal!important}.hero .big[style*='34px']{font-size:min(34px,calc((100vw - 84px)/(var(--n,9)*.54)))!important}.hero .big[style*='30px']{font-size:min(30px,calc((100vw - 84px)/(var(--n,9)*.54)))!important}.hbr>*{min-width:0}
 @media(max-width:400px){.pro .bal b,.pro .kp3 b{font-size:clamp(13px,4.2vw,18px)}.tile .t2,.pro .tile .t2{font-size:min(19px,4.8vw,calc((50vw - 50px)/(var(--n,9)*.56)))}.tile{padding-left:12px;padding-right:10px}.yt{font-size:12px}.pro main .row{gap:8px}.pro main .row .ico{width:30px}.pro .hero .big.lg{font-size:10.2vw}}
-/* computador: tela toda */
-@media(min-width:1000px){.wrap,main,.nav .in{max-width:none}.wrap{padding:0 28px}main{padding:18px 28px}.nav .in{padding:0 100px 0 28px}.fab{right:28px}
-.pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:6px}.pcc{min-width:0}
-main .pcc .tiles{grid-template-columns:1fr 1fr!important}main .pcc .tiles .t2{font-size:19px}.pcc .td .tv0,.pcc .hero .big{font-size:min(54px,calc((50vw - 100px)/(var(--n,9)*.56)))!important}.pcc .hero .big[style*='px']{font-size:min(34px,calc((50vw - 100px)/(var(--n,9)*.56)))!important}
-.sheet{max-width:760px;padding-left:24px;padding-right:24px}.sheet .cgrid{grid-template-columns:repeat(6,1fr)}#exb main{padding:16px}}
-@media(min-width:1700px){main>.grid2,.pro main>.grid2{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+/* ---------- computador ---------- */
+@media(min-width:1000px){
+body{padding-bottom:0}
+main,.top,.nav,.fab,.sheet,.ak{zoom:var(--k,1)}
+/* menu na lateral */
+.nav{top:0;bottom:0;left:0;right:auto;width:240px;border-top:0;border-right:1px solid var(--bd);padding:0;overflow-y:auto}
+.nav::before{content:"Meu controle";display:block;height:76px;line-height:76px;padding-left:70px;font-size:20px;font-weight:750;color:var(--ink);background:url(icon-192.png) 18px 50%/42px 42px no-repeat}
+.nav .in{max-width:none;margin:76px 0 0;padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.nav button{flex-direction:row;justify-content:flex-start;gap:14px;padding:11px 14px;border-radius:14px;font-size:17.5px;font-weight:600;min-height:56px;color:var(--ink)}
+.nav button img{width:34px;height:34px}.nav button:hover{background:var(--soft)}.nav button.on{background:var(--soft);color:var(--ink);box-shadow:inset 4px 0 0 var(--gr)}.nav button.on::after{display:none}
+.fab{left:16px;right:auto;top:82px;bottom:auto;width:208px;height:54px;border-radius:14px;background:var(--gr)!important;display:flex;align-items:center;justify-content:center}.fab img{display:none}
+.fab::after{content:"+ Novo lançamento";font-size:17px;font-weight:700;color:#fff}.pro .fab::after{color:#04210a}
+/* topo */
+.top{margin-left:240px}.top .wrap{max-width:none;padding:0 32px;min-height:75px;gap:14px}.top .brand{display:none}
+#topo::before{content:attr(data-p);font-size:28px;font-weight:750;letter-spacing:-.01em;margin-right:auto}
+.top .sync{font-size:15px;margin-right:4px!important}.tpb{font-size:13px}.hoje{font-size:15px;padding:10px 14px}#topo .mnav .ml{min-width:150px;font-size:17px}#topo .mnav .ml small{font-size:13.5px}#topo .mnav button{width:44px;height:44px;font-size:24px}
+/* linhas alinhadas */
+main{max-width:none;margin:0 0 0 240px;padding:22px 32px 60px;font-size:16.5px}
+.pc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}.pc>*{margin:0!important;min-width:0}.pc>.pf{grid-column:1/-1}
+.pcc{display:flex;flex-direction:column;gap:16px}.pcc>*{margin:0!important}.pcc>.hero,.pcl>#list,.pcl>.card,.pcl>#list>.card:last-child{flex:1 1 auto}.pcl>#list{display:flex;flex-direction:column;gap:16px}.pcl>#list>*{margin:0!important}
+.pct{flex-direction:row;align-items:center;gap:24px}.pct .seg2{flex:0 0 400px}
+.pcc .tiles{grid-template-columns:1fr 1fr;gap:16px}.pc>.tiles{grid-template-columns:repeat(4,1fr);gap:16px}
+.card{padding:22px 24px;border-radius:20px}.pc>.card:not(.hero):not(.td):not(.qk):not(.pcp){display:flex;flex-direction:column}
+.tb{padding:12px 24px;margin-bottom:20px}.tb b{font-size:17px}.tb small{font-size:15.5px}
+/* letras */
+.card h3{font-size:20px;line-height:1.3}main .sub,main .hint,main .exp,main .card p{font-size:15.5px;line-height:1.5}
+.td .tl,.hero .lbl{font-size:18px}.td .tv0,.hero .big{font-size:min(60px,calc((50vw / var(--k,1) - 180px)/(var(--n,9)*.56)))!important}.hero .big[style*='px']{font-size:min(44px,calc((50vw / var(--k,1) - 180px)/(var(--n,9)*.56)))!important}
+.td .ts{font-size:16px}.tc>div{padding:11px 0;font-size:17px}.tc small{font-size:14.5px}.hero .delta{font-size:16px}
+.tile{padding:18px 20px!important;border-radius:18px}.tile .t1{font-size:15.5px}.pro .tile .t2,.tile .t2{font-size:min(26px,calc((25vw / var(--k,1) - 130px)/(var(--n,9)*.56)))}.tile .t3{font-size:15px}
+.kp{gap:16px}.kp>div{padding:18px 20px;border-radius:18px}.kp small{font-size:15.5px}.kp b{font-size:26px}
+.row{padding:14px 0}.rt b{font-size:17.5px}.rt small{font-size:15px}.rv{font-size:18px}.mini{font-size:16px;padding:10px 16px}
+.pill,.chip{font-size:15.5px}.chip{min-height:46px;padding:9px 16px}.ctp small{font-size:14.5px}.chips{gap:10px}
+.btn{font-size:17px;min-height:52px}.btn.xl{min-height:58px;font-size:18.5px}.mb{font-size:17px;min-height:58px}
+main .seg2 button{font-size:17.5px;min-height:52px}
+label,.lb{font-size:16.5px}input,select,textarea{font-size:18px!important;min-height:54px}input[type=checkbox],input[type=radio]{min-height:0}
+main .cgrid{gap:12px}.ct{padding:14px 6px}main .ct,main .ct span{font-size:14.5px}main .ct{padding-left:2px;padding-right:2px}.hero small,.hero .bal *:not(b){font-size:15px}.hero>div:first-child,.hero .lbl{font-size:17px!important}.hbn,.hbv{font-size:16.5px}.qk .btn{font-size:16px}main .day,main .dh{font-size:14.5px}
+.qk .ql{font-size:20px}.qk #qn{font-size:21px!important;min-height:64px}.qk #qmic{width:64px;height:64px}.qns,.qh{font-size:16px}.qo{font-size:16.5px;max-width:760px}
+.hbr{font-size:16.5px}
+main .card h3,main .card.smc h3{font-size:20.5px!important;margin-bottom:4px}main .card .sub,main .card .hint{font-size:16px!important;line-height:1.5}main details summary{font-size:16px;padding:6px 0}main .card li,.tv{font-size:15.5px}
+.pc>.card>.btn:last-child,.pc>.card>.bar:last-child{margin-top:auto!important}.pc>.card>.btn,.pc>.card>.bar{align-self:stretch}
+.pcm{flex-direction:row}.pcm>.mb{flex:1}.pcp>.hero{flex:0 0 auto!important;padding:18px 20px}
+main .chart>svg{width:100%!important;height:auto!important;display:block}.pcp .hero .big[style*='px']{font-size:min(40px,calc((50vw / var(--k,1) - 240px)/(var(--n,9)*.6)))!important}
+main .card small,main .card .delta,main .card .delta b,main .leg,main .leg span,main .leg b,main .gt,main .gt span,main .gm,main .gbx,main .gbx b,main .card .d,main .tv p,main .tv li,main .meta,main .meta span,main .pfc em,main .day,main .day *{font-size:15px!important}
+main .yt th,main .yt td,main .tv th,main .tv td{font-size:15.5px!important;padding-top:10px;padding-bottom:10px}main .yt small{font-size:14.5px!important}main .card .mnav .ml{font-size:17px}main .zx .btn{font-size:16px}
+/* formularios */
+.ov{align-items:center}.sheet{max-width:780px;border-radius:24px;padding:26px 30px;max-height:min(calc(100% - 32px),var(--mh,9999px))}
+.sheet h2{font-size:26px}.sheet .cgrid{grid-template-columns:repeat(6,1fr);gap:10px}.sheet .ct{padding:8px 3px}.sheet .ct,.sheet .ct span{font-size:13.8px}.sheet>label:has(>#f-amt):has(+label>#f-desc),.sheet>label:has(>#f-amt)+label:has(>#f-desc){display:inline-block;width:calc(50% - 10px);vertical-align:top}.sheet>label:has(>#f-amt):has(+label>#f-desc){margin-right:14px}.sheet>label:has(>#f-amt)+label:has(>#f-desc) input{min-height:64px}.sheet .seg button{font-size:16.5px;min-height:50px}.sheet .hint,.sheet small{font-size:15px}.sheet .amt{font-size:26px!important;min-height:64px}
+.ak{max-width:520px;padding:28px}.ak p{font-size:19px}
+#exb main{margin:0;padding:16px;zoom:1}
+}
 </style>
 
 <main id="view"></main>
@@ -327,7 +371,7 @@ let gvG=0,gvH=0,gvS=0;const gvZera=()=>{gvG=gvS=0;sheet.style.maxHeight=''};
 function toaMais(a,f){const s=sheet.scrollTop,x=a.offsetHeight;if(gvG<=0)gvH=sheet.offsetHeight;f();const d=a.offsetHeight-x;if(!d)return;gvG+=d;
   if(gvG>0)sheet.style.maxHeight=`min(calc(100% - env(safe-area-inset-top)),${Math.ceil(gvH+gvG)}px)`;else sheet.style.maxHeight='';
   const n=gvG>0?Math.max(0,gvH+gvG-sheet.offsetHeight):0;sheet.scrollTop=s+n-gvS;gvS=n;if(gvG<=0)gvG=0}
-function topoH(){const h=$('header.top').offsetHeight;if(h)document.documentElement.style.setProperty('--hd',h+'px')}
+function topoH(){const h=$('header.top').offsetHeight;if(h)document.documentElement.style.setProperty('--hd',h*pcZ+'px')}
 function toaPoe(){if(!toaTx)return;const o=$('#ov').classList.contains('open'),a=o&&$('#sheet .acts.fix'),g=$('#gate'),v=()=>{TOA.textContent=toaTx;TOA.classList.add('show')};
   if(a)toaMais(a,()=>{a.prepend(TOA);v()});else{o?$('#sheet').prepend(TOA):!g.hidden?g.prepend(TOA):$('header.top').append(TOA);v()}topoH()}
 /* guarda o aviso no topo antes de a gaveta ou a tela de entrada ser refeita, para nao se perder */
@@ -383,7 +427,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='62'; /* igual ao numero em sw.js */
+const VER='63'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 /* ---------- a data escolhida ----------
@@ -686,7 +730,7 @@ function dueInfo(b){
 /* ---------- gráficos (SVG sob medida) ---------- */
 let CH={};
 const chartBox=(id,fn,h)=>{CH[id]=fn;return `<div class="chart" id="${id}" style="min-height:${h||190}px"></div>`};
-function drawCharts(){for(const id in CH){const el=document.getElementById(id);if(!el)continue;const w=Math.floor(el.clientWidth);if(w>60)el.innerHTML=CH[id](w)}}
+function drawCharts(){for(const id in CH){const el=document.getElementById(id);if(!el)continue;const w=Math.floor(el.clientWidth);if(w>60)el.innerHTML=CH[id](PCQ.matches?Math.round(w/1.3):w)}}
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r))),n=r/p;return(n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
 function yScale(mx,h,pt,pb,mn=0){const hi=Math.max(mx,1),lo=Math.min(mn,0),step=niceStep((hi-lo)/4),top=step*Math.ceil(hi/step-1e-9),bot=step*Math.floor(lo/step+1e-9),n=Math.round((top-bot)/step);return{top,bot,step,n,y:v=>pt+(h-pt-pb)*(1-(v-bot)/(top-bot))}}
 const tk=v=>Math.abs(v)>=1000?(+(v/1000).toFixed(2)).toLocaleString('pt-BR')+'k':String(+v.toFixed(2)).replace('.',',');
@@ -974,7 +1018,7 @@ const valor=s=>{s=String(s??'').trim();const n=/^[-−]/.test(s),v=simVal(n?s.sl
 addEventListener('input',e=>{const i=e.target;if(i.inputMode!=='decimal'||i.id==='f-cons'||/^(sm|fz)-/.test(i.id)||!i.closest('label'))return;
   let h=i.nextElementSibling;if(!h?.classList.contains('smv')){h=document.createElement('span');h.className='smv';h.setAttribute('aria-live','polite');i.after(h)}
   const v=valor(i.value);h.innerHTML=!i.value.trim()?'':isFinite(v)?(i.id==='c-vf'&&v>0?'':`Entendi: <b>${money(v)}</b>`):'<b class="er">Não entendi esse valor.</b> Escreva assim: 180,00';
-  const a=sheet.contains(i)&&sheet.querySelector('.acts.fix');if(a){const d=i.closest('label').getBoundingClientRect().bottom-a.getBoundingClientRect().top;if(d>0)sheet.scrollTop+=d+6}});
+  const a=sheet.contains(i)&&sheet.querySelector('.acts.fix');if(a){const d=i.closest('label').getBoundingClientRect().bottom-a.getBoundingClientRect().top;if(d>0)sheet.scrollTop+=d/pcZ+6}});
 /* mostra o valor que o app entendeu, logo abaixo do campo */
 function simVe(id,o){const s=$('#'+id).value.trim(),v=simVal(s),e=$('#'+o);if(!s){e.innerHTML='';return}
   e.innerHTML=v>0?`Entendi: <b>${money(v)}</b>${id==='sm-c'&&/^\d{1,3}$/.test(s)?` <button type="button" class="smk" data-act="simMil">São ${esc(s)} mil?</button>`:''}`:'<b class="er">Não entendi esse valor.</b> Escreva assim: 350.000 ou 350 mil.'}
@@ -2115,20 +2159,33 @@ let lastTotal=null,pendR=false;
 const TK='fin_tema',tema=()=>document.documentElement.dataset.t||'',escuro=()=>tema()?tema()==='e':document.body.classList.contains('pro')||matchMedia('(prefers-color-scheme:dark)').matches;
 const TI={c:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 2.800v2.400M12 18.800v2.400M2.800 12h2.400M18.800 12h2.400M5.500 5.500l1.700 1.700M16.800 16.800l1.700 1.700M5.500 18.500l1.700-1.700M16.800 7.200l1.700-1.700"/></svg>Claro',e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.200A8.200 8.200 0 0 1 9.800 4 8.200 8.200 0 1 0 20 14.200z"/></svg>Escuro'};
 function pintaTopo(){const v=escuro()?'c':'e',b=$('#btn-tema');if(b.dataset.v!==v){b.dataset.v=v;b.innerHTML=TI[v];b.setAttribute('aria-label',v==='c'?'Mudar para o modo claro':'Mudar para o modo escuro')}$('#btn-sair').hidden=!ctIn()}
-/* ---------- computador (tela a partir de 1000 de largura): os blocos da aba vao para duas colunas e usam a tela toda ----------
+/* ---------- computador (tela a partir de 1000 de largura): desenho proprio, com menu na lateral e linhas alinhadas ----------
    Em tela menor nao faz nada: celular e tablet em pe continuam exatamente como eram */
-const PCQ=matchMedia('(min-width:1000px)');
+const PCQ=matchMedia('(min-width:1000px)');let pcZ=1;
+/* a letra acompanha a tela: desenhado para 1520 de largura e aumentado por igual nas maiores */
+function pcEsc(){pcZ=PCQ.matches?Math.max(1,Math.min(1.6,Math.round(innerWidth/15.2)/100)):1;document.documentElement.style.setProperty('--k',pcZ)}
+const PCT={resumo:'Resumo',gastos:'Gastos',cartoes:'Cartões',contas:'Contas',ajustes:'Ajustes',empresa:'Meu negócio'};
 function pcCols(){
-  if(!PCQ.matches||askP())return;const v=$('#view'),K=[...v.children],t=UI.tab,A=[],B=[],fim=[];let lado='A',i=0;
-  const R={gastos:e=>!!e.querySelector('#q'),contas:e=>e.matches('.sot,.kp'),cartoes:e=>e.matches('.cc'),empresa:e=>e.matches('.chips')}[t];
-  for(const e of K){if(e.id==='tb')continue;
-    if(t==='resumo'){if(fim.length||e.matches('.grid2,.mb'))fim.push(e);else(e.matches('.qk,.td,.alert')?A:B).push(e)}
-    else if(t==='ajustes'){if(e.matches('.card'))(i++%2?B:A).push(e);else fim.push(e)}
-    else if(R){if(R(e))lado='B';(lado==='B'?B:A).push(e)}}
-  if(!A.length||!B.length)return;
-  const c=l=>{const d=document.createElement('div');d.className='pcc';d.append(...l);return d},g=document.createElement('div');g.className='pc';
-  (K.find(e=>e.id==='tb')||{after:x=>v.prepend(x)}).after(g);g.append(c(A),c(B))}
+  pcEsc();$('#topo').dataset.p=PCT[UI.tab]||'';if(!PCQ.matches||askP())return;
+  const v=$('#view'),K=[...v.children].filter(e=>e.id!=='tb'),t=UI.tab,L=[],q=s=>K.find(e=>e.matches(s)),
+    cx=(c,l)=>{l=l.filter(Boolean);if(l.length<2&&!c)return l[0];const d=document.createElement('div');d.className='pcc '+c;d.append(...l);return d},
+    um=e=>{if(e&&!L.some(x=>x[0]===e))L.push([e,1])},meio=e=>{if(e&&!L.some(x=>x[0]===e))L.push([e,0])},h3=(l,s)=>l.find(e=>(e.querySelector('h3')?.textContent||'').startsWith(s));
+  if(t==='resumo'){const g=K.findIndex(e=>e.matches('.grid2')),C=g<0?[]:[...K[g].children],M=K.slice(0,g<0?K.length:g).filter(e=>!e.matches('.qk,.td,.hero,.tiles,.alert')),td=q('.td');
+    um(q('.qk'));if(td){meio(td);meio(cx('',[q('.hero'),q('.tiles')]))}else{um(q('.hero'));um(q('.tiles'))}um(q('.alert'));
+    const J=[...C,...M];['Para onde foi','Próximos venc','Entrou x saiu','Fluxo de caixa','Saúde fin','Simular'].forEach(s=>meio(h3(J,s)));J.forEach(meio);
+    if(g>=0){let m=[];const fecha=()=>{if(m.length)um(cx('pcm',m));m=[]};K.slice(g+1).forEach(e=>{if(e.matches('.mb')){m.push(e);return}fecha();e.matches('.grid2')?[...e.children].forEach(meio):um(e)});fecha()}}
+  else if(t==='gastos'){const i=K.findIndex(e=>e.querySelector('#q')||e.id==='q');if(i<0)return;const s=q('.seg2'),x=K.find(e=>e.matches('.exp:not(.tqd)'));
+    um(cx('pct',[s,x]));meio(cx('card pcp',K.slice(0,i).filter(e=>e!==s&&e!==x)));meio(cx('pcl',K.slice(i)))}
+  else if(t==='contas'){const k=q('.kp'),i=K.indexOf(k),s=q('.sot'),R=K.slice(i+1);if(i<0)return;
+    um(k);meio(cx('card pcp',K.slice(0,i).filter(e=>e!==s)));meio(cx('pcl',[s,...R.slice(0,-1)]));um(R[R.length-1])}
+  else if(t==='cartoes')K.forEach(e=>e.matches('.cc')||(e.matches('.card')&&!(e.querySelector('h3')?.textContent||'').startsWith('Faturas de'))?meio(e):um(e));
+  else if(t==='ajustes')K.forEach(e=>e.matches('.card')?meio(e):um(e));
+  else if(t==='empresa'){const b=K.filter(e=>e.matches('.bar'));um(b[0]);meio(q('.hero'));meio(cx('',[q('.tiles'),b[1]]));K.forEach(e=>{if(!b.includes(e)&&!e.matches('.hero,.tiles'))um(e)})}
+  if(!L.length)return;const G=document.createElement('div');G.className='pc';let r=0;
+  L.forEach(([e,f],i)=>{if(!f&&!r&&(!L[i+1]||L[i+1][1]))f=1;e.classList.toggle('pf',!!f);r=f?0:1-r;G.append(e)});
+  K.forEach(e=>{if(e.parentNode===v)e.remove()});v.append(G)}
 (f=>PCQ.addEventListener?PCQ.addEventListener('change',f):PCQ.addListener(f))(()=>render());
+{let t=0,w=innerWidth;addEventListener('resize',()=>{if(!PCQ.matches||innerWidth===w)return;w=innerWidth;pcEsc();clearTimeout(t);t=setTimeout(()=>drawCharts(),150)})}
 function render(){
   const a=document.activeElement;if(a&&a.matches?.('#view input,#view select,#view textarea')&&a.id!=='q'){pendR=true;return}
   pendR=false;CH={};const P=askP();document.body.classList.toggle('pro',tema()?tema()==='e':P||UI.tab==='resumo');pintaTopo();document.body.classList.toggle('ask',P);
@@ -2151,7 +2208,7 @@ function openSheet(html){const volta=calSolta();if(sheet.contains(TOA))toaCasa()
 function encaixa(){sheet.style.removeProperty('--mh');const a=sheet.querySelector('.acts.fix');if(!a)return;a.querySelector('.mais')?.remove();
   if(sheet.scrollHeight-sheet.clientHeight>8){a.insertAdjacentHTML('afterbegin','<small class="mais" aria-hidden="true">Tem mais embaixo ↓</small>');
     const L=[...sheet.querySelectorAll('label,.lb,p,small,.seg,.btn,.chip,.ct,.pgq,.row,summary,h3,dl>div,.smv')].filter(e=>!a.contains(e)&&e.getClientRects().length);let h=sheet.offsetHeight;const h0=h;
-    for(let n=0;n<8;n++){const y=a.getBoundingClientRect().top,t=Math.min(...L.map(e=>e.getBoundingClientRect()).filter(q=>q.top<y-1&&q.bottom>y+1).map(q=>q.top));if(!isFinite(t))break;h-=y-t+3;if(h0-h>200||h<190){sheet.style.removeProperty('--mh');break}sheet.style.setProperty('--mh',Math.floor(h)+'px')}}
+    for(let n=0;n<8;n++){const y=a.getBoundingClientRect().top,t=Math.min(...L.map(e=>e.getBoundingClientRect()).filter(q=>q.top<y-1&&q.bottom>y+1).map(q=>q.top));if(!isFinite(t))break;h-=(y-t+3)/pcZ;if(h0-h>200||h<190){sheet.style.removeProperty('--mh');break}sheet.style.setProperty('--mh',Math.floor(h)+'px')}}
   sheet.style.scrollPaddingBottom=a.offsetHeight+8+'px'}
 const fitOv=()=>{const v=window.visualViewport;if(!v||v.scale>1.01)return;ov.style.top=v.offsetTop+'px';ov.style.bottom='auto';ov.style.height=v.height+'px';if(ov.classList.contains('open')){sheet.style.removeProperty('--mh');gvZera()}};
 window.visualViewport?.addEventListener('resize',fitOv);window.visualViewport?.addEventListener('scroll',fitOv);
