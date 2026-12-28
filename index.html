@@ -340,6 +340,12 @@ main .yt th,main .yt td,main .tv th,main .tv td{font-size:15.5px!important;paddi
 .dsd{display:flex;justify-content:space-between;gap:12px;font-size:16px;margin:-4px 0 16px;color:var(--ink2)}.dsd b{color:var(--ink);white-space:nowrap}.dct{margin:0 0 14px}.dct summary,.dmo summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16px}.dct summary u,.dmo summary u{color:var(--neon)}.dfi{background:var(--soft);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:16px;line-height:1.5}.dfi>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.dfi>div b{white-space:nowrap;font-variant-numeric:tabular-nums}.dfi .df2{font-size:18px;font-weight:700;border-top:1px solid var(--bd);margin-top:8px;padding-top:8px}.dfi .df2 b{font-size:24px}.dfi p{margin:8px 0 0;font-size:15px}.dct summary>span,.dmo summary>span{display:flex;gap:6px;flex-wrap:wrap}
 .pop .pgv{font-size:34px;font-weight:750;margin:0 0 14px;white-space:nowrap}.pop .plb{display:grid;gap:10px}.pop .btn{width:100%;min-height:52px}
 @media(min-width:1000px){.pc>.pgg{padding:20px 22px!important}.pgl{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}.pgg>.btn{width:auto;align-self:flex-start;padding-left:24px;padding-right:24px}.pgg.plz2{flex-direction:row!important;align-items:center;justify-content:space-between;gap:28px}.plz2 .acts{flex:0 0 420px;margin:0}}
+/* calendario dos dias do cartao */
+.dkb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:52px;padding:8px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}.dkb[aria-expanded=true]{border-color:var(--gr);box-shadow:0 0 0 1px var(--gr)}.dkb.vz span{color:var(--ink2)}.dkb i{font-style:normal;flex:none}
+.dkl{font-weight:650;font-size:15px;margin:0 0 6px}.dkl small{font-weight:400}.dkr{margin-bottom:12px;align-items:end}
+.dkp{background:var(--soft);border-radius:16px;padding:12px;margin:0 0 14px}.dkp[hidden]{display:none}.dkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.dkh b{font-size:17px}.dkh button{width:46px;height:46px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:22px;cursor:pointer}
+.dkg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dkg span{font-size:13px;color:var(--ink2);padding:6px 0}.dkg button{min-width:0;min-height:42px;padding:0;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.dkg button.hj{border-color:var(--ink2)}.dkg button.on{background:var(--gr);color:#06240a;font-weight:750}
+[data-t=c] .dkg button.on{color:#fff}.dkp .qlk{margin-top:8px}.dkx{font-size:15px;line-height:1.45;margin:0 0 14px}
 </style>
 
 <main id="view"></main>
@@ -451,7 +457,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='68'; /* igual ao numero em sw.js */
+const VER='69'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 /* ---------- a data escolhida ----------
@@ -2392,7 +2398,20 @@ function formInc(it){
 let lmInc=null;
 /* ---------- cartao novo ja com a fatura do mes (opcional). Cria a mesma fatura que o formulario Adicionar fatura cria ---------- */
 const mesNome=m=>ymLabel(m).split(' ')[0].toLowerCase();
-function cardHint(){const e=$('#c-vfh');if(!e)return;const m=todayStr().slice(0,7),d=parseInt($('#c-due').value),v=valor($('#c-vf').value),du=d>=1&&d<=31?clampDay(m,d):'';
+/* ---------- calendario para o dia que vence e o dia que fecha ----------
+   O cartao guarda so o numero do dia, porque repete todo mes (#c-due e #c-close, como sempre). A data inteira escolhida fica em data-dt e serve para mostrar e para saber o mes da primeira fatura */
+let DK={k:'',ym:''};
+const dkProx=n=>{const h=todayStr(),m=h.slice(0,7),d=clampDay(m,+n);return d>=h?d:clampDay(addM(m,1),+n)},dkDt=k=>{const e=$('#c-'+k);return e&&+e.value?e.dataset.dt||dkProx(e.value):''},dkBr=d=>fmtD(d)+'/'+d.slice(0,4);
+const dkBt=(k,t,o)=>`<div><div class="dkl" id="c-${k}-l">${t}${o?' <small>(opcional)</small>':''}</div><button type="button" class="dkb" id="c-${k}-b" data-act="dkAbre" data-k="${k}" aria-expanded="false" aria-controls="dkp" aria-labelledby="c-${k}-l c-${k}-t"><span id="c-${k}-t"></span><i aria-hidden="true">${ic('calendario',22)}</i></button></div>`;
+function dkTx(){
+  for(const k of['due','close']){const d=dkDt(k),b=$(`#c-${k}-b`);$(`#c-${k}-t`).textContent=d?dkBr(d):'Escolher o dia';b.classList.toggle('vz',!d);b.setAttribute('aria-expanded',DK.k===k)}
+  const u=dkDt('due'),c=dkDt('close'),l=[];if(u)l.push(`Vence todo dia ${+$('#c-due').value}`);if(c)l.push(`${u?'fecha':'Fecha'} todo dia ${+$('#c-close').value}`);
+  $('#c-dkx').textContent=l.length?l.join(' e ')+'. O app repete sozinho nos outros meses.'+(+$('#c-due').value>28||+$('#c-close').value>28?' Em mês mais curto, vale o último dia.':''):'Toque e escolha a data no calendário. O app repete sozinho nos outros meses.'}
+function dkDes(){const p=$('#dkp');if(!p)return;p.hidden=!DK.k;if(!DK.k){p.innerHTML='';return}
+  const m=DK.ym,s=dkDt(DK.k),h=todayStr(),v=new Date(+m.slice(0,4),+m.slice(5)-1,1).getDay();let g='';for(let i=1;i<=daysIn(m);i++){const d=m+'-'+pad(i);g+=`<button type="button" data-act="dkPega" data-v="${d}" class="${d===s?'on':''}${d===h?' hj':''}"${i===1?` style="grid-column-start:${v+1}"`:''} aria-pressed="${d===s}" aria-label="${i} de ${mesNome(m)} de ${m.slice(0,4)}">${i}</button>`}
+  p.innerHTML=`<div class="dkl">${DK.k==='due'?'Em que dia a fatura vence?':'Em que dia a fatura fecha?'}</div><div class="dkh"><button type="button" data-act="dkMes" data-n="-1" aria-label="Mês anterior">‹</button><b aria-live="polite">${ymLabel(m)}</b><button type="button" data-act="dkMes" data-n="1" aria-label="Próximo mês">›</button></div><div class="dkg">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${g}</div>${DK.k==='close'&&s?'<button type="button" class="qlk" data-act="dkLimpa">Tirar o dia que fecha</button>':''}`}
+const cardYm=()=>(dkDt('due')||todayStr()).slice(0,7);
+function cardHint(){const e=$('#c-vfh');if(!e)return;const m=cardYm(),d=parseInt($('#c-due').value),v=valor($('#c-vf').value),du=d>=1&&d<=31?clampDay(m,d):'';
   e.innerHTML=v>0?`Já entra como a <b>fatura de ${mesNome(m)}</b>, ${money(v)}${du?`, com vencimento em <b>${fmtD(du)}</b>`:''}. Não precisa lançar de novo.${du&&du<todayStr()?' Esse dia já passou: se já pagou, depois toque em <b>Pagar</b>.':''}`:`Se preencher, já entra como a <b>fatura de ${mesNome(m)}</b>, em Falta pagar. Se deixar vazio, cadastra só o cartão.`}
 /* mesma fatura digitada duas vezes: pergunta antes */
 const fatIgual=(f,amount,ms)=>S.bills.find(b=>b.kind==='card'&&!b.auto&&f(b)&&ms.includes(b.due.slice(0,7))&&Math.abs(b.amount-amount)<.005);
@@ -2401,12 +2420,12 @@ function formCard(it){
   const e=!!it;it=it||{name:'',limit:'',closeDay:'',dueDay:''};
   openSheet(`<h2>${e?'Editar cartão':'Novo cartão'}</h2>
   <label>Nome do cartão<input id="c-name" placeholder="Ex.: Nubank, Itaú Visa…" value="${esc(it.name)}"></label>
-  <div class="r2"><label>Dia que vence<input id="c-due" type="number" min="1" max="31" inputmode="numeric" placeholder="Ex.: 10" value="${it.dueDay}"></label><label>Dia que fecha <small>(opcional)</small><input id="c-close" type="number" min="1" max="31" inputmode="numeric" placeholder="Ex.: 3" value="${it.closeDay}"></label></div>
+  <input id="c-due" hidden value="${it.dueDay}"><input id="c-close" hidden value="${it.closeDay}"><div class="r2 dkr">${dkBt('due','Dia que vence')}${dkBt('close','Dia que fecha',1)}</div><div class="dkp" id="dkp" hidden></div><p class="dkx" id="c-dkx"></p>
   <label>Limite do cartão (R$) <small>(opcional)</small><input id="c-lim" inputmode="decimal" placeholder="Ex.: 5.000,00" value="${amtIn(it.limit)}"></label>
-  ${e?'':'<label>Valor da fatura deste mês (R$) <small>(opcional)</small><input id="c-vf" inputmode="decimal" placeholder="Ex.: 350,00" autocomplete="off" aria-describedby="c-vfh"></label><p class="hint" id="c-vfh" style="margin-top:-6px"></p>'}
+  ${e?'':'<label>Valor da fatura que vence nessa data (R$) <small>(opcional)</small><input id="c-vf" inputmode="decimal" placeholder="Ex.: 350,00" autocomplete="off" aria-describedby="c-vfh"></label><p class="hint" id="c-vfh" style="margin-top:-6px"></p>'}
   ${e?'<p class="hint">Excluir o cartão também exclui as faturas e as compras parceladas dele.</p>':''}
   <div class="acts">${e?`<button class="btn danger" data-act="del" data-k="card" data-id="${it.id}">Excluir</button>`:''}<button class="btn" data-act="saveCard" data-id="${e?it.id:''}">Salvar</button></div>`);
-  if(!e){cardHint();['c-vf','c-due'].forEach(k=>$('#'+k).addEventListener('input',cardHint))}
+  DK={k:'',ym:''};dkTx();if(!e){cardHint();['c-vf','c-due'].forEach(k=>$('#'+k).addEventListener('input',cardHint))}
   setTimeout(()=>{if(!e)$('#c-name')?.focus({preventScroll:true})},60);
 }
 const bad=(id,msg)=>{const el=$('#'+id);el.style.outline='2px solid #dc3c3d';el.focus();toast(msg,1);el.scrollIntoView({block:'nearest'});setTimeout(()=>el.style.outline='',1800);return false};
@@ -2457,7 +2476,7 @@ const ACT={
   tab(a,e){e.preventDefault();if(a.dataset.t!==UI.tab)voSai();UI.pgs=[];UI.pgok='';UI.tab=a.dataset.t;scrollTo(0,0);render()},
   prev(){UI.ym=addM(UI.ym,-1);render()},next(){UI.ym=addM(UI.ym,1);render()},hoje(){UI.dia=todayStr();render()},
   add(){UI.tab==='empresa'?formBiz('in'):UI.tab==='cartoes'?formBill('card'):UI.tab==='contas'?formBill('util'):UI.tab==='gastos'&&UI.gv==='receb'?formInc():formTx()},
-  addInc(a,e){e?.preventDefault?.();formInc()},placeOpc(a){placeOpc(a.dataset.id)},deGasto(a){UI.gv='gastos';formDe('tx',a.dataset.id)},deReceb(a){UI.gv='receb';formDe('inc',a.dataset.id)},deDesc(a){$('#f-desc').value=a.dataset.v},cmVer(a){UI.gv=a.dataset.v;UI.q='';UI.cat='';UI.tab='gastos';render();scrollTo(0,0)},gv(a){UI.gv=a.dataset.v;UI.q='';render()},editInc(a){formInc(S.inc.find(x=>x.id===a.dataset.id))},
+  addInc(a,e){e?.preventDefault?.();formInc()},dkAbre(a){const k=a.dataset.k;DK=DK.k===k?{k:'',ym:''}:{k,ym:(dkDt(k)||(k==='close'&&dkDt('due'))||todayStr()).slice(0,7)};dkDes();dkTx();if(DK.k)$('#dkp').scrollIntoView({block:'nearest'})},dkMes(a){DK.ym=addM(DK.ym,+a.dataset.n);dkDes();$(`#dkp [data-act=dkMes][data-n="${a.dataset.n}"]`).focus({preventScroll:true})},dkPega(a){const k=DK.k,e=$('#c-'+k),d=a.dataset.v;e.value=+d.slice(8);e.dataset.dt=d;mexeu=true;DK={k:'',ym:''};dkDes();dkTx();cardHint();$(`#c-${k}-b`).focus({preventScroll:true})},dkLimpa(){const e=$('#c-close');e.value='';delete e.dataset.dt;mexeu=true;DK={k:'',ym:''};dkDes();dkTx();$('#c-close-b').focus({preventScroll:true})},placeOpc(a){placeOpc(a.dataset.id)},deGasto(a){UI.gv='gastos';formDe('tx',a.dataset.id)},deReceb(a){UI.gv='receb';formDe('inc',a.dataset.id)},deDesc(a){$('#f-desc').value=a.dataset.v},cmVer(a){UI.gv=a.dataset.v;UI.q='';UI.cat='';UI.tab='gastos';render();scrollTo(0,0)},gv(a){UI.gv=a.dataset.v;UI.q='';render()},editInc(a){formInc(S.inc.find(x=>x.id===a.dataset.id))},
   addTx(){formTx()},addBill(a){formBill('card',null,a.dataset.card)},addUtil(){formBill('util')},addCard(){formCard()},
   form(a){a.dataset.k==='tx'?formTx():a.dataset.k==='inc'?formInc():formBill(a.dataset.k)},
   editTx(a){formTx(S.tx.find(x=>x.id===a.dataset.id))},
@@ -2585,10 +2604,10 @@ const ACT={
   },
   saveCard(a){
     const name=$('#c-name').value.trim();if(!name)return bad('c-name','Dê um nome ao cartão');
-    const dueDay=parseInt($('#c-due').value);if(!(dueDay>=1&&dueDay<=31))return bad('c-due','Dia de vencimento de 1 a 31');
+    const dueDay=parseInt($('#c-due').value);if(!(dueDay>=1&&dueDay<=31))return bad('c-due-b','Escolha o dia que vence');
     if($('#c-lim').value.trim()&&!isFinite(valor($('#c-lim').value)))return bad('c-lim','Confira o limite ou deixe vazio');
     const cd=parseInt($('#c-close').value),lim=valor($('#c-lim').value),old=a.dataset.id?S.cards.find(x=>x.id===a.dataset.id):null;
-    const fr=old?'':$('#c-vf').value.trim(),fv=fr?valor(fr):0,fm=todayStr().slice(0,7);if(fr&&!(fv>=0))return bad('c-vf','Confira o valor da fatura ou deixe vazio');
+    const fr=old?'':$('#c-vf').value.trim(),fv=fr?valor(fr):0,fm=old?todayStr().slice(0,7):cardYm();if(fr&&!(fv>=0))return bad('c-vf','Confira o valor da fatura ou deixe vazio');
     const g=fv>0&&ASKED.ok!=='fat'?fatIgual(b=>!b.cardId,fv,[fm]):null;
     if(g&&ASKED.lig!==g.id)return pergunta(txtFat(g),['É a mesma, não anotar',()=>{ASKED.lig=g.id;ACT.saveCard(a)}],['É outra, anotar',()=>{ASKED.ok='fat';ACT.saveCard(a)}]);
     const cid=old?.id||uid(),used=new Set(S.cards.map(c=>c.col)),col=old?.col||['--s1','--s2','--s3','--s4','--s5','--s6','--s7'].find(c=>!used.has(c))||'--sn';
