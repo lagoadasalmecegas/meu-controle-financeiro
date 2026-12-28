@@ -346,6 +346,8 @@ main .yt th,main .yt td,main .tv th,main .tv td{font-size:15.5px!important;paddi
 .dkp{background:var(--soft);border-radius:16px;padding:12px;margin:0 0 14px}.dkp[hidden]{display:none}.dkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.dkh b{font-size:17px}.dkh button{width:46px;height:46px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:22px;cursor:pointer}
 .dkg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.dkg span{font-size:13px;color:var(--ink2);padding:6px 0}.dkg button{min-width:0;min-height:42px;padding:0;border:1px solid transparent;border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}.dkg button.hj{border-color:var(--ink2)}.dkg button.on{background:var(--gr);color:#06240a;font-weight:750}
 [data-t=c] .dkg button.on{color:#fff}.dkp .qlk{margin-top:8px}.dkx{font-size:15px;line-height:1.45;margin:0 0 14px}
+/* cartao salvo: lista e pergunta se tem outro */
+.plok .pll div.ckl{align-items:center}.ckl span small{display:block;font-size:14px;font-weight:400;color:var(--ink2);margin-top:2px}.ckl b{white-space:nowrap}
 </style>
 
 <main id="view"></main>
@@ -457,7 +459,7 @@ const utl=t=>UTIL_LABEL[t]||t;
 
 /* ---------- estado + armazenamento ---------- */
 const LSK='fin_v1';
-const VER='69'; /* igual ao numero em sw.js */
+const VER='70'; /* igual ao numero em sw.js */
 let S={tx:[],cards:[],bills:[],inc:[],places:[],moves:[],ucats:[],parc:[],people:[],biz:[],cfg:{budget:0,income:0},del:[],cfgU:false};
 try{const r=JSON.parse(localStorage.getItem(LSK));if(r)S={...S,...r}}catch(e){}
 /* ---------- a data escolhida ----------
@@ -2410,6 +2412,15 @@ function dkTx(){
 function dkDes(){const p=$('#dkp');if(!p)return;p.hidden=!DK.k;if(!DK.k){p.innerHTML='';return}
   const m=DK.ym,s=dkDt(DK.k),h=todayStr(),v=new Date(+m.slice(0,4),+m.slice(5)-1,1).getDay();let g='';for(let i=1;i<=daysIn(m);i++){const d=m+'-'+pad(i);g+=`<button type="button" data-act="dkPega" data-v="${d}" class="${d===s?'on':''}${d===h?' hj':''}"${i===1?` style="grid-column-start:${v+1}"`:''} aria-pressed="${d===s}" aria-label="${i} de ${mesNome(m)} de ${m.slice(0,4)}">${i}</button>`}
   p.innerHTML=`<div class="dkl">${DK.k==='due'?'Em que dia a fatura vence?':'Em que dia a fatura fecha?'}</div><div class="dkh"><button type="button" data-act="dkMes" data-n="-1" aria-label="Mês anterior">‹</button><b aria-live="polite">${ymLabel(m)}</b><button type="button" data-act="dkMes" data-n="1" aria-label="Próximo mês">›</button></div><div class="dkg">${['dom','seg','ter','qua','qui','sex','sáb'].map(x=>`<span aria-hidden="true">${x}</span>`).join('')}${g}</div>${DK.k==='close'&&s?'<button type="button" class="qlk" data-act="dkLimpa">Tirar o dia que fecha</button>':''}`}
+/* editou o cartao: a fatura em aberto esta em outro mes? Devolve qual e para onde iria. Fatura de compra parcelada (auto) nao entra, porque o app mesmo calcula */
+function cardMuda(old,name,lim,cd,dueDay){
+  const e=$('#c-due'),pk=e.dataset.dt,h=todayStr(),alvo=dkDt('due'),m=alvo.slice(0,7),nada=name===old.name&&dueDay===+old.dueDay&&(cd||'')===(+old.closeDay||'')&&(lim>0?lim:'')===(+old.limit||'');
+  if(!pk&&!nada)return null;
+  const B=S.bills.filter(b=>b.kind==='card'&&b.cardId===old.id),L=B.filter(b=>!b.paid&&!b.auto).sort((x,y)=>x.due.localeCompare(y.due));if(!alvo||!L.length||L.some(b=>b.due.startsWith(m)))return null;
+  const a=L.filter(b=>b.due<alvo&&(pk||b.due<h)),b=a[a.length-1]||(pk&&L.length===1?L[0]:null);if(!b)return null;
+  return{b,alvo,tem:B.some(x=>x.due.startsWith(m))}}
+function cardOk(name){const h=todayStr(),n=S.cards.length,L=S.cards.map(c=>({c,b:S.bills.filter(b=>b.kind==='card'&&b.cardId===c.id&&!b.paid).sort((x,y)=>x.due.localeCompare(y.due))[0]})),tot=r2(L.reduce((t,x)=>t+(x.b?x.b.amount:0),0));
+  openSheet(`<div class="plok"><h2>✓ ${esc(name)} salvo</h2><div class="pll">${L.map(({c,b})=>`<div class="ckl"><span>${esc(c.name)}<small>${b?`Fatura vence em ${dkBr(b.due)}`:`Vence todo dia ${c.dueDay}`}</small></span><b>${b?money(b.amount):'sem fatura'}</b></div>`).join('')}${L.filter(x=>x.b).length>1?`<div class="pt"><span>Total das faturas</span><b>${money(tot)}</b></div>`:''}</div><p class="plq">Você tem ${n>1?'mais algum':'outro'} cartão?</p><div class="plb"><button class="btn" data-act="addCard">+ Sim, cadastrar outro</button><button class="btn sec" data-act="close">Não, ${n>1?'são só esses':'é só esse'}</button></div></div>`)}
 const cardYm=()=>(dkDt('due')||todayStr()).slice(0,7);
 function cardHint(){const e=$('#c-vfh');if(!e)return;const m=cardYm(),d=parseInt($('#c-due').value),v=valor($('#c-vf').value),du=d>=1&&d<=31?clampDay(m,d):'';
   e.innerHTML=v>0?`Já entra como a <b>fatura de ${mesNome(m)}</b>, ${money(v)}${du?`, com vencimento em <b>${fmtD(du)}</b>`:''}. Não precisa lançar de novo.${du&&du<todayStr()?' Esse dia já passou: se já pagou, depois toque em <b>Pagar</b>.':''}`:`Se preencher, já entra como a <b>fatura de ${mesNome(m)}</b>, em Falta pagar. Se deixar vazio, cadastra só o cartão.`}
@@ -2610,6 +2621,9 @@ const ACT={
     const fr=old?'':$('#c-vf').value.trim(),fv=fr?valor(fr):0,fm=old?todayStr().slice(0,7):cardYm();if(fr&&!(fv>=0))return bad('c-vf','Confira o valor da fatura ou deixe vazio');
     const g=fv>0&&ASKED.ok!=='fat'?fatIgual(b=>!b.cardId,fv,[fm]):null;
     if(g&&ASKED.lig!==g.id)return pergunta(txtFat(g),['É a mesma, não anotar',()=>{ASKED.lig=g.id;ACT.saveCard(a)}],['É outra, anotar',()=>{ASKED.ok='fat';ACT.saveCard(a)}]);
+    const mu=old&&ASKED.fat!=='nao'?cardMuda(old,name,lim,cd>=1&&cd<=31?cd:'',dueDay):null;
+    if(mu&&!mu.tem&&ASKED.fat!=='sim')return pergunta(`A fatura de ${brl(mu.b.amount)} está com vencimento em ${dkBr(mu.b.due)}${mu.b.due<todayStr()?', atrasada':''}. Quer passar para ${dkBr(mu.alvo)}?`,['Sim, passar para '+dkBr(mu.alvo),()=>{ASKED.fat='sim';ACT.saveCard(a)}],['Não, deixar em '+fmtD(mu.b.due),()=>{ASKED.fat='nao';ACT.saveCard(a)}]);
+    if(mu&&!mu.tem){save('bills',{...mu.b,due:mu.alvo});UI.ym=mu.alvo.slice(0,7)}
     const cid=old?.id||uid(),used=new Set(S.cards.map(c=>c.col)),col=old?.col||['--s1','--s2','--s3','--s4','--s5','--s6','--s7'].find(c=>!used.has(c))||'--sn';
     save('cards',{id:cid,name,dueDay,closeDay:cd>=1&&cd<=31?cd:'',limit:lim>0?lim:'',col});
     /* g: a fatura ja estava anotada sem cartao; e a mesma, entao so passa a ser deste cartao */
@@ -2617,7 +2631,8 @@ const ACT={
     if(fv>0)UI.ym=fm;
     /* mudou o dia de vencer: as faturas em aberto, de hoje em diante, vao junto */
     let mud=0;if(old&&+old.dueDay!==dueDay)S.bills.filter(b=>b.kind==='card'&&b.cardId===cid&&!b.paid&&b.due>=todayStr()&&b.due===clampDay(b.due.slice(0,7),+old.dueDay)).forEach(b=>{mud++;save('bills',{...b,due:clampDay(b.due.slice(0,7),dueDay)})});
-    closeSheet();toast('✓ Cartão salvo'+(g?'. A fatura que já estava anotada ficou nele':fv>0?` · fatura de ${mesNome(fm)}, ${money(fv)}, já entrou`:mud?`. ${mud===1?'A fatura em aberto passou':mud+' faturas em aberto passaram'} para o dia ${dueDay}`:old?'':' — agora lance a fatura dele'));render();
+    if(!old){closeSheet();render();travaT=Date.now();return cardOk(name)}
+    closeSheet();toast('✓ Cartão salvo'+(mu?mu.tem?`. A fatura de ${fmtD(mu.b.due)} ficou onde estava, porque ${mesNome(mu.alvo.slice(0,7))} já tem fatura`:`. A fatura de ${money(mu.b.amount)} passou para ${dkBr(mu.alvo)}`:g?'. A fatura que já estava anotada ficou nele':fv>0?` · fatura de ${mesNome(fm)}, ${money(fv)}, já entrou`:mud?`. ${mud===1?'A fatura em aberto passou':mud+' faturas em aberto passaram'} para o dia ${dueDay}`:old?'':' — agora lance a fatura dele'));render();
   },
   async ics(){
     let dl=null;try{dl=(await window.claude?.use?.('downloads'))||_dlShim}catch(e){}
